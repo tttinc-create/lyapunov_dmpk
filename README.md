@@ -23,9 +23,11 @@ repository, which ignores `notes/`.
   large N, and the conjecture for general Xi. Formulas are in `$...$` LaTeX.
 - `simulations/k1_*.py`, `k2_*.py`, `verify_density.py`: exact perturbation
   series for the k = 1 and k = 2 blocks and checks of the stationary density.
+- `simulations/proof_appendix.py`: numerical checks of every formula in the
+  proof of the block stationary law (`bottom_exponent.md` Appendix A).
 - `simulations/proof_check.py`, `proof_lemma.py`, `proof_int.py`,
-  `proof_L0_symmetry.py`: numerical checks of the steps in the proof of the
-  block stationary law (`bottom_exponent.md` section 9).
+  `proof_L0_symmetry.py`: checks of the earlier symmetric-gauge version of
+  that proof.
 - `simulations/gamma_N_saddle.py`: large-N gamma_N from the saddle point of
   the exact partition functions (section 10). Usage:
   `gamma_N_saddle.py [matrix size] [t1,t2,...]`.
