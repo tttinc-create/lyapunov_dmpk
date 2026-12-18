@@ -19,7 +19,7 @@ exponent γ_N lives at the other end, k = N, where the flow (5.5) of the main no
 | 2γ_N is the synchronisation rate of the reflection matrix; γ_j = DMPK ladder + E Re⟨f_j,ΞUf_j⟩ (§6). | exact |
 | Ξ = ξ₀I, finite N: γ₁ = σ_H²(1 − 1/2N) + (D/4N) t∂_t ln ₁F₂(N − ½; N, N; 4N²t²), t = ξ₀/D (§8–9). | stationary density found; verified to order t⁹ |
 | Ξ = ξ₀I, finite N, all k: Grabsch-type stationary law and 𝒵_{N,k} (§9). | conjecture; k = 2 matches exact series |
-| General Ξ: γ_N → g with ∫dν₊ ξ/(ξ² − g²) = 2/D; weights (D/2)ν/(\|s\| − g sgn s); bottom-edge transition γ_N = min(g_*, ξ_o) (§10). | conjecture; confirmed numerically on two-level and one-weak-channel Ξ |
+| General Ξ: γ_N → g with ∫dν₊ ξ/(ξ² − g²) = 2/D; weights (D/2)ν/(\|s\| − g sgn s); bottom-edge transition γ_N = min(g_*, ξ_o) (§10). | conjecture; confirmed numerically on two-level, one-weak-channel and continuous (uniform, semicircle) Ξ |
 | A derivation of §10; the 1/N coefficient κ in the gapless phase. | open |
 
 So γ_N *is* determined by Ξ, but through its whole singular-value law ν, and through a
@@ -511,6 +511,61 @@ One weak channel ξ_o in a bulk ξ = 2 (g_* = 1.732), `bottom_outlier.py`, N = 6
 | 1.0 | 1.005 (1.000) | 1.750 | 0.666 (0.667) |
 | 1.4 | 1.399 (1.400) | 1.746 | 0.521 (0.510) |
 | 1.9 | 1.730 (1.732) | 1.755 | 0.023 (0) |
+
+**Continuous bulk laws** (`bottom_bulk.py`, `bottom_bulk_analyse.py`; N = 64, T = 600, D = 1).
+ξ_i are the quantiles of the law; g is the root of the discrete-N equation.
+
+| law of ξ | ∫dν₊/ξ | g | measured γ_N | bulk weights, measured / predicted |
+|---|---|---|---|---|
+| uniform [0.35, 0.8] | 1.84 | 0.1415 | 0.139 | 0.99 – 1.02 |
+| semicircle [0.4, 0.9] | 1.60 | 0.2575 | 0.257 | 0.99 – 1.02 |
+| uniform [0.45, 1.2] | 1.31 | 0.3711 | 0.380 | 1.00 – 1.01 |
+| uniform [0.3, 2] | 1.12 | 0.2953 | 0.305 | 0.99 – 1.10 |
+| semicircle [0.6, 1.6] | 0.96 | 0.5974 | 0.606 | 0.99 – 1.02 |
+| uniform [1, 3] | 0.55 | 1.0053 | 1.024 | 1.01 – 1.05 |
+| semicircle [2, 4] | 0.34 | 2.0481 | 2.061 | 1.01 – 1.07 |
+| uniform [0.3, 0.6] | 2.31 | none (gapless) | 0.023 (N·γ_N = 1.5) | see below |
+
+"Bulk weights" is the ratio of the measured channel weight N(p_i⁺ + p_i⁻) to (D/2)ξ_i/(ξ_i² − g²),
+in six groups of channels, leaving out the two weakest. In the first three rows g is well inside
+the gap and w_N is spread over all channels. In the last four gapped rows g is within 0.01–0.02
+of ξ_min and the weakest channel carries 0.2–0.5 of the weight; that weight is sensitive to
+1/N shifts of g, which is where the larger deviations sit.
+
+**Equipartition.** The weights (D/4N)/(ξ_i ∓ g) are equivalent to two statements:
+
+* every channel has the same local Rayleigh quotient, ⟨w_N, Π_i S w_N⟩ = g ⟨w_N, Π_i w_N⟩ for all i
+  (Π_i projects on the two modes ±ξ_i of channel i);
+* the channel weight is m_i = ⟨w_N, Π_i w_N⟩ = (D/N) ξ_i/(ξ_i² − g²).
+
+Measured local quotients in four groups of channels: 0.255, 0.248, 0.254, 0.258 for
+semicircle [0.4, 0.9] (g = 0.2575); 0.370, 0.373, 0.378, 0.385 for uniform [0.45, 1.2]
+(g = 0.371). The top vector has no such property (its local quotient is ξ_i²/a_*).
+
+In the N-channel language (y the bottom direction of A, M = ΞU its generator, a_i = |y_i|²)
+the first statement reads Re ȳ_i (My)_i = g a_i, and with the stationarity of a_i the missing
+identity becomes a flux balance:
+
+  Re⟨y, [Π_i, M] y⟩ = (D/2)(a_i − 1/N).
+
+The right side is half the rate at which the noise relaxes a_i to 1/N. Not derived.
+
+**Gapless phase: the Brezin–Gross parameter.** For uniform [0.3, 0.6] the weights are symmetric,
+p_i⁺ ≈ p_i⁻, and follow
+
+  N p_i^± = (D/4)/√(ξ_i² + cD²),  (D/2)∫dν₊/√(ξ² + cD²) = 1.
+
+The normalisation is exactly the Brezin–Gross condition (1/N)Σ 1/s_i = 2 of §2, so c is their
+parameter (here cD² = 0.057). Measured against predicted, in eight groups of channels:
+0.612 0.595 0.543 0.509 0.474 0.445 0.419 0.403 against 0.627 0.583 0.543 0.507 0.475 0.447
+0.421 0.398; the unregularised (D/4)/ξ would give 0.785 … 0.430. One run only.
+
+So in both phases the weights are (D/2)ν(s)/r(s) with a "rate" r(s): r = |s| − g·sgn s when
+c = 0, and r = √(s² + cD²) when g = 0. The bottom vector looks like the soft mode of the
+Brezin–Gross saddle: massless with profile 1/s_i in the strong phase, and with gap g in the
+weak phase. This is consistent with §6, where 2γ_N is the slowest relaxation rate of U. It
+suggests deriving §10 from the stability operator of the large-N BGW solution rather than from
+the vector flow.
 
 **What is derived and what is not.** Write J = 2P_L − 1 (reflection across the Lagrangian plane;
 Jw_N = w_N, ΣJΣ = −J). Then, in Stratonovich form,
