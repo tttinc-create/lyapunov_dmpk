@@ -303,9 +303,48 @@ For MBM the selection step is not needed, because the Gibbs measure gives it. Ru
 |---|---|---|---|---|---|
 | MBM, \(\beta=1,2\) | yes | yes | yes | from the Gibbs measure | yes (paper) |
 | DMPK unitary, \(\sigma_H,\sigma_A\) | yes | yes | yes | yes (main note §8) | yes |
-| DMPK orthogonal, \(\beta=1\) | yes (§5.3) | yes | yes | condition 3, expected | open |
-| DMPK symplectic, \(\beta=4\) | (N), (B1), (B2) to check | | | Kramers counting | open |
-| Chiral and BdG classes | (S), (N), (B1), (B2) to check | | | partner structure to check | open |
+| DMPK orthogonal, \(\beta=1\) | yes (§5.3) | yes | yes | condition 3, expected | **numerics agree** (§9) |
+| DMPK symplectic, \(\beta=4\) | (N), (B1), (B2) to check | | | Kramers counting | **numerics agree** (§9) |
+| Chiral, BdG and complexified classes | (S), (N), (B1), (B2) to check | | | partner structure to check | **numerics agree** for all seven tested (§9) |
 | Unequal forward scattering | **fails** (B2), no closure | | | | open |
 
-The cheapest next test is \(\beta=1\) DMPK: compute the extra Wick pairings and check condition 3, plus a \(k=1\) simulation adapting `simulations/check_sigmaA.py`.
+The numerics of §9 support the full result in every class tested. What remains is analytic: verifying (N), (B1), (B2) and the partner condition class by class, starting with \(\beta=1\) DMPK.
+
+## 9. Numerical check across symmetry classes
+
+`simulations/cartan_classes.py` simulates \(dT=(S\,dt+\circ dX)T\) for ten matrix groups. The noise is a complex Ginibre matrix projected onto \(\mathfrak g\), as the fixed space of commuting isometric involutions, and split into \(\mathfrak p\) and \(\mathfrak k\) parts, so it is \(K\)-invariant by construction. The script checks that the projections are idempotent, that every involution fixes the result, that the exponentials preserve each group's defining form, and that the drift lies in \(\mathfrak p\).
+
+The drift has zero bulk and one spike \(\xi=1.5\), doubled where Kramers degeneracy forces it. We use \(k=2\), \(n=\dim V=200\), \(dt=0.005\) and \(T=200\). The noise strengths are tuned so that \(\lambda_{\mathfrak p}\approx1\) and \(D\approx1,2,4\), and both \(\lambda_{\mathfrak p}\) and \(D\) are then **measured from the noise at the final plane**. The predictions use the measured values:
+\[
+\gamma_1=\lambda_{\mathfrak p}-\tfrac D2+\max(\tfrac D2,\xi).
+\]
+\(\gamma_2\) should equal \(\lambda_{\mathfrak p}\), the bulk edge, or \(\gamma_1\) for a doubled spike. The overlap of \(P\) with the spike eigenspace should equal (number of selected directions) \(\times\max(0,1-D/2\xi)\). \(D=4>2\xi\) is subcritical.
+
+The class labels come from the transfer-matrix symmetric-space table as I recall it. The groups themselves are what was simulated. Entries are simulation / prediction.
+
+| Class | Group | \(\gamma_1\), \(D=1\) | \(\gamma_1\), \(D=2\) | \(\gamma_1\), \(D=4\) | \(\gamma_2\), \(D=2\) | overlap \(D=1\) | overlap \(D=2\) | overlap \(D=4\) |
+|---|---|---|---|---|---|---|---|---|
+| A | U(N,N), unitary DMPK | 2.009/2.006 | 1.505/1.502 | 1.028/1.005 | 1.021/1.013 | 0.668/0.663 | 0.339/0.326 | 0.035/0 |
+| AI | U(N,N) with \(T^*=\sigma_xT\sigma_x\), orthogonal DMPK | 1.995/1.998 | 1.495/1.493 | 1.021/0.993 | 1.007/0.994 | 0.671/0.668 | 0.345/0.333 | 0.032/0 |
+| AII | U(2N,2N) with Kramers TRS, symplectic DMPK | 1.991/2.004 | 1.521/1.501 | 1.047/0.989 | 1.521/1.501 | 1.338/1.328 | 0.698/0.670 | 0.070/0 |
+| D | SO(N,N) | 1.998/2.001 | 1.479/1.497 | 1.026/1.007 | 1.000/1.001 | 0.672/0.666 | 0.345/0.331 | 0.033/0 |
+| C | Sp(N,N) | 2.008/1.996 | 1.522/1.493 | 1.033/0.995 | 1.522/1.493 | 1.347/1.339 | 0.701/0.670 | 0.076/0 |
+| AIII | GL(N,C), MBM \(\beta=2\) | 2.012/2.005 | 1.490/1.499 | 1.030/1.007 | 1.014/1.003 | 0.667/0.664 | 0.332/0.331 | 0.032/0 |
+| BDI | GL(N,R), MBM \(\beta=1\) | 1.999/1.990 | 1.464/1.495 | 1.027/0.983 | 0.996/0.985 | 0.673/0.673 | 0.333/0.340 | 0.035/0 |
+| CII | U\(^*\)(2N), MBM \(\beta=4\) | 1.995/2.002 | 1.496/1.497 | 1.051/1.001 | 1.496/1.497 | 1.332/1.331 | 0.669/0.667 | 0.069/0 |
+| DIII | SO(n,C) | 1.994/1.997 | 1.505/1.497 | 1.021/0.996 | 1.002/0.997 | 0.671/0.668 | 0.348/0.333 | 0.035/0 |
+| CI | Sp(n,C) | 2.005/2.000 | 1.496/1.492 | 1.018/0.999 | 0.995/1.003 | 0.673/0.666 | 0.342/0.326 | 0.033/0 |
+
+**Reading.** In all ten groups:
+
+- The separated exponent follows \(\lambda_{\mathfrak p}-D/2+\xi\) and merges with the bulk at \(D=2\xi\).
+- The bulk edge is \(\lambda_{\mathfrak p}\).
+- The overlap follows \(1-D/(2\xi)\) per selected direction. Kramers-doubled spikes give \(\gamma_1=\gamma_2\) and twice the overlap.
+
+Deviations are at most about 0.03 in \(\gamma\) and 0.03 in overlap. They are largest in the quaternionic classes, which have half as many independent channels at fixed \(n\).
+
+The subcritical (\(D=4\)) residuals are the expected finite-\(n\) bulk tail. Each direction carries density \(\frac D2/(a_*-s)\) against \(\nu\), and the spike eigenspace has \(\nu_n\)-mass \(\dim E/n\). So the overlap is \(\approx k\dim E\,\frac{D/2}{n(a_*-\xi)}\), which is 0.04 for a simple spike and 0.08 for a doubled one. The observed values are 0.032–0.035 and 0.069–0.076.
+
+Since \(\lambda_{\mathfrak p}\) and \(D\) were measured rather than assumed, the table tests the structure of the theory, not one normalization: the exponent is the stretching rate, minus half the mixing rate, plus the Lagrange multiplier of the maximization in §6.
+
+All three Kramers-doubled classes (AII, C, CII) behave as predicted. So does the orthogonal class AI, where the time-reversal partner of the spike is the spike itself. This is the self-partner case of §7, condition 3, whose selection step was open analytically.

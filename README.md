@@ -16,6 +16,9 @@ repository, which ignores `notes/`.
   symmetry class.
 - `simulations/check_varprinciple.py`: checks that argmax of the free fitness
   reproduces the condensate weight and that sup F = (D/2) J_GH.
+- `simulations/cartan_classes.py`: the transition across ten symmetry classes
+  (generic K-invariant noise by projection onto the Lie algebra). Results in
+  `simulations/results_cartan.json` and `.log`; summary in `closure_lemma.md` §9.
 - `simulations/check_sigmaA.py`: k = 1 check of the large-N predictions,
   using the projective dynamics with exact O(N) sampling of the noise.
 - `simulations/results_k1.txt`: output of that check.
