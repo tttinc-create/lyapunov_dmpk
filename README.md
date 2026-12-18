@@ -14,11 +14,22 @@ repository, which ignores `notes/`.
   Brownian motion on G/K with a drift in p, the variational (free-fitness,
   Fisher–Rao gradient) structure behind the proof, and what remains open per
   symmetry class.
+- `cartan_classes_setup.md`: the SDE setup used for all ten symmetry classes
+  (group forms, involutions, noise construction, normalisation, algorithm).
+- `bottom_exponent.md`: the smallest positive exponent gamma_N (transport).
+  Exact Lagrangian-plane reduction to a BGW Gibbs law for the reflection
+  matrix, the sum rule for Gamma_N, and the conjectured gap criterion.
 - `simulations/check_varprinciple.py`: checks that argmax of the free fitness
   reproduces the condensate weight and that sup F = (D/2) J_GH.
 - `simulations/cartan_classes.py`: the transition across ten symmetry classes
   (generic K-invariant noise by projection onto the Lie algebra). Results in
   `simulations/results_cartan.json` and `.log`; summary in `closure_lemma.md` §9.
+- `simulations/bottom_exponent.py`: full positive spectrum (k = N) in class A,
+  for gamma_N. Results in `simulations/results_bottom.json`.
+  Usage: `bottom_exponent.py OUT.json [full:0.25,half:2,...]`; set
+  `OMP_NUM_THREADS=1`, since the Pool workers oversubscribe BLAS otherwise.
+- `simulations/bgw_gibbs_mc.py`: Metropolis check of the BGW Gibbs law against
+  Brezin–Gross.
 - `simulations/check_sigmaA.py`: k = 1 check of the large-N predictions,
   using the projective dynamics with exact O(N) sampling of the noise.
 - `simulations/results_k1.txt`: output of that check.
