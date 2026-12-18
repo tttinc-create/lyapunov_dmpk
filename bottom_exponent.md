@@ -17,7 +17,8 @@ exponent γ_N lives at the other end, k = N, where the flow (5.5) of the main no
 | γ_N = O(1) (ξ_loc independent of N) iff Brezin–Gross is in its weak phase c = 0, i.e. ∫ dν(ξ)/\|ξ\| ≤ 2/D. Otherwise γ_N = κ/N. | conjecture, supported numerically |
 | Ξ = ξ₀I: **γ_N → √(ξ₀(ξ₀ − D/2))** for ξ₀ > D/2, and 0 below (§7). | derived at large N (closure assumed); matches numerics to ≈1% |
 | 2γ_N is the synchronisation rate of the reflection matrix; γ_j = DMPK ladder + E Re⟨f_j,ΞUf_j⟩ (§6). | exact |
-| Ξ = ξ₀I, finite N: γ₁ = σ_H²(1 − 1/2N) + (D/4N) t∂_t ln ₁F₂(N − ½; N, N; 4N²t²), t = ξ₀/D (§8). | conjecture from exact series to order t¹¹ |
+| Ξ = ξ₀I, finite N: γ₁ = σ_H²(1 − 1/2N) + (D/4N) t∂_t ln ₁F₂(N − ½; N, N; 4N²t²), t = ξ₀/D (§8–9). | stationary density found; verified to order t⁹ |
+| Ξ = ξ₀I, finite N, all k: Grabsch-type stationary law and 𝒵_{N,k} (§9). | conjecture; k = 2 matches exact series |
 | γ_N for general Ξ; the 1/N coefficient κ in the gapless phase. | open |
 
 So γ_N *is* determined by Ξ, but through its whole singular-value law ν, and through a
@@ -394,7 +395,66 @@ crossover at ξ₀ = D/2.
 **Scope.** The block closure needs Ξ = ξ₀ × unitary. For anisotropic Ξ the only tools are the
 large-N flows: (5.5) of the main note for the top, and the conjecture of §4 for the bottom.
 
-## 9. Next steps
+## 9. The stationary law of the block, and all exponents at finite N (Ξ = ξ₀I)
+
+**k = 1 density (verified).** With t = ξ₀/D, the stationary density of x = ⟨f₁,Uf₁⟩ with
+respect to the Haar weight (1 − |x|²)^{N−2} d²x is
+
+  P(x) ∝ Σ_{a,b} (2N−1)_{a+b} / ((N)_a (N)_b a! b!) · (Ntx)^a (Ntx̄)^b
+     = (1/Γ(2N−1)) ∫₀^∞ dτ τ^{2N−2} e^{−τ} |₀F₁(; N; Ntτx)|².
+
+Found by reading off the perturbative density order by order (`k1_density.py`). It solves the
+stationary equation of §8 identically, checked symbolically in N through order t⁹
+(`verify_density.py`). Its normalisation is exactly 𝒵_{N,1} = ₁F₂(N − ½; N, N; 4N²t²), so the
+γ₁ formula of §8 follows.
+
+This is Grabsch's (19) in compact form: an integral over an auxiliary positive variable with
+weight (det H)^{2(N−k)}, here τ^{2N−2}.
+
+**General k (conjecture).** For the k×k block X₁, with respect to Haar measure on the Stiefel
+manifold,
+
+  **P_k(X₁) ∝ ∫_{H>0} dH (det H)^{2(N−k)} e^{−Tr H} |₀F₁⁽²⁾(; N; Nt·HX₁)|²,**
+
+where H runs over positive Hermitian k×k matrices and ₀F₁⁽²⁾(; N; M) = Σ_κ s_κ(M)/([N]_κ h_κ)
+is the β = 2 matrix-argument function (s_κ Schur, h_κ hook product, [N]_κ generalised
+Pochhammer). Its normalisation, by Schur orthogonality on U(N), is
+
+  **𝒵_{N,k}(t) = Σ_{ℓ(κ)≤k} (Nt)^{2|κ|} ⟨s_κ(H²)⟩ / ([N]_κ³ h_κ),**
+
+with ⟨·⟩ the average over the Laguerre weight (det H)^{2(N−k)} e^{−Tr H}, for which
+⟨s_μ(H)⟩ = s_μ(1_k)[2N − k]_μ. Then
+
+  **Γ_k = σ_H² k(1 − k/2N) + (D/4N) t∂_t ln 𝒵_{N,k}, γ_k = Γ_k − Γ_{k−1}.**
+
+**Evidence for k = 2.** The k = 2 block closes on five invariants (Tr X, Tr X†, Tr X², Tr X†²,
+Tr XX†) with polynomial coefficients (`k2_generator.py`). The exact series of ⟨Tr X₁⟩
+(`k2_series.py`) reproduces the BGW value 2t − (8/3)t⁵ at N = 2, which validates the generator.
+Against it, the formula for 𝒵_{N,2}:
+
+| check | result |
+|---|---|
+| orders t², t⁴, t⁶ as rational functions of N (fitted from N = 3…16) | equal |
+| N = 3, 4, 5 through t⁸ | equal |
+| k = N = 2: 𝒵_{2,2} = Z_BGW² through t⁸ | equal |
+
+A matrix-argument ₁F₂ with scalar parameters does **not** fit k = 2; the Laguerre average of
+s_κ(H²) is needed.
+
+**What this gives.** For Ξ = ξ₀I every exponent at every N, in particular
+
+  γ_N = σ_H²/(2N) + (D/4N) t∂_t ln(Z_BGW² / 𝒵_{N,N−1}),
+
+the analogue of Grabsch's (3). The large-N limit should reproduce √(ξ₀(ξ₀ − D/2)) without the
+self-averaging assumption of §7, and the double-scaling limit at ξ₀ = D/2 gives the crossover.
+Neither has been done.
+
+**Status.** k = 1: density verified to order t⁹, not proved to all orders (a two-term
+recurrence check would do it). k ≥ 2: conjecture, supported as in the table; the density
+itself is not checked against the k = 2 stationary equation, only its normalisation against the
+series. A determinantal form of 𝒵_{N,k} is not worked out.
+
+## 10. Next steps
 
 1. Run N = 128 for ξ₀ = 0.4, 0.5, 0.6 to pin down κ and how it diverges at the transition.
 2. Test the gap criterion with a non-uniform Ξ whose singular values are bounded away from 0
@@ -404,7 +464,7 @@ large-N flows: (5.5) of the main note for the top, and the conjecture of §4 for
 4. A finite-N formula for ⟨Re Tr ΞU⟩ (Leutwyler–Smilga determinant) would make Γ_N exact at
    every N.
 
-## 10. Related work
+## 11. Related work
 
 From a literature search on 2026-12-18. The references were opened by a search agent; I have
 not re-read them myself, so check details before citing.
