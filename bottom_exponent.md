@@ -17,6 +17,7 @@ exponent γ_N lives at the other end, k = N, where the flow (5.5) of the main no
 | γ_N = O(1) (ξ_loc independent of N) iff Brezin–Gross is in its weak phase c = 0, i.e. ∫ dν(ξ)/\|ξ\| ≤ 2/D. Otherwise γ_N = κ/N. | conjecture, supported numerically |
 | Ξ = ξ₀I: **γ_N → √(ξ₀(ξ₀ − D/2))** for ξ₀ > D/2, and 0 below (§7). | derived at large N (closure assumed); matches numerics to ≈1% |
 | 2γ_N is the synchronisation rate of the reflection matrix; γ_j = DMPK ladder + E Re⟨f_j,ΞUf_j⟩ (§6). | exact |
+| Ξ = ξ₀I, finite N: γ₁ = σ_H²(1 − 1/2N) + (D/4N) t∂_t ln ₁F₂(N − ½; N, N; 4N²t²), t = ξ₀/D (§8). | conjecture from exact series to order t¹¹ |
 | γ_N for general Ξ; the 1/N coefficient κ in the gapless phase. | open |
 
 So γ_N *is* determined by Ξ, but through its whole singular-value law ν, and through a
@@ -327,7 +328,73 @@ would settle it.
    untested beyond the half-coupled case.
 5. The 1/N coefficient κ in the strong phase requires the next order of the same equation.
 
-## 8. Next steps
+## 8. Block method (after Grabsch) and an exact finite-N top exponent
+
+**Dictionary with Grabsch, arXiv:2611.34455.** His Riccati matrix Z ↔ our U; his QR factor Q ↔
+our flag F; his Y = Q†ZQ ↔ our Y = F†UF, with γ_k = ladder + ξ₀⟨Re Y_kk⟩ (§6). As in his case
+the law of Y is not known, but the first k columns of Y, C = (X₁; X₂), form a closed process
+when Ξ = ξ₀I. With only the inter-block rotation removed, the drift is
+
+  ∂X₁ = ξ₀(1 − X₁² + X₂†X₂), ∂X₂ = −2ξ₀X₂X₁, X₁†X₁ + X₂†X₂ = 1.
+
+This is his (16) with −E → ξ₀, on a compact (Stiefel) manifold. Γ_k = ladder + ξ₀⟨Re Tr X₁⟩.
+
+**Why Gibbs only at k = N.** The drift is the gradient of ⟨S, ·⟩ for a metric that weights the
+root space α by 1/α(H′), with H′ = (1,…,1,0,…,0) (k ones) labelling the k-plane orbit. The
+K-invariant noise weights all root spaces equally. For isotropic k-planes of U(N,N) the tangent
+roots have α(H′) ∈ {1, 2}: the k² directions inside the block are twice as hot as the 4k(N−k)
+others. At k = N only the value 2 occurs, so the law is Gibbs (BGW). For GL(N) Grassmannians
+only the value 1 occurs, which is why the MBM paper has a Gibbs law at every k. Grabsch's
+TΔ_{X₁} + (T/2)Δ_{X₂} is the same 2 : 1 structure.
+
+**k = 1 exactly.** x = ⟨f₁,Uf₁⟩ is a closed diffusion in the unit disk (Itô, any σ_A):
+
+  dx = [ξ₀(2 − x² − |x|²) − D x] dt + dη, E|dη|² = (2D/N) dt, E dη² = −(2D/N) x² dt.
+
+Only D enters. The radial noise variance is (D/N)(1 − r²) and the tangential one (D/N)(1 + r²),
+so the process is not reversible. For a density P with respect to the Haar weight
+(1 − |x|²)^{N−2} the stationary equation is
+
+  L₀P − ξ₀[(2 − x² − |x|²)∂P + c.c.] + 2(2N − 1)ξ₀ Re(x) P = 0,
+  L₀ = (2D/N)∂∂̄ − D(x∂ + x̄∂̄) − (D/N)(x²∂² + x̄²∂̄²).
+
+Checks of this equation: Haar is stationary at ξ₀ = 0; N = 1 gives the Bessel ratio I₁/I₀;
+N → ∞ gives the main-note value.
+
+**Result (conjecture, identified from exact series).** With t = ξ₀/D and m = E Re x,
+
+  **m = (1/4N) ∂_t ln 𝒵_{N,1}(t), 𝒵_{N,1} = ₁F₂(N − ½; N, N; 4N²t²),**
+
+  **γ₁ = σ_H²(1 − 1/2N) + (D/4N) t ∂_t ln ₁F₂(N − ½; N, N; 4N²t²).**
+
+How it was found: perturbation theory in ξ₀ on monomials, in exact rational arithmetic
+(`simulations/k1_series.py`). The coefficients of exp(4N∫m dt) = Σ z_n t^{2n} satisfy
+z_n/z_{n−1} = 2N²(2N + 2n − 3)/(n(N + n − 1)²) for n ≤ 6 and N ≤ 12
+(`k1_fit_ratios.py`). The closed form then matches the series to order t¹¹ for N = 2, 3, 7.
+
+Further checks (`k1_check.py`):
+
+* N = 1: ₁F₂(½; 1, 1; 4t²) = I₀(2t)², so m = I₁(2t)/I₀(2t), the k = N = 1 Gibbs value.
+* N → ∞: m → √(1 + 1/16t²) − 1/4t. At t = 1: 0.7792, 0.7804, 0.7807, 0.78075 for
+  N = 16, 64, 256, 1024, against 0.78078.
+* Simulations: agreement at the 0.01–0.02 level for N = 16–64, which is the simulation's
+  accuracy; not a sharp test.
+
+**Structure.** ₁F₂(N − ½; N, N; z) is a Beta(N − ½, ½) average over s of ₀F₁(; N; zs), and
+₀F₁(; N; ·) is the average of exp(c Re x) over the sphere S^{2N−1}. So 𝒵_{N,1} is a single
+integral over an auxiliary variable of a Bessel function: the same shape as Grabsch's
+𝒵_{N,k}. The natural normalisation is Γ_k = ladder + (D/4N) t∂_t ln 𝒵_{N,k}, with
+𝒵_{N,N} = Z_BGW² = (det[I_{i−j}(2Nt)])². A guess for general k is a matrix-argument ₁F₂ with a
+k×k argument; this is untested.
+
+**Not done.** A proof of the ₁F₂ formula (the stationary density P itself is not identified);
+k ≥ 2; and hence the exact finite-N γ_N = Γ_N − Γ_{N−1}, which would give the critical
+crossover at ξ₀ = D/2.
+
+**Scope.** The block closure needs Ξ = ξ₀ × unitary. For anisotropic Ξ the only tools are the
+large-N flows: (5.5) of the main note for the top, and the conjecture of §4 for the bottom.
+
+## 9. Next steps
 
 1. Run N = 128 for ξ₀ = 0.4, 0.5, 0.6 to pin down κ and how it diverges at the transition.
 2. Test the gap criterion with a non-uniform Ξ whose singular values are bounded away from 0
@@ -337,7 +404,7 @@ would settle it.
 4. A finite-N formula for ⟨Re Tr ΞU⟩ (Leutwyler–Smilga determinant) would make Γ_N exact at
    every N.
 
-## 9. Related work
+## 10. Related work
 
 From a literature search on 2026-12-18. The references were opened by a search agent; I have
 not re-read them myself, so check details before citing.
