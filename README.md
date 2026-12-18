@@ -35,6 +35,10 @@ repository, which ignores `notes/`.
 - `simulations/two_level.py`, `bottom_weights.py`, `bottom_outlier.py`,
   `bottom_bulk.py`, `bottom_bulk_analyse.py`: tests of the general-Xi
   formula (section 5).
+- `simulations/bottom_green.py`, `kappa_gapless.py`, `top_second_moment.py`: tests of the
+  Green's-function derivation (`bottom_exponent.md` §6, Appendix B.8, B.9, D.5): the row vector of
+  the two-sided Green's function, the 1/N coefficient in the strong phase, and the exact
+  second-moment exponent at the top.
 - `simulations/check_varprinciple.py`: checks that argmax of the free fitness
   reproduces the condensate weight and that sup F = (D/2) J_GH.
 - `simulations/cartan_classes.py`: the transition across ten symmetry classes

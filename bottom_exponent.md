@@ -11,7 +11,7 @@ $N\to\infty$ and says nothing at $k=N$.
 **Plan.** §1 sets up the exact reduction. §2–3 give the stationary law of the $k\times k$ block for
 $\Xi=\xi_0I$ and, from it, every exponent at every $N$. §4 takes $N\to\infty$ and obtains
 $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$. §5–6 treat general $\Xi$. Appendix A is the proof of §2, Appendix B collects all
-numerical checks, Appendix C is an independent large-$N$ closure.
+numerical checks, Appendix C is an independent large-$N$ closure, Appendix D has the details of §5–6.
 
 Math is written with `$…$` and `$$…$$` (renders in the VS Code preview, GitHub and pandoc).
 
@@ -24,10 +24,10 @@ Math is written with `$…$` and `$$…$$` (renders in the VS Code preview, GitH
 | $\Xi=\xi_0I$: the $k\times k$ block has stationary density $P_k(X)=\int_{U(k)}dV\,\lvert\det(1+V)\rvert^{2(N-k)}e^{2Nt\operatorname{Re}\operatorname{Tr}[(1+V)X]}$, $t=\xi_0/D$ (§2). | proved (Appendix A) |
 | Hence $\Gamma_k=\sigma_H^2k(1-\tfrac{k}{2N})+\tfrac{D}{4N}\,t\partial_t\ln\mathcal Z_{N,k}$, with $\mathcal Z_{N,1}={}_1F_2(N-\tfrac12;N,N;4N^2t^2)$ and $\mathcal Z_{N,N}=Z_{\mathrm{BGW}}^2$ (§3). | exact |
 | $\Xi=\xi_0I$: $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$ for $\xi_0>D/2$, and $0$ below (§4). | weak phase: saddle point of the exact formula. Strong phase: saddle evaluated numerically only; the closure of Appendix C gives 0. Simulations agree to $\approx1\%$ (Appendix B) |
-| General $\Xi$: $\gamma_N\to g$ with $\int d\nu_+\,\xi/(\xi^2-g^2)=2/D$; weights $(D/2)\nu/(\lvert s\rvert-g\operatorname{sgn}s)$; bottom-edge transition $\gamma_N=\min(g_\ast,\xi_o)$ (§5). | derived at large $N$ by SCBA + ladder diagrams (§6), not proved; confirmed numerically on two-level, one-weak-channel and continuous (uniform, semicircle) $\Xi$ |
-| The Brezin–Gross parameter is the band-centre self-energy of the wire, $cD^2=\eta^2$; $2g$ is the decay rate of the diffuson (§6). | SCBA reproduces the Brezin–Gross condition exactly |
-| Gapless phase: $N\gamma_N\to\kappa=\dfrac1{2\eta^2\langle r^{-3}\rangle}+\dfrac{\sigma_H^2-\sigma_A^2}4$, $r=\sqrt{\xi^2+\eta^2}$ (§6.5). | from the diffusion constant of the ladder plus DMPK universality; agrees with simulations within errors (3–5%) |
-| A proof of §6 (exactness of non-crossing diagrams; the link between the diffuson profile and $w_N$); the crossover at $\xi_0=D/2$. | open |
+| General $\Xi$, weak phase: $\gamma_N\to g$ with $\int d\nu_+\,\xi/(\xi^2-g^2)=2/D$; weights $(D/2)\nu(ds)/\lvert s-g\rvert$; bottom-edge transition $\gamma_N=\min(g_\ast,\xi_o)$ (§5). | derived at large $N$ from the two-sided Green's function (SCBA + ladder, §6), not proved; confirmed numerically on two-level, one-weak-channel and continuous $\Xi$ (B.7) |
+| The Brezin–Gross constant is the band-centre self-energy of the wire, $\eta=D\sqrt c$ (§6.2). | SCBA reproduces the Brezin–Gross condition exactly |
+| Strong phase: weights $(D/2)\nu(ds)/\sqrt{s^2+cD^2}$ and $N\gamma_N\to1/(2\ell_{\mathrm{eff}})$, eq. (5.3). | from the ladder, the Einstein relation and DMPK universality (§6.4); agrees with simulations within errors of 3–5% (B.9) |
+| A proof of §6: exactness of non-crossing diagrams; why $w_N$ and $\Pi_-^\dagger w_N$ share their weights. The crossover at $\xi_0=D/2$. | open |
 
 ## 1. Setup: the reflection matrix and the flag
 
@@ -221,339 +221,162 @@ point. (iii) Asymptotic freeness of $U$ and $W$, which is standard. (iv) That $O
 $\ln\mathcal Z_{N,k}$ depend smoothly on $\kappa$, so that they contribute $O(1/N)$ to $\gamma_N$.
 
 **Not done.** The strong-phase $\Phi$ in closed form; the coefficient $\kappa$ of $\gamma_N=\kappa/N$ from this formula
-(§6.5 obtains it another way); the double-scaling
+((5.3) obtains it another way); the double-scaling
 crossover at $\xi_0=D/2$ (both need the $O(N)$ term of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$); the bulk density of exponents
 $\gamma(\kappa)$ for $\kappa<1$, which needs the full saddle of $\mathcal S$.
 
-## 5. General $\Xi$: the bottom formula (conjecture) and a bottom-edge transition
+## 5. General $\Xi$: the bottom formula and a bottom-edge transition
 
 Notation: $\nu_+$ is the law of the singular values $\xi\ge0$ of $\Xi$, $\nu$ its symmetrisation (the spectral
-law of $S$), $w_N$ the bottom flag vector in $\mathbb C^{2N}$, and $M_N(ds)=\langle w_N,E_S(ds)\,w_N\rangle$ its spectral
-measure on $S$. The top vector has $M_1(ds)=(D/2)\,\nu(ds)/(a_\ast-s)$ (main note).
+law of $S$), $w_N=(y,Uy)/\sqrt2$ the bottom flag vector in $\mathbb C^{2N}$, and $M_N(ds)=\langle w_N,E_S(ds)\,w_N\rangle$ its
+spectral measure on $S$. The top vector has $M_1(ds)=(D/2)\,\nu(ds)/(a_\ast-s)$ (main note). $c$ and
+$s_i=\sqrt{\xi_i^2/D^2+c}$ are the Brezin–Gross quantities of §1.2.
 
-**Conjecture.** Let $g\in[0,\xi_{\min})$ solve
+**Result** (large $N$; derived in §6 by a diagrammatic argument, not proved).
 
-$$\boxed{\ \int d\nu_+(\xi)\,\frac{\xi}{\xi^2-g^2}=\frac2D\ }$$
+* **Weak phase**, $\int d\nu_+/\xi\le2/D$ ($c=0$). Let $g\in[0,\xi_{\min})$ solve
 
-* If $\int d\nu_+/\xi>2/D$ there is no root: $\gamma_N\to0$ (gapless). This is the Brezin–Gross criterion of §1.2.
-* Otherwise $\gamma_N\to g$, and
+$$\boxed{\ \int d\nu_+(\xi)\,\frac{\xi}{\xi^2-g^2}=\frac2D\ }\tag{5.1}$$
 
-$$M_N(ds)=\frac D2\,\frac{\nu(ds)}{\lvert s\rvert-g\operatorname{sgn}s}.$$
+  Then $\gamma_N\to g$ and
 
-  The normalisation of $M_N$ is the equation for $g$, and $\int s\,M_N=g$ holds identically, so the form is
-  self-consistent.
-* If the left side is still below $2/D$ as $g\to\xi_{\min}$, then $\gamma_N\to\xi_{\min}$, with a condensate on
-  the weakest channel. For one weak channel $\xi_o$ below a bulk with root $g_\ast$:
+$$M_N(ds)=\frac D2\,\frac{\nu(ds)}{\lvert s-g\rvert}.\tag{5.2}$$
 
-$$\gamma_N\to\min(g_\ast,\xi_o),\qquad\text{overlap}\to1-\frac D2\int d\nu_+\,\frac{\xi}{\xi^2-\xi_o^2}\quad(\xi_o<g_\ast).$$
+  The normalisation of $M_N$ is (5.1), and $\int s\,M_N=g$ holds identically.
+* **Strong phase**, $\int d\nu_+/\xi>2/D$ ($c>0$). There is no root, $\gamma_N\to0$, and
 
-This is the mirror image of the top result $\gamma_1-(\sigma_H^2-D/2)=\max(a_\ast,\xi_1)$: the same
-house-of-cards form, with $a_\ast-s$ replaced by $\operatorname{sgn}(s)(s-g)$. For $\Xi=\xi_0I$ it reduces to the
-derived result of Appendix C and §4, $g^2=\xi_0^2-D\xi_0/2$.
+$$M_N(ds)=\frac D2\,\frac{\nu(ds)}{\sqrt{s^2+cD^2}},\qquad N\gamma_N\to\frac1{2\ell_{\mathrm{eff}}},\qquad\frac1{\ell_{\mathrm{eff}}}=\frac{D}{c\,\tfrac1N\sum_is_i^{-3}}+\frac{\sigma_H^2-\sigma_A^2}2 .\tag{5.3}$$
 
-**Numerical tests** ($D=1$, $\sigma_A=0$). The predictions were fixed before the runs.
+  The normalisation of $M_N$ is the Brezin–Gross condition $\tfrac1N\sum_i1/s_i=2$. At $\Xi=0$, $\ell_{\mathrm{eff}}=\ell$.
+  For $\Xi=\xi_0I$: $N\gamma_N\to\dfrac{D}{4(1-4t^2)}+\dfrac{\sigma_H^2-\sigma_A^2}4$, $t=\xi_0/D$.
+* **Bottom edge.** If the left side of (5.1) is still below $2/D$ as $g\to\xi_{\min}$, then $\gamma_N\to\xi_{\min}$, with
+  a condensate on the weakest channel. For one weak channel $\xi_o$ below a bulk with root $g_\ast$:
 
-Two-level $\Xi=\operatorname{diag}(\xi_a\text{ on }N/2\text{ channels},\ \xi_b\text{ on }N/2)$, `two_level.py`; $\pm\approx0.004$:
+$$\gamma_N\to\min(g_\ast,\xi_o),\qquad\text{overlap}\to1-\frac D2\int d\nu_+\,\frac{\xi}{\xi^2-\xi_o^2}\quad(\xi_o<g_\ast).\tag{5.4}$$
 
-| $(\xi_a,\xi_b)$ | $\int d\nu_+/\xi$ | predicted $\gamma_N$ | measured, $N=32/64$ |
-|---|---|---|---|
-| (1, 3) | 0.67 | 0.8515 | 0.865, 0.863 |
-| (0.75, 1.5) | 1.00 | 0.5740 | 0.588, 0.579 |
-| (0.4, 3) | 1.42 | 0.2255 | 0.230, 0.229 |
-| (0.2, 3) | 2.67 | 0 | 0.027, 0.006 ($N\gamma_N=0.9,\,0.4$) |
+**Remarks.**
 
-The (0.4, 3) case is gapped although its weak channels alone ($\xi=0.4<D/2$) would be gapless.
-The measured values sit 0.004–0.012 above the prediction. That is the size of the finite-$N$
-terms ($\sigma_H^2/(2N)$ and the $O(1/N)$ noise normalisation of these runs); for (1, 3) it does not
-shrink between $N=32$ and $64$ within errors.
+* *Mirror of the top.* The top result is $\gamma_1-(\sigma_H^2-D/2)=\max(a_\ast,\xi_1)$ with $\int d\nu(s)/(a_\ast-s)=2/D$.
+  Equation (5.1) is $\int d\nu(s)/\lvert s-g\rvert=2/D$: the same equation $\int d\nu(s)/\lvert s-a\rvert=2/D$, solved above the
+  spectrum of $S$ for the top ($a=a_\ast$) and inside its gap for the bottom ($a=g$).
+* *Equipartition.* (5.2) says that every channel has the same local Rayleigh quotient,
+  $\langle w_N,\Pi_iS\,w_N\rangle=g\,\langle w_N,\Pi_iw_N\rangle$, with channel weight $\langle w_N,\Pi_iw_N\rangle=(D/N)\,\xi_i/(\xi_i^2-g^2)$ ($\Pi_i$ projects
+  on the two modes $\pm\xi_i$ of channel $i$). The top vector has no such property.
+* *Uniform coupling.* For $\Xi=\xi_0I$, (5.1) gives $g^2=\xi_0^2-D\xi_0/2$, the result of §4 and Appendix C.
+* *Both phases at once.* With $r_i=Ds_i=\sqrt{\xi_i^2+cD^2}$: $\tfrac D2\int d\nu_+\,r/(r^2-g^2)=1$ and $c\,g=0$.
 
-Weights of $w_N$ on the four eigenspaces $s=+\xi_a,\,-\xi_a,\,+\xi_b,\,-\xi_b$ (`bottom_weights.py`):
+Numerical tests: Appendix B.7 (value of $\gamma_N$, weights, bottom edge), B.8 (the step of §6.3 that is
+not derived) and B.9 (the $1/N$ coefficient). The predictions were fixed before the runs.
 
-| case | measured | predicted |
-|---|---|---|
-| (1, 3), $N=64$ | 0.839, 0.069, 0.059, 0.033 | 0.839, 0.069, 0.059, 0.033 |
-| (0.4, 3), $N=32$ | 0.703, 0.211, 0.046, 0.040 | 0.705, 0.209, 0.046, 0.040 |
-| (0.75, 1.5), $N=32$ | 0.700, 0.096, 0.144, 0.061 | 0.702, 0.098, 0.138, 0.062 |
+## 6. Derivation of §5: the two-sided Green's function
 
-The same runs reproduce the top-vector weights $(D/2)\nu/(a_\ast-s)$ to 0.001.
+The transfer equation is the band-centre equation of a disordered wire. At large $N$ the mean of its
+Green's function is given by the self-consistent Born approximation (SCBA) and its second moment by
+the ladder sum (the diffuson). The first reproduces the Brezin–Gross condition, the second gives
+(5.1)–(5.4). This is a derivation by large-$N$ diagrammatics; its assumptions are listed in §6.5 and the
+algebra is in Appendix D.
 
-One weak channel $\xi_o$ in a bulk $\xi=2$ ($g_\ast=1.732$), `bottom_outlier.py`, $N=64$:
+### 6.1 Setup
 
-| $\xi_o$ | $\gamma_N$ (pred) | $\gamma_{N-1}$ (pred 1.732) | overlap (pred) |
-|---|---|---|---|
-| 0.5 | 0.508 (0.500) | 1.743 | 0.729 (0.733) |
-| 1.0 | 1.005 (1.000) | 1.750 | 0.666 (0.667) |
-| 1.4 | 1.399 (1.400) | 1.746 | 0.521 (0.510) |
-| 1.9 | 1.730 (1.732) | 1.755 | 0.023 (0) |
+Write $x$ for the position along the wire and $dX=d\mathcal H+d\mathcal A$. The equation
+$\partial_x\psi=(S+\dot X)\psi$ is $H\psi=0$ for the Hermitian operator $H=i\Sigma\,\partial_x-i\Sigma(S+\dot X)$: $N$ right movers and
+$N$ left movers, coupled by the mass matrix $\Xi$ and by white-noise disorder. An energy $E$ replaces
+$S$ by $S-iE\Sigma$. The clean wire is an insulator with gaps $\xi_i$.
 
-**Continuous bulk laws** (`bottom_bulk.py`, `bottom_bulk_analyse.py`; $N=64$, $T=600$, $D=1$).
-$\xi_i$ are the quantiles of the law; $g$ is the root of the discrete-$N$ equation.
+Let $L(x)$ be the Lagrangian plane of §1.1 (solutions decaying to the left; a function of the
+disorder at $x'<x$), and $L_+(x)$ the plane of solutions decaying to the right (a function of the
+disorder at $x'>x$, hence independent of $L(x)$). Let $\Pi_-$ be the projector on $L$ along $L_+$ and
+$\Pi_+=1-\Pi_-$. The Green's function, defined by $(\partial_x-S-\dot X)\,\mathcal G(x,x')=\delta(x-x')$ and decay at both ends, is
 
-| law of $\xi$ | $\int d\nu_+/\xi$ | $g$ | measured $\gamma_N$ | bulk weights, measured / predicted |
-|---|---|---|---|---|
-| uniform [0.35, 0.8] | 1.84 | 0.1415 | 0.139 | 0.99 – 1.02 |
-| semicircle [0.4, 0.9] | 1.60 | 0.2575 | 0.257 | 0.99 – 1.02 |
-| uniform [0.45, 1.2] | 1.31 | 0.3711 | 0.380 | 1.00 – 1.01 |
-| uniform [0.3, 2] | 1.12 | 0.2953 | 0.305 | 0.99 – 1.10 |
-| semicircle [0.6, 1.6] | 0.96 | 0.5974 | 0.606 | 0.99 – 1.02 |
-| uniform [1, 3] | 0.55 | 1.0053 | 1.024 | 1.01 – 1.05 |
-| semicircle [2, 4] | 0.34 | 2.0481 | 2.061 | 1.01 – 1.07 |
-| uniform [0.3, 0.6] | 2.31 | none (gapless) | 0.023 ($N\gamma_N=1.5$) | see below |
+$$\mathcal G(x,x')=\begin{cases}\ \ T(x,x')\,\Pi_+(x')&x>x'\\ -T(x,x')\,\Pi_-(x')&x<x'\end{cases}\qquad\lVert\mathcal G(x,x')\rVert\sim e^{-\gamma_N\lvert x-x'\rvert}.\tag{6.1}$$
 
-"Bulk weights" is the ratio of the measured channel weight $N(p_i^++p_i^-)$ to $(D/2)\,\xi_i/(\xi_i^2-g^2)$,
-in six groups of channels, leaving out the two weakest. In the first three rows $g$ is well inside
-the gap and $w_N$ is spread over all channels. In the last four gapped rows $g$ is within 0.01–0.02
-of $\xi_{\min}$ and the weakest channel carries 0.2–0.5 of the weight; that weight is sensitive to
-$1/N$ shifts of $g$, which is where the larger deviations sit.
+The decay rate is $\gamma_N$ because that is the slowest rate inside $L_+$ going forward and inside $L$ going
+backward.
 
-**Equipartition.** The weights $(D/4N)/(\xi_i\mp g)$ are equivalent to two statements:
+### 6.2 The mean: SCBA is the Brezin–Gross condition
 
-* every channel has the same local Rayleigh quotient, $\langle w_N,\Pi_iS\,w_N\rangle=g\,\langle w_N,\Pi_iw_N\rangle$ for all $i$
-  ($\Pi_i$ projects on the two modes $\pm\xi_i$ of channel $i$);
-* the channel weight is $m_i=\langle w_N,\Pi_iw_N\rangle=(D/N)\,\xi_i/(\xi_i^2-g^2)$.
+The disorder has the index structure of a Gaussian unitary matrix ($\mathbb E\lvert dB_{ij}\rvert^2=\sigma_H^2dt/N$), so at large $N$
+only non-crossing diagrams contribute. For white noise the self-energy is local, and the mean
+$\bar{\mathcal G}=\mathbb E\,\mathcal G$ is the Green's function of a constant generator $\bar S$:
 
-Measured local quotients in four groups of channels: 0.255, 0.248, 0.254, 0.258 for
-semicircle [0.4, 0.9] ($g=0.2575$); 0.370, 0.373, 0.378, 0.385 for uniform [0.45, 1.2]
-($g=0.371$). The top vector has no such property (its local quotient is $\xi_i^2/a_\ast$).
+$$\bar S=S+\tfrac12\,\mathbb E\big[dX\,(\Pi_+-\Pi_-)\,dX\big]/dx,\qquad\Pi_+-\Pi_-=-\operatorname{sgn}\bar S .$$
 
-In the $N$-channel language ($y$ the bottom direction of $A$, $M=\Xi U$ its generator, $a_i=\lvert y_i\rvert^2$)
-the first statement reads $\operatorname{Re}\bar y_i(My)_i=g\,a_i$, and with the stationarity of $a_i$ the missing
-identity becomes a flux balance:
+(For the one-sided propagator $T$ the bracket is $1$ and this is the Itô drift.) The solution is
+$\bar S=S-\eta\,\Sigma$ with (Appendix D.1)
 
-$$\operatorname{Re}\langle y,[\Pi_i,M]\,y\rangle=\frac D2\Big(a_i-\frac1N\Big).$$
+$$\eta=\frac D2\cdot\frac1N\sum_i\frac{\eta}{\sqrt{\xi_i^2+\eta^2}}.\tag{6.2}$$
 
-The right side is half the rate at which the noise relaxes $a_i$ to $1/N$. Not derived, and this
-$N$-channel rewriting has not itself been checked numerically; the tested statements are the
-weights and local quotients above.
+Either $\eta=0$, or $\tfrac D2\cdot\tfrac1N\sum_i(\xi_i^2+\eta^2)^{-1/2}=1$, which has a solution iff $\int d\nu_+/\xi>2/D$. With $\eta=D\sqrt c$ this
+is the Brezin–Gross condition of §1.2, and $\sqrt{\xi_i^2+\eta^2}=Ds_i$. So:
 
-**Gapless phase: the Brezin–Gross parameter.** For uniform [0.3, 0.6] the weights are symmetric,
-$p_i^+\approx p_i^-$, and follow
+* weak phase $=$ insulator: $\eta=0$, the mean Green's function is the clean one;
+* strong phase $=$ metal: $\eta=D\sqrt c$ is the self-energy at the band centre, and $2\sqrt c$ is the density of
+  states there relative to the wire with $\Xi=0$.
 
-$$N\,p_i^\pm=\frac{D/4}{\sqrt{\xi_i^2+cD^2}},\qquad\frac D2\int\frac{d\nu_+}{\sqrt{\xi^2+cD^2}}=1 .$$
+### 6.3 The second moment: the diffuson gives $g$
 
-The normalisation is exactly the Brezin–Gross condition $\tfrac1N\sum_i1/s_i=2$ of §1.2, so $c$ is their
-parameter (here $cD^2=0.057$). Measured against predicted, in eight groups of channels:
-0.612 0.595 0.543 0.509 0.474 0.445 0.419 0.403 against 0.627 0.583 0.543 0.507 0.475 0.447
-0.421 0.398; the unregularised $(D/4)/\xi$ would give 0.785 … 0.430. One run only.
+Let $\mathcal R(x)=\mathbb E\big[\mathcal G(x,0)\,\rho\,\mathcal G(x,0)^\dagger\big]$ for a source $\rho$. The non-crossing diagrams are the ladder
 
-So in both phases the weights are $(D/2)\,\nu(s)/r(s)$ with a "rate" $r(s)$: $r=\lvert s\rvert-g\operatorname{sgn}s$ when
-$c=0$, and $r=\sqrt{s^2+cD^2}$ when $g=0$. The bottom vector looks like the soft mode of the
-Brezin–Gross saddle: massless with profile $1/s_i$ in the strong phase, and with gap $g$ in the
-weak phase. This is consistent with §1.3, where $2\gamma_N$ is the slowest relaxation rate of $U$. It
-suggests deriving this section's conjecture from the stability operator of the large-$N$ BGW solution
-rather than from the vector flow. This is done in §6. (For $\Xi=\xi_0I$, §4 does obtain $\gamma_N$ from a Brezin–Gross saddle,
-with the same $c$ appearing in the strong phase.)
+$$\mathcal R(x)=\bar{\mathcal G}(x)\rho\,\bar{\mathcal G}(x)^\dagger+\int dx'\ \bar{\mathcal G}(x-x')\,\mathcal N[\mathcal R(x')]\,\bar{\mathcal G}(x-x')^\dagger,\qquad\mathcal N[\mathcal R]=\mathbb E\big[dX\,\mathcal R\,dX^\dagger\big]/dx .\tag{6.3}$$
 
-**What is derived and what is not.** Write $J=2P_L-1$ (reflection across the Lagrangian plane;
-$Jw_N=w_N$, $\Sigma J\Sigma=-J$). Then, in Stratonovich form,
+$\mathcal N[\mathcal R]$ is a multiple of the identity in each of the two $N\times N$ blocks (Appendix D.1).
 
-$$dw_N=-J(S\,dt+d\mathcal H)\,w_N+\big(g\,dt+\langle w_N,d\mathcal H\,w_N\rangle\big)w_N+d\mathcal A\,w_N,$$
+**Weak phase.** $\bar{\mathcal G}(z)=\operatorname{sgn}(z)\,e^{-\lvert S\rvert\lvert z\rvert}E_{\mp}$, where $E_\pm=E_S(\pm s>0)$ and the lower sign is for $z>0$. Only
+$n(x)=\operatorname{Tr}\mathcal R(x)$ feeds back:
 
-$$dJ=(S\,dt+d\mathcal H)-J(S\,dt+d\mathcal H)J+[d\mathcal A,J].$$
+$$n(x)=n_0(x)+\frac D2\int dx'\,\Big[\frac1N\sum_ie^{-2\xi_i\lvert x-x'\rvert}\Big]\,n(x').\tag{6.4}$$
 
-At large $N$ the noise gives the same mutation term as at the top, and for any test function $f$
+Away from the source $n\propto e^{-2g\lvert x\rvert}$ with $1=\tfrac D2\int d\nu_+(\xi)\int dz\,e^{-2\xi\lvert z\rvert+2gz}$, which is (5.1). By (6.1) and
+assumption 2 below, $\gamma_N\to g$.
 
-$$\frac d{dt}\langle w_N,f(S)\,w_N\rangle=-2\operatorname{Re}\langle w_N,f(S)\,JS\,w_N\rangle+(2g-D)\langle w_N,f(S)\,w_N\rangle+D\!\int\!f\,d\nu .$$
+*Weights.* The last rung of the ladder gives the profile of the mode: for $x>0$,
+$\mathcal R\propto\tfrac D{4N}\big[E_-/(\lvert S\rvert-g)+E_+/(\lvert S\rvert+g)\big]$. This is the second moment of the direction of the columns of
+$\mathcal G(x,0)$, which is $\Sigma\,\Pi_-^\dagger w_N$ up to a mirror reflection (Appendix D.3). $\Sigma$ exchanges $E_+$ and $E_-$, so
+$\Pi_-^\dagger w_N$ has the weights (5.2). That $w_N$ itself has the same weights as $\Pi_-^\dagger w_N$ is **not derived**;
+it holds numerically to three digits (Appendix B.8).
 
-This holds up to the usual self-averaging. The one term that does not close is
-$\langle w_N,f(S)\,JS\,w_N\rangle$. The conjecture is equivalent to the stationary identity
+*Bottom edge.* If one channel has $\xi_o<g$, the unscattered term $\bar{\mathcal G}\rho\bar{\mathcal G}^\dagger\sim e^{-2\xi_ox}$ decays more slowly
+than the ladder. The rate is then $\min(g,\xi_o)$, and the unscattered fraction of $n$ is the overlap in (5.4).
 
-$$\operatorname{Re}\big\langle w_N,\,f(S)\,(J-\operatorname{sgn}S)(S-g)\,w_N\big\rangle=-\frac D2\,\langle w_N,f(S)\,w_N\rangle\quad\text{for all }f,$$
+*Top exponent.* The same ladder with the one-sided propagator $\theta(z)e^{Sz}$ in place of $\bar{\mathcal G}$ gives
+$\int d\nu(s)/(a_\ast-s)=2/D$.
 
-i.e. $J$ may be replaced by $\operatorname{sgn}(S)$ at the cost of a shift $D/2$. **This is not derived.** It is
-not the naive statement "the plane is frozen at $U=1$": the diagonal of $J$ in the eigenbasis of $S$
-is $\operatorname{sgn}(s)\operatorname{Re}U_{ii}\ne\operatorname{sgn}(s)$, and the off-diagonal part contributes at the same order. For
-$\Xi=\xi_0I$ the identity follows from Appendix C.
+### 6.4 Strong phase: diffusion and the $1/N$ coefficient
 
-Two leads for a derivation:
+With $\eta>0$, $\bar{\mathcal G}(z)=\operatorname{sgn}(z)\,e^{-r\lvert z\rvert}\,\tfrac12\big(1-\operatorname{sgn}(z)\,\bar S/r\big)$, $r=\sqrt{\Xi^2+\eta^2}$. Equation (6.4) at $g=0$ becomes
+$1=\tfrac D2\cdot\tfrac1N\sum_i1/r_i$, which is (6.2): the diffuson is massless, so $\gamma_N\to0$, and its profile is
+$\tfrac D{4N}\,r^{-1}$ on both $E_\pm$, the weights in (5.3).
 
-* $w_N\propto P_Lu$, where $u$ obeys the linear equation $du=-(S\,dt+dX^\dagger)u$.
-* The flag-resolved matrix measure $W^\dagger E_S(ds)W$ in the QR gauge, where
-  $dw_j=Sw_j-2\sum_{i<j}w_iH_{ij}-w_jH_{jj}$ with $H=W^\dagger SW$. A kinetic closure of its
-  off-diagonal elements would also give the bulk of the Lyapunov spectrum.
+At next order in gradients the ladder gives Fick's law for $n$ and the conserved current $j=\operatorname{Tr}\Sigma\mathcal R$
+(Appendix D.2):
 
-## 6. Derivation of §5: self-consistent Born approximation and the diffuson
+$$j=-\mathcal D\,\partial_xn,\qquad\mathcal D=\frac{\tfrac14\,\eta D\,\langle r^{-3}\rangle}{1+\tfrac12\,\eta^2\langle r^{-3}\rangle(\sigma_H^2-\sigma_A^2)},\qquad\langle r^{-3}\rangle=\frac1N\sum_ir_i^{-3}.$$
 
-§5 follows from two standard large-$N$ statements about the *two-sided* Green's function of the
-wire: the self-consistent Born approximation (SCBA) for its mean, and the ladder sum for its second
-moment. The Brezin–Gross parameter $c$ is the SCBA self-energy, and $2g$ is the decay rate (the
-"mass") of the diffuson. This is the precise version of "stability operator of the BGW saddle".
-It is a derivation at the level of large-$N$ diagrammatics, not a proof; the assumptions are listed
-in §6.7.
+With the Einstein relation (density of states $2\eta/D$ per channel, §6.2) the Ohmic conductance of a
+length $L$ is $N\ell_{\mathrm{eff}}/L$ with $\ell_{\mathrm{eff}}=2\mathcal D\cdot2\eta/D$. A diffusive wire of the unitary class with mean free path
+$\ell_{\mathrm{eff}}$ has $\gamma_N=1/(2N\ell_{\mathrm{eff}})$ (the DMPK ladder of §1.3). This is (5.3).
 
-### 6.1 The wire as a massive Dirac Hamiltonian
+### 6.5 What is assumed
 
-$\partial_x\psi=(S+\dot{\mathcal H}+\dot{\mathcal A})\psi$ is the zero-energy equation $H\psi=0$ of the Hermitian operator
+1. Non-crossing diagrams (SCBA and ladder) are exact as $N\to\infty$. This is standard for $N$-orbital
+   models and is not proved here.
+2. $2\gamma_N$ is the decay rate of the second moment $\mathbb E\lVert\mathcal G\rVert^2$. The finite-length exponent fluctuates by
+   $O(1/N)$, so the two rates differ by $O(1/N)$.
+3. For the weights of $w_N$: that $w_N$ and $\Pi_-^\dagger w_N$ have the same weights on $S$ (tested, B.8).
+4. For $\ell_{\mathrm{eff}}$: the Einstein relation, and DMPK universality of the diffusive wire (tested, B.9).
 
-$$H=i\Sigma\,\partial_x-i\Sigma\big(S+\dot{\mathcal H}+\dot{\mathcal A}\big),\qquad -i\Sigma S=\begin{pmatrix}0&-i\Xi\\ i\Xi&0\end{pmatrix}.$$
-
-This is an $N$-flavour Dirac fermion (right and left movers, velocity $\Sigma$) with mass matrix $\Xi$
-and white-noise disorder of total strength $D$, each matrix element of variance $\propto1/N$. Energy
-$E$ replaces $S$ by $S-iE\Sigma$. The clean wire is an insulator with gaps $\xi_i$; $\gamma_N$ is the inverse
-localisation length at the band centre.
-
-Let $D_-(x)=L(x)$ be the plane of solutions that decay to the left (the Lagrangian plane of §1,
-a function of the disorder at $y<x$) and $D_+(x)$ the plane of solutions that decay to the right
-(a function of the disorder at $y>x$, hence independent of $L(x)$; in law $D_+=\Sigma L'$ with $L'$ an
-independent copy of $L$). With $\Pi_L$ the projector on $L$ along $D_+$ and $\Pi_R=1-\Pi_L$,
-
-$$G(x,x')=K(x,x')\,i\Sigma,\qquad K(x,x')=\begin{cases}\ \ T(x,x')\,\Pi_R(x')&x>x'\\ -T(x,x')\,\Pi_L(x')&x<x'\end{cases}$$
-
-and $\lVert K(x,x')\rVert\sim e^{-\gamma_N\lvert x-x'\rvert}$, because $\gamma_N$ is the slowest decay rate inside $D_+$ (forward) and
-inside $L$ (backward).
-
-### 6.2 Mean Green's function: SCBA reproduces Brezin–Gross
-
-At large $N$ only non-crossing diagrams survive (the noise has the GUE index structure,
-$\mathbb E\lvert dB_{ij}\rvert^2=\sigma_H^2dt/N$). For white noise the self-energy is local. In transfer form, $\bar K=\mathbb E K$ obeys
-$(\partial_x-M)\bar K=\delta$ with
-
-$$M=S-\eta_0\Sigma+\tfrac12\,\mathbb E\big[dX\,Q\,dX\big]/dt,\qquad Q=\Pi_R-\Pi_L=2K(x,x),\qquad dX=d\mathcal H+d\mathcal A,$$
-
-($\eta_0\to0^+$ is the imaginary part of the energy; for the one-sided propagator $Q=1$ and this is
-the usual Itô drift). The noise averages are
-
-$$\mathbb E[d\mathcal H\,Q\,d\mathcal H]=\frac{\sigma_H^2dt}{N}\begin{pmatrix}\operatorname{tr}Q_{22}&0\\0&\operatorname{tr}Q_{11}\end{pmatrix},\qquad\mathbb E[d\mathcal A\,Q\,d\mathcal A]=-\frac{\sigma_A^2dt}{N}\begin{pmatrix}\operatorname{tr}Q_{11}&0\\0&\operatorname{tr}Q_{22}\end{pmatrix}.$$
-
-Self-consistency: $Q=-\operatorname{sgn}M$. Try $M=S-\eta\Sigma$. Then $M^2=\Xi^2+\eta^2=:r^2$ (per channel
-$r_i=\sqrt{\xi_i^2+\eta^2}$), $Q=-M/r$, $\operatorname{tr}Q_{11}=-\operatorname{tr}Q_{22}=\sum_i\eta/r_i$, and both noises add with the same sign:
-
-$$\boxed{\ \eta=\eta_0+\frac D2\cdot\frac1N\sum_i\frac{\eta}{\sqrt{\xi_i^2+\eta^2}}\ }$$
-
-* **Insulator**, $\eta=0$: always a solution; it is the stable one iff $\tfrac D2\int d\nu_+/\xi<1$. Then $\bar K$ is the
-  clean propagator: the disorder does not renormalise the mean Green's function at all.
-* **Metal**, $\eta>0$ with $\tfrac D2\int d\nu_+/\sqrt{\xi^2+\eta^2}=1$, when $\tfrac D2\int d\nu_+/\xi>1$.
-
-This is exactly Brezin–Gross (§1.2): $s_i=r_i/D$, $c=\eta^2/D^2$, weak phase $=$ insulator, strong phase
-$=$ metal. So $c$ is the square of the band-centre self-energy, and $2\eta/D=\tfrac1N\sum_i\eta/r_i$ is the density
-of states at the band centre relative to the massless wire. In terms of §1, $Q_{11}=(1+W)(1-W)^{-1}$
-with $W=U^\dagger U'$ ($U'$ the unitary of $D_+$), so $\eta\ne0$ means that $W$ has eigenphases at $0$.
-
-### 6.3 Second moment: the diffuson gives $g$
-
-Let $R(x)=\mathbb E\big[K(x,0)\,\rho\,K(x,0)^\dagger\big]$. The non-crossing diagrams for the second moment are the
-ladder:
-
-$$R(x)=\bar K(x)\rho\bar K(x)^\dagger+\int dy\ \bar K(x-y)\,\mathcal N[R(y)]\,\bar K(x-y)^\dagger,$$
-
-$$\mathcal N[R]=\mathbb E[dX\,R\,dX^\dagger]/dt=\frac1N\begin{pmatrix}\sigma_H^2\operatorname{tr}R_{22}+\sigma_A^2\operatorname{tr}R_{11}&0\\0&\sigma_H^2\operatorname{tr}R_{11}+\sigma_A^2\operatorname{tr}R_{22}\end{pmatrix}.$$
-
-*Insulator.* $\bar K(z)=\operatorname{sgn}(z)\,e^{-\lvert S\rvert\lvert z\rvert}P_{\mp}$, with $P_-$ ($z>0$) and $P_+$ ($z<0$) the projectors on the
-modes $s=-\xi_i$ and $s=+\xi_i$. Since $\mathcal N[R]$ is a scalar in each block and $(P_\pm)_{11}=(P_\pm)_{22}=\tfrac12$ per
-channel, only the total $\mathcal T(x)=\operatorname{tr}R(x)$ feeds back:
-
-$$\mathcal T(x)=\mathcal T_0(x)+\frac D2\int dy\ \Big[\frac1N\sum_ie^{-2\xi_i\lvert x-y\rvert}\Big]\mathcal T(y).$$
-
-Away from the source $\mathcal T\propto e^{-2g\lvert x\rvert}$ with
-
-$$1=\frac D2\int d\nu_+(\xi)\int dz\,e^{-2\xi\lvert z\rvert+2gz}=\frac D2\int d\nu_+(\xi)\,\frac{\xi}{\xi^2-g^2},$$
-
-which is the boxed equation of §5. The profile of the mode is the last rung of the ladder:
-for $x>0$ channel $i$ carries $\tfrac{D}{4N}\big[P_-/(\xi_i-g)+P_+/(\xi_i+g)\big]$, i.e. the weights $(D/4N)/\lvert s\mp g\rvert$ of §5
-(with the roles of $\pm$ exchanged by $\Sigma$, see §6.4).
-
-If one channel has $\xi_o<g$, the unscattered term $\bar K\rho\bar K^\dagger\sim e^{-2\xi_ox}$ decays more slowly than the
-ladder, so the rate is $\min(g,\xi_o)$, and the fraction of $\mathcal T$ in the unscattered term is
-$1-\tfrac D2\int d\nu_+\,\xi/(\xi^2-\xi_o^2)$: the bottom-edge transition and its overlap.
-
-*Metal.* Now $\bar K(z)=\operatorname{sgn}(z)e^{-r\lvert z\rvert}\tfrac12(1-\operatorname{sgn}(z)M/r)$. At $g=0$ the equation for $\mathcal T$ reads
-$1=\tfrac D2\int d\nu_+/r$, which is the SCBA condition: the diffuson is massless, as the Ward identity
-requires, and $\gamma_N\to0$. The profile is $\tfrac{D}{4N}\cdot\tfrac1{r_i}$ on both modes of channel $i$, the gapless weights
-found in §5.
-
-Both phases in one line: $\tfrac D2\int d\nu_+\,r/(r^2-g^2)=1$ with $r=\sqrt{\xi^2+\eta^2}$ and $\eta\,g=0$.
-
-*Relation to the top exponent.* The top equation $\int d\nu(s)/(a_\ast-s)=2/D$ is the same ladder with the
-one-sided propagator $\theta(z)e^{Sz}$. Both are $\int d\nu(s)/\lvert s-a\rvert=2/D$: $a=a_\ast$ above the spectrum of $S$
-(causal propagator) and $a=g$ inside its gap (bounded propagator).
-
-### 6.4 From the Green's function to $w_N$
-
-For the *value* of $\gamma_N$ nothing more is needed: $\mathbb E\lVert K(x,0)\rVert^2\sim e^{-2\gamma_Nx}$ up to $O(1/N)$ in the rate.
-
-For the *weights of $w_N$* one more step is needed. For $x'\to-\infty$, $K(x',t)\approx-\lvert\text{far}\rangle\langle a\rvert$ with
-$a=\Pi_L(t)^\dagger w_N(t)$, so the ladder profile is the second moment of $a$ (weighted by $\lVert a\rVert^2$), not of
-$w_N$ itself; $a=w_N-b$ with $b\in L^\perp$ fixed by $a\perp D_+$, and in the notation of §1
-$a=\sqrt2\big((1-W)^{-1}\beta,\,-U'(1-W)^{-1}\beta\big)$ for $w_N=(\beta,U\beta)/\sqrt2$.
-
-Numerically (`bottom_green.py`, $N=32$, two independent trajectories supply $L$ and $D_+$) the
-normalised vector $a/\lVert a\rVert$ has the same weights as $w_N$ to three digits in every case tried:
-
-| law of $\xi$ | $N p^\pm$ by channel group: prediction | $w_N$ | $a/\lVert a\rVert$ |
-|---|---|---|---|
-| two-level (1, 3) | 1.674, 0.120 / 0.140, 0.067 | 1.674, 0.120 / 0.139, 0.067 | 1.676, 0.120 / 0.138, 0.067 |
-| two-level (0.4, 3) | 1.409, 0.093 / 0.418, 0.080 | 1.404, 0.092 / 0.423, 0.081 | 1.414, 0.092 / 0.413, 0.081 |
-| uniform [0.45, 1.2] | 1.570, 0.714, 0.468, 0.348 / 0.286, 0.236, 0.202, 0.176 | 1.535, 0.756, 0.472, 0.372 / 0.274, 0.227, 0.195, 0.170 | 1.532, 0.754, 0.475, 0.369 / 0.275, 0.226, 0.197, 0.172 |
-| semicircle [0.4, 0.9] | 1.077, 0.724, 0.565, 0.454 / 0.354, 0.307, 0.274, 0.245 | 1.070, 0.721, 0.549, 0.471 / 0.359, 0.308, 0.278, 0.244 | 1.069, 0.718, 0.563, 0.463 / 0.351, 0.311, 0.279, 0.247 |
-| uniform [0.3, 0.6] (metal) | 0.598, 0.524, 0.464, 0.414 on both | 0.606, 0.545, 0.488, 0.432 / 0.586, 0.501, 0.445, 0.397 | 0.625, 0.549, 0.486, 0.431 / 0.568, 0.501, 0.443, 0.396 |
-
-(first four numbers: modes $+\xi$; after the slash: modes $-\xi$; predictions use $D=1+1/N$.)
-The $\lVert a\rVert^2$-weighted average agrees as well where $\lVert a\rVert^2$ is bounded (two-level cases, uniform
-[0.45, 1.2]); for semicircle [0.4, 0.9] and in the metal $\lVert a\rVert^2$ has a heavy tail at $N=32$ (rare
-near-resonances of $W$ at $1$) and the weighted average is dominated by a few samples.
-
-Why $a$ and $w_N$ share their weights is **not derived**. A plausible reason: by the mirror symmetry
-$x\to-x$, the ladder profile is also the second moment of the direction in $L(t)$ that is least
-expanded over the *future*, while $w_N(t)$ is the direction least expanded over the *past*; the
-$U$-process is a reversible gradient diffusion (§1), and for a reversible gradient flow the tangent
-cocycle over a reversed path is the adjoint, which would make the two directions equal in law.
-
-### 6.5 A new prediction: the $1/N$ coefficient in the gapless phase
-
-In the metal the ladder gives a diffusion equation. Keeping both $\mathcal T=\operatorname{tr}R$ and the conserved
-current $j=\operatorname{tr}\Sigma R$, the order-$q$ terms of the ladder give Fick's law $j=-\mathcal D\,\partial_x\mathcal T$ with
-
-$$\mathcal D=\frac{\eta\,D\,\langle r^{-3}\rangle/4}{1+\tfrac12\eta^2\langle r^{-3}\rangle(\sigma_H^2-\sigma_A^2)},\qquad\langle r^{-3}\rangle=\int\frac{d\nu_+(\xi)}{(\xi^2+\eta^2)^{3/2}} .$$
-
-With the Einstein relation (density of states $2\eta/D$ per channel relative to a clean lead) the
-Ohmic conductance is $N\ell_{\mathrm{eff}}/L$ with $\ell_{\mathrm{eff}}=2\mathcal D\cdot2\eta/D$. A diffusive wire of the unitary class with this
-$\ell_{\mathrm{eff}}$ has $\gamma_N=1/(2N\ell_{\mathrm{eff}})$ (DMPK), hence
-
-$$\boxed{\ N\gamma_N\to\kappa=\frac1{2\eta^2\langle r^{-3}\rangle}+\frac{\sigma_H^2-\sigma_A^2}{4}\ }$$
-
-Checks: $\Xi=0$ gives $\eta=D/2$ and $\kappa=\sigma_H^2/2$, the DMPK value. For $\Xi=\xi_0I$: $r=D/2$,
-$\eta^2=D^2/4-\xi_0^2$, so $\kappa=\dfrac{D^3}{4(D^2-4\xi_0^2)}+\dfrac{\sigma_H^2-\sigma_A^2}4$, which diverges at the transition $\xi_0=D/2$.
-
-Test (`kappa_gapless.py`, $\Xi=\xi_0I$, $\sigma_A=0$, $T=2\times10^4$, error from 20 blocks). The prediction was
-fixed before these runs and uses the $D=\sigma_H^2=1+1/N$ of the simulation:
-
-| $\xi_0$ | $\kappa$ at $N=\infty$, $D=1$ | $N=16$: predicted, measured $N\gamma_N$ | $N=32$: predicted, measured |
-|---|---|---|---|
-| 0 | 0.500 | 0.531, 0.543 ± 0.027 | 0.516, 0.552 ± 0.027 |
-| 0.25 | 0.583 | 0.607, 0.619 ± 0.023 | 0.595, 0.569 ± 0.031 |
-| 0.35 | 0.740 | 0.735, 0.731 ± 0.021 | 0.736, 0.725 ± 0.032 |
-| 0.40 | 0.944 | 0.879, 0.866 ± 0.029 | 0.905, 0.872 ± 0.027 |
-
-KAPPA_TABLE2
-
-### 6.6 Energy dependence
-
-With $S\to S-iE\Sigma$ the SCBA equation becomes $z=E+\tfrac D2\int d\nu_+\,z/\sqrt{\xi^2-z^2}$ for the complex
-energy $z$, which gives the density of states and, through the same ladder, $\gamma_N(E)$. Not worked out
-or tested here.
-
-### 6.7 What is assumed
-
-1. Non-crossing (SCBA and ladder) diagrams are exact at $N\to\infty$ for this disorder. Standard for
-   $N$-orbital models; not proved here.
-2. $2\gamma_N$ equals the decay rate of the second moment $\mathbb E\lVert K\rVert^2$. The finite-length exponent fluctuates
-   by $O(1/N)$, so the two differ by $O(1/N)$. At finite $N$ the second moment also receives rare
-   resonant contributions (heavy tail of $\lVert a\rVert^2$ above), which the large-$N$ limit suppresses.
-3. For the weights of $w_N$: the identification of §6.4, tested numerically, not derived.
-4. For $\kappa$: the Einstein relation and DMPK universality of the diffusive wire.
-
-The closure identity of §5 for $\langle w_N,f(S)JSw_N\rangle$ then holds as a consequence, but it has not been
-derived directly from the SDE for $(w_N,J)$.
+The value of $\gamma_N$ in the weak phase needs only 1 and 2. A direct derivation from the SDE of
+$(w_N,U)$ is still missing; Appendix D.4 states the identity it would have to produce.
 
 ## 7. Next steps
 
 1. The strong-phase saddle of §4 in closed form.
 2. The crossover at $\xi_0=D/2$ (double scaling), from the $O(N)$ term of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$ or from
-   the $1/N$ corrections to the ladder of §6. A determinantal form of (3.2) would help. ($\kappa$ itself is now given by §6.5.)
+   the $1/N$ corrections to the ladder of §6. A determinantal form of (3.2) would help. (The coefficient itself is given by (5.3).)
 3. The full saddle of $\mathcal S$ in §4 for $\kappa<1$: the density of Lyapunov exponents for $\Xi=\xi_0I$.
-4. §6 derives §5 by diagrammatics. Still missing: a proof that non-crossing diagrams are exact here; the
-   step of §6.4 (why $\Pi_L^\dagger w_N$ and $w_N$ share their weights); a direct derivation of the closure identity
-   from the SDE; the energy dependence of §6.6.
+4. For §6: a proof that non-crossing diagrams are exact here; the step from $\Pi_-^\dagger w_N$ to $w_N$ (D.3); a
+   direct derivation of the closure identity from the SDE (D.4); the energy dependence, where the SCBA
+   equation becomes $z=E+\tfrac D2\int d\nu_+\,z/\sqrt{\xi^2-z^2}$ and the same ladder gives $\gamma_N(E)$.
 5. Run $N=128$ for $\xi_0=0.4,\,0.5,\,0.6$ to compare with item 2.
 6. Other classes. In AI, $U=U^T$ (COE-type BGW). In AII, $U$ is self-dual. The Lagrangian
    reduction should hold, with $\beta$-dependent Gibbs weights.
@@ -881,6 +704,118 @@ evaluated on that spectrum and differentiated in $t$ by finite differences.
 * The weak-phase rows test only that identity and the closed form of $\Lambda$. The envelope steps of §4
   are algebra and are not tested separately, except through the agreement with B.2 and Appendix C.
 
+### B.7 The bottom formula for general $\Xi$ (§5)
+
+Predictions (5.1), (5.2), (5.4), fixed before the runs.
+
+Two-level $\Xi=\operatorname{diag}(\xi_a\text{ on }N/2\text{ channels},\ \xi_b\text{ on }N/2)$, `two_level.py`; $\pm\approx0.004$:
+
+| $(\xi_a,\xi_b)$ | $\int d\nu_+/\xi$ | predicted $\gamma_N$ | measured, $N=32/64$ |
+|---|---|---|---|
+| (1, 3) | 0.67 | 0.8515 | 0.865, 0.863 |
+| (0.75, 1.5) | 1.00 | 0.5740 | 0.588, 0.579 |
+| (0.4, 3) | 1.42 | 0.2255 | 0.230, 0.229 |
+| (0.2, 3) | 2.67 | 0 | 0.027, 0.006 ($N\gamma_N=0.9,\,0.4$) |
+
+The (0.4, 3) case is gapped although its weak channels alone ($\xi=0.4<D/2$) would be gapless.
+The measured values sit 0.004–0.012 above the prediction. That is the size of the finite-$N$
+terms ($\sigma_H^2/(2N)$ and the $O(1/N)$ noise normalisation of these runs); for (1, 3) it does not
+shrink between $N=32$ and $64$ within errors.
+
+Weights of $w_N$ on the four eigenspaces $s=+\xi_a,\,-\xi_a,\,+\xi_b,\,-\xi_b$ (`bottom_weights.py`):
+
+| case | measured | predicted |
+|---|---|---|
+| (1, 3), $N=64$ | 0.839, 0.069, 0.059, 0.033 | 0.839, 0.069, 0.059, 0.033 |
+| (0.4, 3), $N=32$ | 0.703, 0.211, 0.046, 0.040 | 0.705, 0.209, 0.046, 0.040 |
+| (0.75, 1.5), $N=32$ | 0.700, 0.096, 0.144, 0.061 | 0.702, 0.098, 0.138, 0.062 |
+
+The same runs reproduce the top-vector weights $(D/2)\nu/(a_\ast-s)$ to 0.001.
+
+One weak channel $\xi_o$ in a bulk $\xi=2$ ($g_\ast=1.732$), `bottom_outlier.py`, $N=64$:
+
+| $\xi_o$ | $\gamma_N$ (pred) | $\gamma_{N-1}$ (pred 1.732) | overlap (pred) |
+|---|---|---|---|
+| 0.5 | 0.508 (0.500) | 1.743 | 0.729 (0.733) |
+| 1.0 | 1.005 (1.000) | 1.750 | 0.666 (0.667) |
+| 1.4 | 1.399 (1.400) | 1.746 | 0.521 (0.510) |
+| 1.9 | 1.730 (1.732) | 1.755 | 0.023 (0) |
+
+Continuous bulk laws (`bottom_bulk.py`, `bottom_bulk_analyse.py`; $N=64$, $T=600$, $D=1$).
+$\xi_i$ are the quantiles of the law; $g$ is the root of the discrete-$N$ equation.
+
+| law of $\xi$ | $\int d\nu_+/\xi$ | $g$ | measured $\gamma_N$ | bulk weights, measured / predicted |
+|---|---|---|---|---|
+| uniform [0.35, 0.8] | 1.84 | 0.1415 | 0.139 | 0.99 – 1.02 |
+| semicircle [0.4, 0.9] | 1.60 | 0.2575 | 0.257 | 0.99 – 1.02 |
+| uniform [0.45, 1.2] | 1.31 | 0.3711 | 0.380 | 1.00 – 1.01 |
+| uniform [0.3, 2] | 1.12 | 0.2953 | 0.305 | 0.99 – 1.10 |
+| semicircle [0.6, 1.6] | 0.96 | 0.5974 | 0.606 | 0.99 – 1.02 |
+| uniform [1, 3] | 0.55 | 1.0053 | 1.024 | 1.01 – 1.05 |
+| semicircle [2, 4] | 0.34 | 2.0481 | 2.061 | 1.01 – 1.07 |
+| uniform [0.3, 0.6] | 2.31 | none (gapless) | 0.023 ($N\gamma_N=1.5$) | see below |
+
+"Bulk weights" is the ratio of the measured channel weight $N(p_i^++p_i^-)$ to $(D/2)\,\xi_i/(\xi_i^2-g^2)$,
+in six groups of channels, leaving out the two weakest. In the first three rows $g$ is well inside
+the gap and $w_N$ is spread over all channels. In the last four gapped rows $g$ is within 0.01–0.02
+of $\xi_{\min}$ and the weakest channel carries 0.2–0.5 of the weight; that weight is sensitive to
+$1/N$ shifts of $g$, which is where the larger deviations sit.
+
+Local Rayleigh quotients (equipartition, §5) in four groups of channels: 0.255, 0.248, 0.254, 0.258
+for semicircle [0.4, 0.9] ($g=0.2575$); 0.370, 0.373, 0.378, 0.385 for uniform [0.45, 1.2] ($g=0.371$).
+
+Strong phase, uniform [0.3, 0.6] ($cD^2=0.057$): the weights are symmetric, $p_i^+\approx p_i^-$. Measured
+$N(p_i^++p_i^-)/2$ in eight groups of channels: 0.612 0.595 0.543 0.509 0.474 0.445 0.419 0.403; (5.3):
+0.627 0.583 0.543 0.507 0.475 0.447 0.421 0.398; the unregularised $(D/4)/\xi$ would give 0.785 … 0.430.
+
+### B.8 The row vector $\Pi_-^\dagger w_N$ (§6.3, Appendix D.3)
+
+`bottom_green.py`, $N=32$, $T=500$. Two independent trajectories supply $L$ and $L_+=\Sigma L'$. Entries are
+$N p^\pm$ averaged over groups of channels (modes $+\xi$, then after the slash modes $-\xi$); predictions
+use the $D=1+1/N$ of the simulation.
+
+| law of $\xi$ | (5.2)/(5.3) | $w_N$ | $\Pi_-^\dagger w_N$, normalised |
+|---|---|---|---|
+| two-level (1, 3) | 1.674, 0.120 / 0.140, 0.067 | 1.674, 0.120 / 0.139, 0.067 | 1.676, 0.120 / 0.138, 0.067 |
+| two-level (0.4, 3) | 1.409, 0.093 / 0.418, 0.080 | 1.404, 0.092 / 0.423, 0.081 | 1.414, 0.092 / 0.413, 0.081 |
+| $\xi_0=0.75$ | 0.780 / 0.220 | 0.781 / 0.219 | 0.784 / 0.216 |
+| uniform [0.45, 1.2] | 1.570, 0.714, 0.468, 0.348 / 0.286, 0.236, 0.202, 0.176 | 1.535, 0.756, 0.472, 0.372 / 0.274, 0.227, 0.195, 0.170 | 1.532, 0.754, 0.475, 0.369 / 0.275, 0.226, 0.197, 0.172 |
+| semicircle [0.4, 0.9] | 1.077, 0.724, 0.565, 0.454 / 0.354, 0.307, 0.274, 0.245 | 1.070, 0.721, 0.549, 0.471 / 0.359, 0.308, 0.278, 0.244 | 1.069, 0.718, 0.563, 0.463 / 0.351, 0.311, 0.279, 0.247 |
+| uniform [0.3, 0.6] (strong) | 0.598, 0.524, 0.464, 0.414 on both | 0.606, 0.545, 0.488, 0.432 / 0.586, 0.501, 0.445, 0.397 | 0.625, 0.549, 0.486, 0.431 / 0.568, 0.501, 0.443, 0.396 |
+
+* $w_N$ and the normalised $\Pi_-^\dagger w_N$ agree to about 0.01 in every entry.
+* The ladder profile is the average weighted by $\lVert\Pi_-^\dagger w_N\rVert^2$. It agrees equally well where that norm is
+  bounded (two-level cases, $\xi_0=0.75$, uniform [0.45, 1.2]; mean 1.3–2.3, maximum $\le15$). For
+  semicircle [0.4, 0.9] and in the strong phase the norm has a heavy tail at $N=32$ (maximum $5\times10^5$
+  and $2\times10^7$, from rare eigenvalues of $U^\dagger U_+$ near 1), and the weighted average is dominated by
+  a few samples. So assumption 2 of §6.5 is not tested by these two rows.
+
+### B.9 The $1/N$ coefficient in the strong phase (§5, §6.4)
+
+`kappa_gapless.py`, $T=2\times10^4$, error from 20 blocks. "Predicted" is $1/(2\ell_{\mathrm{eff}})$ from (5.3) with the
+$\sigma_H^2=1+1/N$ of the simulation; the last column is its $N=\infty$ value at $\sigma_H^2=1$.
+
+| $\Xi$ | $\sigma_A^2/\sigma_H^2$ | $N=16$: predicted, measured $N\gamma_N$ | $N=32$: predicted, measured | $N=\infty$ |
+|---|---|---|---|---|
+| $0$ | 0 | 0.531, 0.543 ± 0.027 | 0.516, 0.552 ± 0.027 | 0.500 |
+| $0.25\,I$ | 0 | 0.607, 0.619 ± 0.023 | 0.595, 0.569 ± 0.031 | 0.583 |
+| $0.35\,I$ | 0 | 0.735, 0.731 ± 0.021 | 0.736, 0.725 ± 0.032 | 0.740 |
+| $0.4\,I$ | 0 | 0.879, 0.866 ± 0.029 | 0.905, 0.872 ± 0.027 | 0.944 |
+| two-level (0.2, 3) | 0 | – | 0.825, 0.785 ± 0.035 | 0.840 |
+| $0$ | 1 | 0.531, 0.536 ± 0.020 | – | 0.500 |
+| $0.5\,I$ | 1 | 0.682, 0.702 ± 0.025 | 0.674, 0.720 ± 0.036 | 0.667 |
+| $0.8\,I$ | 1 | 1.227, 1.161 ± 0.023 | 1.295, 1.317 ± 0.041 | 1.389 |
+
+* Thirteen of fourteen entries are within 1.4 standard errors; $0.8\,I$ at $N=16$ is 2.9 below (it is the
+  case closest to the transition, $\xi_0=D/2=1$).
+* The rows with $\sigma_A^2=\sigma_H^2$ test the term $(\sigma_H^2-\sigma_A^2)/2$ of (5.3): with $\sigma_H^2$ in its place the prediction
+  for $0.5\,I$ would be 1.18.
+* The same runs with $\sigma_A^2=\sigma_H^2$ ($D=2$) in the weak phase, two-level (1, 3): $\gamma_N=0.635,\,0.637$ ± 0.002 at
+  $N=16,\,32$, against $g+\sigma_H^2/2N=0.624,\,0.626$ from (5.1). This is the only test of (5.1) with forward
+  scattering; the 0.01 excess is the same as in B.7.
+* The noise normalisation of each run is calibrated from 100 samples and is itself uncertain by a
+  few per cent.
+
 ## Appendix C. An independent large-$N$ closure ($\Xi=\xi_0I$)
 
 This is a second route to the result of §4, found earlier. It also covers the strong phase and gives
@@ -977,3 +912,113 @@ result of the main note in both phases. Numerical check of $\mu_y$: Appendix B.3
 
 **Missing for a theorem by this route.** The closure (concentration of $\tfrac1N\operatorname{Tr}R$ and $\langle y,Ry\rangle$, exchange
 of limits), and uniqueness among positive measures as a lemma.
+
+## Appendix D. Details for §5–6
+
+### D.1 Noise averages and the self-energy
+
+For a $2N\times2N$ matrix $Q$ with $N\times N$ blocks $Q_{ab}$, and $d\mathcal H=\begin{pmatrix}0&dB\\dB^\dagger&0\end{pmatrix}$, $d\mathcal A=\operatorname{diag}(d\alpha,d\beta)$:
+
+$$\mathbb E[d\mathcal H\,Q\,d\mathcal H]=\frac{\sigma_H^2dx}{N}\begin{pmatrix}\operatorname{Tr}Q_{22}&0\\0&\operatorname{Tr}Q_{11}\end{pmatrix},\qquad\mathbb E[d\mathcal A\,Q\,d\mathcal A]=-\frac{\sigma_A^2dx}{N}\begin{pmatrix}\operatorname{Tr}Q_{11}&0\\0&\operatorname{Tr}Q_{22}\end{pmatrix},$$
+
+and the cross terms vanish. Since $d\mathcal H^\dagger=d\mathcal H$ and $d\mathcal A^\dagger=-d\mathcal A$,
+
+$$\mathcal N[\mathcal R]=\frac1N\begin{pmatrix}\sigma_H^2\operatorname{Tr}\mathcal R_{22}+\sigma_A^2\operatorname{Tr}\mathcal R_{11}&0\\0&\sigma_H^2\operatorname{Tr}\mathcal R_{11}+\sigma_A^2\operatorname{Tr}\mathcal R_{22}\end{pmatrix}.$$
+
+*Self-energy.* $\mathcal G(x,x)$, taken as the mean of its two one-sided limits, is $\tfrac12(\Pi_+-\Pi_-)$, which gives the
+formula for $\bar S$ in §6.2. For $\bar S=S-\eta\Sigma$: $\bar S^2=\Xi^2+\eta^2=r^2$, so $\Pi_+-\Pi_-=-\bar S/r$, whose diagonal
+blocks are $\pm\eta/r$. Both noise terms then add with the same sign,
+$\tfrac12\mathbb E[dX(\Pi_+-\Pi_-)dX]/dx=-\tfrac D2\big(\tfrac1N\sum_i\eta/r_i\big)\Sigma$, which is (6.2). An infinitesimal imaginary energy selects the
+sign of $\eta$ and makes $\eta=0$ unstable when the second solution exists.
+
+In terms of §1.1: if $L_+$ is the graph of the unitary $U_+$, the upper-left block of $\Pi_+-\Pi_-$ is
+$(1+U^\dagger U_+)(1-U^\dagger U_+)^{-1}$. So $\eta\ne0$ means that $U^\dagger U_+$ has eigenvalues at $1$: the two planes are
+not transverse in the limit. By the mirror symmetry $x\to-x$, $L_+=\Sigma L'$ in law, with $L'$ an independent
+copy of $L$, i.e. $U_+=-U'$.
+
+### D.2 The ladder kernel; Fick's law in the strong phase
+
+Per channel, $\tfrac12(1\mp\bar S/r)$ is a rank-one projector with diagonal entries $\tfrac12(1\pm h)$, $\tfrac12(1\mp h)$, $h=\eta/r$
+(upper sign for $z>0$). Write $\mathcal N[\mathcal R]=\operatorname{diag}(n_1,n_2)$, so that $n_1+n_2=Dn/N$ and
+$n_1-n_2=-(\sigma_H^2-\sigma_A^2)\,j/N$, with $n=\operatorname{Tr}\mathcal R$, $j=\operatorname{Tr}\Sigma\mathcal R$. For fields $\propto e^{qx}$ the two halves of the
+kernel integrate to $(2r+q)^{-1}$ ($z>0$) and $(2r-q)^{-1}$ ($z<0$), and (6.3) becomes
+
+$$n=D\Big\langle\frac{2r}{4r^2-q^2}\Big\rangle n+(\sigma_H^2-\sigma_A^2)\Big\langle\frac{hq}{4r^2-q^2}\Big\rangle j,\qquad j=-D\Big\langle\frac{hq}{4r^2-q^2}\Big\rangle n-(\sigma_H^2-\sigma_A^2)\Big\langle\frac{2rh^2}{4r^2-q^2}\Big\rangle j,$$
+
+with $\langle\cdot\rangle=\tfrac1N\sum_i$. In the weak phase $h=0$, $r=\xi$, and the first equation at $q=2g$ is (5.1). In the
+strong phase the first equation at $q=0$ is (6.2), and the second at first order in $q\to\partial_x$ is
+
+$$j\,\Big[1+\tfrac12\eta^2\langle r^{-3}\rangle(\sigma_H^2-\sigma_A^2)\Big]=-\tfrac14\,\eta D\,\langle r^{-3}\rangle\,\partial_xn .$$
+
+At $\Xi=0$: $\eta=r=D/2$, $h=1$, and this is the two-stream equation $\partial_xn=-2\sigma_H^2\,j$ for right and left
+movers with backscattering rate $\sigma_H^2$; forward scattering drops out, as it must.
+
+### D.3 From the Green's function to $w_N$
+
+By (6.1), for $x'\to-\infty$ the matrix $\mathcal G(x',x)=-T(x',x)\Pi_-(x)$ has rank one to leading order. Its
+input direction inside $L(x)$ is the direction least contracted by the backward flow, which is
+$w_N(x)$. So the rows of $\mathcal G(x',x)$ are proportional to $\tilde w=\Pi_-^\dagger w_N$. Explicitly, for $w_N=(y,Uy)/\sqrt2$,
+
+$$\tilde w=\sqrt2\,\big(v,\,-U_+v\big),\qquad v=(1-U^\dagger U_+)^{-1}y .$$
+
+By the mirror symmetry $x\to-x$, which acts as $\Sigma$, the rows of $\mathcal G(x',x)$ at $x'\to-\infty$ have the law of
+$\Sigma$ times the columns of $\mathcal G(x,0)$ at $x\to+\infty$. So the ladder profile of §6.3 is $\mathbb E\big[\lVert\tilde w\rVert^2\,\Sigma\,\hat w\hat w^\dagger\Sigma\big]$ with
+$\hat w=\tilde w/\lVert\tilde w\rVert$, up to normalisation.
+
+What is missing is the step from $\tilde w$ to $w_N$. A possible reason for it: the ladder profile is also
+the second moment of the direction in $L(x)$ that is least expanded over the *future*, while $w_N(x)$
+is the direction least expanded over the *past*. The process $U$ is a reversible gradient diffusion
+(§1.1), and for such a flow the tangent cocycle along a reversed path is the adjoint. That would
+make the two directions equal in law. Not worked out.
+
+### D.4 The closure identity in the SDE
+
+Write $J=2P_L-1$ (reflection across the Lagrangian plane; $Jw_N=w_N$, $\Sigma J\Sigma=-J$). In
+Stratonovich form,
+
+$$dw_N=-J(S\,dt+d\mathcal H)\,w_N+\big(g\,dt+\langle w_N,d\mathcal H\,w_N\rangle\big)w_N+d\mathcal A\,w_N,\qquad dJ=(S\,dt+d\mathcal H)-J(S\,dt+d\mathcal H)J+[d\mathcal A,J].$$
+
+At large $N$ the noise gives the same mutation term as at the top, and for any test function $f$
+
+$$\frac d{dt}\langle w_N,f(S)\,w_N\rangle=-2\operatorname{Re}\langle w_N,f(S)\,JS\,w_N\rangle+(2g-D)\langle w_N,f(S)\,w_N\rangle+D\!\int\!f\,d\nu .$$
+
+The one term that does not close is $\langle w_N,f(S)\,JS\,w_N\rangle$. The weights (5.2) are equivalent to the
+stationary identity
+
+$$\operatorname{Re}\big\langle w_N,\,f(S)\,(J-\operatorname{sgn}S)(S-g)\,w_N\big\rangle=-\frac D2\,\langle w_N,f(S)\,w_N\rangle\quad\text{for all }f,$$
+
+i.e. $J$ may be replaced by $\operatorname{sgn}(S)$ at the cost of a shift $D/2$. §6 implies this identity (given
+assumption 3) but does not derive it from the SDE. It is not the statement "the plane is frozen at
+$U=1$": the diagonal of $J$ in the eigenbasis of $S$ is $\operatorname{sgn}(s)\operatorname{Re}U_{ii}\ne\operatorname{sgn}(s)$, and the off-diagonal part
+contributes at the same order. The mean-field replacement $U\Xi U\to\Xi-DU$ (from the stationarity of
+$U$) gives the right structure with $D$ in place of $D/2$. For $\Xi=\xi_0I$ the identity follows from
+Appendix C.
+
+In the $N$-channel variables, with $a_i=\lvert y_i\rvert^2$, the stationarity of $a_i$ is the exact relation
+$\operatorname{Re}\,\bar y_i(U^\dagger\Xi y)_i=g\,a_i-\tfrac D2\big(a_i-\tfrac1N\big)$, while equipartition is the statement $\xi_i\operatorname{Re}\,\bar y_i(Uy)_i=\tfrac g2\big(a_i+\lvert(Uy)_i\rvert^2\big)$.
+
+Two leads for a direct derivation:
+
+* $w_N\propto P_Lu$, where $u$ obeys the linear equation $du=-(S\,dt+dX^\dagger)u$.
+* The flag-resolved matrix measure $W^\dagger E_S(ds)W$ in the QR gauge, where
+  $dw_j=Sw_j-2\sum_{i<j}w_iH_{ij}-w_jH_{jj}$ with $H=W^\dagger SW$. A kinetic closure of its
+  off-diagonal elements would also give the bulk of the Lyapunov spectrum.
+
+### D.5 The top exponent: an exact second moment at every $N$
+
+For the one-sided propagator no diagram selection is needed. $\rho(t)=\mathbb E\big[Tvv^\dagger T^\dagger\big]$ obeys the closed
+linear equation (Itô drift plus $\mathcal N$ of D.1)
+
+$$\dot\rho=S\rho+\rho S+(\sigma_H^2-\sigma_A^2)\,\rho+\mathcal N[\rho].$$
+
+For $\rho=f(S)$ one has $\mathcal N[\rho]=\tfrac D{2N}\operatorname{Tr}\rho$, and the growing solution $\rho\propto e^{\Lambda_2t}(a-S)^{-1}$ gives, **exactly at
+every $N$**,
+
+$$\tfrac12\Lambda_2:=\lim_{t\to\infty}\frac1{2t}\ln\mathbb E\lVert Tv\rVert^2=\sigma_H^2-\frac D2+a,\qquad\frac1{2N}\sum_{s=\pm\xi_i}\frac1{a-s}=\frac2D,\quad a>\xi_{\max}.$$
+
+(`top_second_moment.py`: agreement to $10^{-10}$ with the top eigenvalue of the full generator, for
+$N=3,4$ with and without forward scattering.) As $N\to\infty$, $a\to\max(a_\ast,\xi_1)$, so the phase transition of
+the main note is already present in $\Lambda_2$. By Jensen $\gamma_1\le\tfrac12\Lambda_2$: this is a short proof of the upper
+bound of the main note at every $N$. The lower bound needs that the growth rate concentrates
+($\tfrac12\Lambda_2-\gamma_1\to0$), which is the content of the self-averaging step there. The same remark applies to
+the top $k$ exponents with $\Lambda^kT$ in place of $T$.
