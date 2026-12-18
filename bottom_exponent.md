@@ -8,16 +8,10 @@ The smallest positive exponent $\gamma_N$ controls transport: $\langle\ln g\rang
 $\xi_{\mathrm{loc}}=1/\gamma_N$. The top-exponent theory of the main note follows a $k$-plane with $k$ fixed as
 $N\to\infty$ and says nothing at $k=N$.
 
-**Route of the derivation.**
-
-1. The $N$ growing directions span a Lagrangian plane, the graph of a unitary $U$. $U$ has an exact Gibbs
-   (Brezin–Gross–Witten) stationary law. This gives the sum $\Gamma_N=\sum_j\gamma_j$ (§1–2).
-2. Individual exponents need the flag inside the plane: $\gamma_j=$ DMPK ladder $+\ \mathbb E\operatorname{Re}\langle f_j,\Xi Uf_j\rangle$ (§6).
-3. For $\Xi=\xi_0I$ the $k\times k$ block $X=F_k^\dagger UF_k$ is a closed diffusion (§8). Its stationary law is
-   an explicit integral over $U(k)$ (§9, proof in Appendix A). This gives every $\gamma_k$ at every $N$.
-4. The large-$N$ saddle point of that formula gives $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$ (§10). An independent
-   large-$N$ closure gives the same (§7).
-5. General $\Xi$: §11–12.
+**Plan.** §1 sets up the exact reduction. §2–3 give the stationary law of the $k\times k$ block for
+$\Xi=\xi_0I$ and, from it, every exponent at every $N$. §4 takes $N\to\infty$ and obtains
+$\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$. §5–6 treat general $\Xi$. Appendix A is the proof of §2, Appendix B collects all
+numerical checks, Appendix C is an independent large-$N$ closure.
 
 Math is written with `$…$` and `$$…$$` (renders in the VS Code preview, GitHub and pandoc).
 
@@ -25,373 +19,135 @@ Math is written with `$…$` and `$$…$$` (renders in the VS Code preview, GitH
 
 | statement | status |
 |---|---|
-| The reflection matrix $U$ of the semi-infinite guide has stationary law $\pi(U)\propto\exp\big(\tfrac{2N}{D}\operatorname{Re}\operatorname{Tr}\Xi U\big)$, at every $N$ (§1). | exact |
-| $\Gamma_N=\sigma_H^2N/2+\langle\operatorname{Re}\operatorname{Tr}\Xi U\rangle_\pi$ (§2). | exact; large $N$ from Brezin–Gross |
-| $\gamma_j=\sigma_H^2\tfrac{2N-2j+1}{2N}+\mathbb E\operatorname{Re}\langle f_j,\Xi Uf_j\rangle$; $2\gamma_N$ is the synchronisation rate of $U$ (§6). | exact |
-| $\Xi=\xi_0I$: the $k\times k$ block has stationary density $P_k(X)=\int_{U(k)}dV\,\lvert\det(1+V)\rvert^{2(N-k)}e^{2Nt\operatorname{Re}\operatorname{Tr}[(1+V)X]}$, $t=\xi_0/D$ (§9). | proved (Appendix A); each step also checked numerically |
-| Hence $\Gamma_k=\sigma_H^2k(1-\tfrac{k}{2N})+\tfrac{D}{4N}\,t\partial_t\ln\mathcal Z_{N,k}$, with $\mathcal Z_{N,1}={}_1F_2(N-\tfrac12;N,N;4N^2t^2)$ and $\mathcal Z_{N,N}=Z_{\mathrm{BGW}}^2$ (§9). | exact |
-| $\Xi=\xi_0I$: $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$ for $\xi_0>D/2$, and $0$ below. | weak phase: derived from the exact formula by a saddle point (§10), and independently by a closure (§7). Strong phase: closure (§7); saddle only numerically. Simulations agree to $\approx1\%$ (§3) |
-| General $\Xi$: $\gamma_N\to g$ with $\int d\nu_+\,\xi/(\xi^2-g^2)=2/D$; weights $(D/2)\nu/(\lvert s\rvert-g\operatorname{sgn}s)$; bottom-edge transition $\gamma_N=\min(g_\ast,\xi_o)$ (§11). | derived at large $N$ by SCBA + ladder diagrams (§12), not proved; confirmed numerically on two-level, one-weak-channel and continuous (uniform, semicircle) $\Xi$ |
-| The Brezin–Gross parameter is the band-centre self-energy of the wire, $cD^2=\eta^2$; $2g$ is the decay rate of the diffuson (§12). | SCBA reproduces the Brezin–Gross condition exactly |
-| Gapless phase: $N\gamma_N\to\kappa=\dfrac1{2\eta^2\langle r^{-3}\rangle}+\dfrac{\sigma_H^2-\sigma_A^2}4$, $r=\sqrt{\xi^2+\eta^2}$ (§12.5). | from the diffusion constant of the ladder plus DMPK universality; agrees with simulations within errors (3–5%) |
-| A proof of §12 (exactness of non-crossing diagrams; the link between the diffuson profile and $w_N$); the crossover at $\xi_0=D/2$. | open |
+| The reflection matrix $U$ of the semi-infinite guide has stationary law $\pi(U)\propto\exp\big(\tfrac{2N}{D}\operatorname{Re}\operatorname{Tr}\Xi U\big)$, at every $N$; $\Gamma_N=\sigma_H^2N/2+\langle\operatorname{Re}\operatorname{Tr}\Xi U\rangle_\pi$ (§1.2). | exact |
+| $\gamma_j=\sigma_H^2\tfrac{2N-2j+1}{2N}+\mathbb E\operatorname{Re}\langle f_j,\Xi Uf_j\rangle$ (§1.3). | exact |
+| $\Xi=\xi_0I$: the $k\times k$ block has stationary density $P_k(X)=\int_{U(k)}dV\,\lvert\det(1+V)\rvert^{2(N-k)}e^{2Nt\operatorname{Re}\operatorname{Tr}[(1+V)X]}$, $t=\xi_0/D$ (§2). | proved (Appendix A) |
+| Hence $\Gamma_k=\sigma_H^2k(1-\tfrac{k}{2N})+\tfrac{D}{4N}\,t\partial_t\ln\mathcal Z_{N,k}$, with $\mathcal Z_{N,1}={}_1F_2(N-\tfrac12;N,N;4N^2t^2)$ and $\mathcal Z_{N,N}=Z_{\mathrm{BGW}}^2$ (§3). | exact |
+| $\Xi=\xi_0I$: $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$ for $\xi_0>D/2$, and $0$ below (§4). | weak phase: saddle point of the exact formula. Strong phase: saddle evaluated numerically only; the closure of Appendix C gives 0. Simulations agree to $\approx1\%$ (Appendix B) |
+| General $\Xi$: $\gamma_N\to g$ with $\int d\nu_+\,\xi/(\xi^2-g^2)=2/D$; weights $(D/2)\nu/(\lvert s\rvert-g\operatorname{sgn}s)$; bottom-edge transition $\gamma_N=\min(g_\ast,\xi_o)$ (§5). | derived at large $N$ by SCBA + ladder diagrams (§6), not proved; confirmed numerically on two-level, one-weak-channel and continuous (uniform, semicircle) $\Xi$ |
+| The Brezin–Gross parameter is the band-centre self-energy of the wire, $cD^2=\eta^2$; $2g$ is the decay rate of the diffuson (§6). | SCBA reproduces the Brezin–Gross condition exactly |
+| Gapless phase: $N\gamma_N\to\kappa=\dfrac1{2\eta^2\langle r^{-3}\rangle}+\dfrac{\sigma_H^2-\sigma_A^2}4$, $r=\sqrt{\xi^2+\eta^2}$ (§6.5). | from the diffusion constant of the ladder plus DMPK universality; agrees with simulations within errors (3–5%) |
+| A proof of §6 (exactness of non-crossing diagrams; the link between the diffuson profile and $w_N$); the crossover at $\xi_0=D/2$. | open |
 
-## 1. Lagrangian reduction
+## 1. Setup: the reflection matrix and the flag
+
+### 1.1 Lagrangian plane
 
 The span of the $N$ growing directions of $T$ is a maximal isotropic (Lagrangian) plane for
 $\Sigma=\operatorname{diag}(I,-I)$. Every such plane is a graph $\{(a,Ua)\}$ with $U\in U(N)$, and $T$ acts by the Möbius map
 
-$$U\ \mapsto\ (T_{21}+T_{22}U)(T_{11}+T_{12}U)^{-1}.$$
+$$U\ \mapsto\ (T_{21}+T_{22}U)\,A^{-1},\qquad A=T_{11}+T_{12}U\in GL(N,\mathbb C).$$
 
-$U$ is the reflection matrix of the semi-infinite sample in the flux basis. At $\Xi=0$ its stationary
-law is Haar (CUE), the standard semi-infinite DMPK result.
+$U$ is the reflection matrix of the semi-infinite sample in the flux basis. $A$ carries the growth
+inside the plane: the positive exponents $\gamma_1\ge\dots\ge\gamma_N$ of $T$ are the exponents of $A$. Inserting
+$dT_{12}=\Xi\,dt+dB$, $dT_{21}=\Xi^\dagger dt+dB^\dagger$, $dT_{11}=d\alpha$, $dT_{22}=d\beta$ (Stratonovich):
 
-**SDE for $U$.** Insert $dT_{12}=\Xi\,dt+dB$, $dT_{21}=\Xi^\dagger dt+dB^\dagger$, $dT_{11}=d\alpha$, $dT_{22}=d\beta$ (Stratonovich):
+$$dU=(\Xi^\dagger-U\Xi U)\,dt+U\big[(U^\dagger dB^\dagger-dB\,U)+(U^\dagger d\beta\,U-d\alpha)\big],\qquad dA=\big[\tfrac12\sigma_H^2+\Xi U\big]A\,dt+(dB\,U+d\alpha)A .$$
 
-$$dU=(\Xi^\dagger-U\Xi U)\,dt+U\big[(U^\dagger dB^\dagger-dB\,U)+(U^\dagger d\beta\,U-d\alpha)\big].$$
+The noise of $U$ is Brownian motion on $U(N)$ with rate $2D/N$ ($dB\,U$ is Ginibre and independent of
+$U$). The drift is a gradient: $\Xi^\dagger-U\Xi U=2\nabla\operatorname{Re}\operatorname{Tr}\Xi U$ for the bi-invariant metric.
 
-* Drift: $\Xi^\dagger-U\Xi U=2\nabla f(U)$ for $f=\operatorname{Re}\operatorname{Tr}\Xi U$, with the bi-invariant metric $\operatorname{Re}\operatorname{Tr}X^\dagger Y$.
-* Noise: $dB\,U$ is Ginibre and independent of $U$, so $U^\dagger dB^\dagger-dB\,U$ is an isotropic anti-Hermitian
-  Gaussian with variance $2\sigma_H^2/N$ per entry. Forward scattering adds $2\sigma_A^2/N$. Together this is
-  Brownian motion on $U(N)$ with rate $2D/N$.
+### 1.2 Gibbs law and the sum rule
 
-A gradient flow plus isotropic noise has a Gibbs stationary law:
+A gradient flow with isotropic noise has a Gibbs stationary law:
 
 $$\boxed{\ \pi(U)\ \propto\ \exp\Big(\frac{2N}{D}\operatorname{Re}\operatorname{Tr}\Xi U\Big)\,dU\ }\qquad\text{(exact, finite }N).$$
 
-This is the BGW unitary-matrix model with external field $\Xi/D$. For $\Xi=\xi_0I$ it is the GWW
-model with 't Hooft coupling $\lambda=D/\xi_0$, which has a third-order transition at $\xi_0=D/2$.
+This is the Brezin–Gross–Witten (BGW) model with external field $\Xi/D$. Taking the trace of the drift
+of $A$ gives the sum of all positive exponents,
 
-**Reduced cocycle.** The growth inside the plane is carried by $A=T_{11}+T_{12}U\in GL(N,\mathbb C)$:
+$$\Gamma_N=\sum_j\gamma_j=\sigma_H^2\frac N2+\langle\operatorname{Re}\operatorname{Tr}\Xi U\rangle_\pi .$$
 
-$$dA=\big[\tfrac12\sigma_H^2+\Xi U\big]A\,dt+(dB\,U+d\alpha)A\qquad\text{(Stratonovich drift shown).}$$
+**Large $N$ (Brezin–Gross).** With $a_i=\xi_i/D$ and $s_i=\sqrt{a_i^2+c}$,
 
-The shift $\sigma_H^2/2$ comes from the correlation between the $dB$ in $A$ and the $dB$ driving $U$. The
-positive exponents $\gamma_1\ge\dots\ge\gamma_N$ of $T$ are exactly the exponents of $A$. At $\Xi=0$ this reproduces
-DMPK.
+$$F=\frac2N\sum_i s_i-\frac1{2N^2}\sum_{i,j}\ln(s_i+s_j)-c-\frac34,\qquad\frac1N\langle\operatorname{Re}\operatorname{Tr}\Xi U\rangle=\frac D2\,\frac{dF}{d\tau}\Big|_{\tau=1}\ \ (a\to\tau a),$$
 
-## 2. The sum rule $\Gamma_N$
+$$c=0\ \text{ if }\ \frac1N\sum_i\frac1{a_i}\le2\ \ \text{(weak phase)},\qquad\text{otherwise }\ \frac1N\sum_i\frac1{s_i}=2\ \ \text{(strong phase)}.$$
 
-Taking the trace of the drift of $A$ gives $\Gamma_N=\sigma_H^2N/2+\langle\operatorname{Re}\operatorname{Tr}\Xi U\rangle_\pi$. Large $N$ (Brezin–Gross),
-with $a_i=\xi_i/D$ and $s_i=\sqrt{a_i^2+c}$:
+In terms of the singular-value law $\nu$ of $\Xi$ the weak phase is $\int d\nu(\xi)/\lvert\xi\rvert\le2/D$. For $\Xi=\xi_0I$ this is
+the Gross–Witten–Wadia (GWW) model with coupling $\lambda=D/\xi_0$, transition at $\xi_0=D/2$, and
+$\langle\operatorname{Re}\operatorname{Tr}\Xi U\rangle/N=\xi_0^2/D$ for $\xi_0\le D/2$, $\ \xi_0-D/4$ for $\xi_0\ge D/2$. In the weak phase the eigenphases of
+$U$ have a gap around $-1$; in the strong phase they cover the circle.
 
-$$F=\frac2N\sum_i s_i-\frac1{2N^2}\sum_{i,j}\ln(s_i+s_j)-c-\frac34,$$
+### 1.3 The flag formula
 
-$$c=0\ \text{ if }\ \frac1N\sum_i\frac1{a_i}\le2\ \text{(weak)},\qquad\text{otherwise }\ \frac1N\sum_i\frac1{s_i}=2\ \text{(strong)},$$
+Let $f_1,\dots,f_N$ be the Oseledets/QR flag of $A$ inside the Lagrangian plane. The noise $dB\,U+d\alpha$ is
+isotropic given the past, so its Itô terms do not depend on the flag and give the DMPK ladder:
 
-$$\frac1N\langle\operatorname{Re}\operatorname{Tr}\Xi U\rangle=\frac D2\,\frac{dF}{d\tau}\Big|_{\tau=1}\quad\text{under }a\to\tau a .$$
+$$\gamma_j=\sigma_H^2\,\frac{2N-2j+1}{2N}+\mathbb E\operatorname{Re}\langle f_j,\Xi Uf_j\rangle,\qquad\gamma_N=\frac{\sigma_H^2}{2N}+\mathbb E\operatorname{Re}\langle y,\Xi Uy\rangle\quad(y=f_N).$$
 
-* $\Xi=\xi_0I$: $\langle\operatorname{Re}\operatorname{Tr}\Xi U\rangle/N=\xi_0^2/D$ for $\xi_0\le D/2$, and $\xi_0-D/4$ for $\xi_0\ge D/2$.
-* Non-uniform $\Xi$: the strong phase is **not** simply $\operatorname{Tr}\Xi^\dagger\Xi/(ND)$. That is what I got wrong for
-  the half-coupled case at first.
+Summing over $j$ gives back $\Gamma_N$. So $\Gamma_N$ needs only $\pi(U)$, but an individual exponent needs the joint
+law of $U$ and the flag.
 
-Checks at $D=\sigma_H^2=1$, $\sigma_A=0$. In the table:
+**Tangent cocycle.** For $U'=(T_{21}+T_{22}U)A^{-1}$ one has $T_{22}-U'T_{12}=U'A^{-\dagger}U^\dagger$, so a tangent vector
+$X=U^\dagger\delta U$ evolves as $X'=A^{-\dagger}XA^{-1}$. (Perturb $U'A=T_{21}+T_{22}U$ and use $T_{11}^\dagger T_{12}=T_{21}^\dagger T_{22}$,
+$T_{22}^\dagger T_{22}-T_{12}^\dagger T_{12}=I$.) Hence the flow of $U$ has Lyapunov spectrum $\{-(\gamma_i+\gamma_j)\}$: $2\gamma_N$ is the
+slowest relaxation rate of $U$, the rate at which two reflection matrices driven by the same disorder
+synchronise.
 
-- BG: Brezin–Gross at $N=\infty$;
-- Gibbs MC: Metropolis on $\pi$, $N=16/32/64$;
-- SDE: the full $U(N,N)$ simulation, $N=16/32/64$.
+### 1.4 The block ($\Xi=\xi_0I$)
 
-| $\Xi$ | BG ($N=\infty$) | Gibbs MC | SDE: $\Gamma_N/N-\tfrac12$ |
-|---|---|---|---|
-| $0$ | 0 | – | 0.030, 0.017, 0.009 |
-| $0.5\,I$ | 0.25 | – | 0.272, 0.259, 0.255 |
-| $I$ | 0.75 | 0.752, 0.751, 0.749 | 0.771, 0.757, 0.755 |
-| $2\,I$ | 1.75 | – | 1.771, 1.756, 1.755 |
-| $2\operatorname{diag}(I_{N/2},0)$ | 0.8214 ($c=0.081$) | 0.822, 0.821, 0.822 | 0.844, 0.830, 0.827 |
+From here to §4, $\Xi=\xi_0I$ (or $\xi_0$ times a unitary). Let $F_k=(f_1,\dots,f_k)$ and
 
-The SDE carries an extra $\approx0.5/N$ offset in every row, already visible at $\Xi=0$. It is a
-finite-$N$ normalisation of the noise against $\sigma_H^2$, not a failure of the Gibbs law.
+$$X=F_k^\dagger UF_k\quad(k\times k,\ \text{defined up to conjugation by }U(k)).$$
 
-Transport meaning: $\sum_j\ln\mathcal T_j\approx-2L\Gamma_N$, so the decay of $\det t^\dagger t$ is known exactly. Only the
-*smallest* term in that sum needs more than BGW.
+By the flag formula the partial sums are
 
-## 3. $\gamma_N$: simulations
+$$\Gamma_k=\sum_{j\le k}\gamma_j=\sigma_H^2k\Big(1-\frac k{2N}\Big)+\xi_0\,\langle\operatorname{Re}\operatorname{Tr}X\rangle .\tag{1.1}$$
 
-From `simulations/bottom_exponent.py` (full spectrum by QR, $dt=0.01$, $T=2000/1500/1000$); $D=1$.
-$\gamma_N$ at $N=16/32/64$, statistical error $\pm0.003$–$0.007$. The prediction is $\sqrt{\xi_0(\xi_0-\tfrac12)}$ (§7, §10).
-
-| $\xi_0$ | BG phase | predicted | measured $\gamma_N$ | $N\gamma_N$ |
-|---|---|---|---|---|
-| 0 | strong | 0 | 0.034, 0.018, 0.009 | 0.55, 0.59, 0.57 |
-| 0.25 | strong | 0 | 0.035, 0.019, 0.009 | 0.55, 0.61, 0.59 |
-| 0.4 | strong | 0 | 0.060, 0.030, 0.021 | 0.96, 0.96, 1.33±0.24 |
-| 0.5 | critical | 0 | 0.096, 0.085, 0.067 | 1.5, 2.7, 4.3 |
-| 0.55 | weak | 0.1658 | 0.183, 0.182, 0.186 | – |
-| 0.6 | weak | 0.2449 | 0.242, 0.251, 0.251 | – |
-| 0.75 | weak | 0.4330 | 0.435, 0.440, 0.434 | – |
-| 1 | weak | 0.7071 | 0.716, 0.717, 0.710 | – |
-| 1.5 | weak | 1.2247 | 1.235, 1.235, 1.228 | – |
-| 2 | weak | 1.7321 | 1.745, 1.746, 1.734 | – |
-| half-coupled, $\xi=2$ | strong ($c=0.08$) | 0 | 0.035, 0.019, 0.007 | 0.55, 0.60, 0.46 |
-
-* The GWW critical window is $\lvert\xi_0-D/2\rvert\lesssim N^{-2/3}$ ($\approx0.06$ at $N=64$). $\xi_0=0.4$–$0.55$ lie inside
-  it. At $\xi_0=0.55$ the measured value sits 0.02 above the prediction and does not move with $N$; this is
-  plausibly finite-$N$ rounding of the square-root onset, but it is **not confirmed**. $N\ge128$ would settle it.
-* The half-coupled case ($\Xi=2\operatorname{diag}(I_{N/2},0)$) is gapless: a DMPK-like band $[0,\approx0.55]$ from the
-  uncoupled channels and a Bragg band $[\approx2.1,\,2.65]$.
-* The top exponent $\gamma_1$ matches the main-note formula in all cases ($N=64$: within 0.01).
-
-## 4. The two phases
-
-**Gap criterion.** $\gamma_N$ stays $O(1)$ as $N\to\infty$ iff BGW is in its weak phase:
-
-$$c=0\iff\int\frac{d\nu(\xi)}{\lvert\xi\rvert}\le\frac2D .$$
-
-Derived for $\Xi=\xi_0I$ (§7, §10); for general $\Xi$ see §11–12. In the weak phase the eigenphases
-of $U$ have a gap around $-1$; in the strong phase they cover the circle. A finite fraction of
-uncoupled or weakly coupled channels makes the integral large and gives a gapless DMPK band.
-
-**Weak phase.** The Bragg stop band survives disorder and the localisation length is
-$N$-independent, unlike DMPK's $\xi_{\mathrm{loc}}\approx2N\ell$. For $\xi_0\gg D$,
-$\gamma_N=\xi_0-\tfrac D4-\tfrac{D^2}{32\xi_0}+\dots$
-
-**Strong phase.** $\gamma_N=\kappa(\nu,D)/N$, with $\kappa=\tfrac12$ at $\Xi=0$ (DMPK). At $\xi_0=0.25$ it is still
-$\approx0.6$. For $\kappa$ see §12.5.
-
-**A static picture is wrong.** "$\gamma_N>0$ iff $\min\operatorname{Re}\operatorname{spec}(\Xi U)>0$" fails: at $\xi_0=0.75$ the GWW
-support reaches $\operatorname{Re}e^{i\theta}=1-D/\xi_0<0$, yet $\gamma_N\approx0.43$. The motion of $U$ matters (§6).
-
-## 5. Why the top-exponent method does not reach $\gamma_N$
-
-* The flow (5.5) of the main note closes for $k/N\to0$. At $k=N$ the plane has $O(N^2)$ degrees of
-  freedom and the $O(k/N)$ diffusion mismatch is $O(1)$.
-* At $k=N$ the geometry is special: the Lagrangian Grassmannian of $U(N,N)$ is the group $U(N)$, the
-  drift is a gradient and the noise is bi-invariant. Hence the Gibbs law of §1.
-* $\gamma_N=\Gamma_N-\Gamma_{N-1}$ needs one step below Lagrangian. For $\Xi=\xi_0I$ this is the $(N-1)$-block of §9.
-
-## 6. From the Gibbs law to $\gamma_N$: the tangent cocycle
-
-**Lemma (derivative of the Möbius action).** Let $U'=(T_{21}+T_{22}U)A^{-1}$ with $A=T_{11}+T_{12}U$ and
-$T\in U(N,N)$. Then $T_{22}-U'T_{12}=U'A^{-\dagger}U^\dagger$. For the left-trivialised tangent $X=U^\dagger\delta U$ this gives
-
-$$X'=A^{-\dagger}XA^{-1}.$$
-
-*Proof.* Perturbing $U'A=T_{21}+T_{22}U$ gives $\delta U'=(T_{22}-U'T_{12})\,\delta U\,A^{-1}$. Then expand
-$(U'A)^\dagger(T_{22}-U'T_{12})$ and use the $U(N,N)$ relations $T_{11}^\dagger T_{12}=T_{21}^\dagger T_{22}$ and
-$T_{22}^\dagger T_{22}-T_{12}^\dagger T_{12}=I$. The result is $U^\dagger$. $\blacksquare$
-
-So the reflection-matrix process $U(t)$, viewed as a random dynamical system on $U(N)$ (all initial
-conditions driven by the same disorder), has Lyapunov spectrum $\{-(\gamma_i+\gamma_j)\}$. This gives two
-consequences:
-
-* **$\Gamma_N$ is a Liouville quantity.** The sum of the flow exponents is $-2N\Gamma_N$, and it equals
-  $\mathbb E_\pi[\text{divergence}]$. The drift $2\nabla\operatorname{Re}\operatorname{Tr}\Xi U$ has divergence $2\Delta\operatorname{Re}\operatorname{Tr}\Xi U=-2N\operatorname{Re}\operatorname{Tr}\Xi U$, because
-  matrix elements of $U$ are Laplacian eigenfunctions on $U(N)$. So a **one-point** average under $\pi$
-  suffices. That is why the Gibbs law gives $\Gamma_N$.
-* **$2\gamma_N$ is the slowest contraction rate.** It is the rate at which two reflection matrices
-  driven by the same disorder synchronise: how fast the semi-infinite guide forgets its far
-  boundary condition. This is a **two-point** (tangent) property and is not contained in $\pi$.
-  The top tangent direction is $X\propto i\,yy^\dagger$, where $y$ is the least-expanded direction of $A$.
-
-**Exact flag formula.** Each Oseledets/QR flag vector $f_j$ of $A$ inside the Lagrangian plane
-satisfies
-
-$$\gamma_j=\sigma_H^2\,\frac{2N-2j+1}{2N}+\mathbb E\operatorname{Re}\langle f_j,\Xi Uf_j\rangle .$$
-
-The noise $dB\,U+d\alpha$ is isotropic given the past, so the Itô terms do not depend on the flag. They
-are the DMPK ladder. Summing over $j$ gives back $\Gamma_N$, because $\sum_j\langle f_j,\Xi Uf_j\rangle=\operatorname{Tr}\Xi U$ for any
-orthonormal flag. So the flag drops out only at $k=N$. For the bottom:
-
-$$\boxed{\ \gamma_N=\frac{\sigma_H^2}{2N}+\mathbb E\operatorname{Re}\langle y,\Xi Uy\rangle,\qquad y=f_N\ }$$
-
-$\gamma_N$ therefore needs the conditional law of $y$ given $U$, not just $\pi(U)$.
-
-Numerical check, `simulations/flag_check.py` ($N=32$, $T=400$): $\gamma_j-\mathbb E\operatorname{Re}\langle f_j,\Xi Uf_j\rangle$ is
-independent of $\xi_0$ within noise, for $j=1$ and $j=N$, at $\xi_0=0,\,0.25,\,0.75,\,1$.
-
-**Where $y$ sits in $U$'s spectrum ($\Xi=\xi_0I$).** Let $\mu_y=\sum_a\lvert\langle a\vert y\rangle\rvert^2\delta_{\theta_a}$, with $e^{i\theta_a}$ the
-eigenvalues of $U$ and $\vert a\rangle$ its eigenvectors; then $\operatorname{Re}\langle y,\Xi Uy\rangle=\xi_0\int\cos\theta\,d\mu_y$.
-
-* Strong phase ($\xi_0=0.25$): $\mu_y$ is **uniform on the circle**, even though the eigenvalue density
-  of $U$ is $\rho=(1+2\xi_0\cos\theta/D)/2\pi$. The measured ratio $\mu_y/\rho$ is $0.70\dots1.82$, against
-  $1/(1+0.5\cos\theta)=0.67\dots1.96$ at the bin centres. Hence $\langle y,Uy\rangle\approx0$ (measured 0.0045), and
-  $\gamma_N=O(1/N)$.
-* Weak phase: $\rho$ has a hole around $\theta=\pi$, so the uniform measure is not available. $\mu_y$ is tilted
-  toward the edges of the support but keeps $\int\cos\theta\,d\mu_y>0$, which gives a gap.
-
-**Why uniform: transport cancels selection.** Under the drift, an eigenphase moves with
-$v(\theta)=-2\xi_0\sin\theta$. Under $A^{-\dagger}$, $y$'s weight on eigenvector $a$ grows at rate $-2\xi_0\cos\theta_a=v'(\theta_a)$.
-So for a weight carried along with its eigenvalue,
-
-$$\partial_t\mu+\partial_\theta(v\mu)=\big(v'-\langle v'\rangle_\mu\big)\mu,$$
-
-and the uniform measure is stationary.
-
-This is the tangent lemma restricted to the eigenvalue directions. It is exactly what the
-static-$U$ picture misses: $y$ does go toward $\theta\approx\pi$, but those eigenvalues leave $\pi$ at a rate that
-cancels the selection gain.
-
-## 7. Large-$N$ solution for $\Xi=\xi_0I$: the measure flow for the bottom direction
-
-Level of rigour: the same as the main note's large-$N$ proof. Traces $\tfrac1N\operatorname{Tr}f(U)$ are replaced by
-their GWW values, and $\langle y,f(U)y\rangle$ is treated as self-averaging. §10 reaches the weak-phase
-result without this assumption.
-
-**Itô equations.** Here $b$ is the unnormalised bottom vector ($b=A^{-\dagger}b_0$, $y=b/\lvert b\rvert$):
-
-$$dU=\big[\xi_0(1-U^2)-DU\big]dt+(dB^\dagger-U\,dB\,U)+(d\beta\,U-U\,d\alpha),$$
-
-$$db=-\big(\xi_0U^\dagger+\tfrac D2\big)b\,dt-(U^\dagger dB^\dagger-d\alpha)\,b .$$
-
-**Resolvents.** $R=(z-U)^{-1}$, $g(z)=\tfrac1N\operatorname{Tr}R$, $G(z)=\langle y,Ry\rangle=\int d\mu_y(\theta)/(z-e^{i\theta})$,
-$m=\langle y,Uy\rangle$ (real by the $\theta\to-\theta$ symmetry). Itô's formula for $\langle b,Rb\rangle$ has four groups of terms
-(written for $\lvert b\rvert=1$):
-
-| source | contribution |
-|---|---|
-| drift of $b$ | $-DG-\xi_0\langle y,(U+U^\dagger)Ry\rangle$ |
-| $\langle db,R\,db\rangle$ | $+Dg$ |
-| $\langle b,dR\,b\rangle$ | $\xi_0\langle y,R(1-U^2)Ry\rangle-D\langle y,RURy\rangle-2D(zg-1)\langle y,RURy\rangle$ |
-| cross $\langle db,dR\,b\rangle+{\mathrm{c.c.}}$ | $-D(zg-1)G+Dg\langle y,RUy\rangle$ |
-
-The "mutation" term $Dg$ cancels. After normalising (rate $-2\xi_0m$), the $D$-terms collapse to a
-single product:
-
-$$\partial_tG=D(2zg-1)\,\partial_z(zG)+\xi_0\Big[(z^2-1)G'+\big(z-\tfrac1z\big)G-\tfrac mz+2mG\Big].$$
-
-The $\xi_0$ bracket is exactly "transport by $v=-2\xi_0\sin\theta$, plus selection $v'$, minus its mean" (§6).
-The same computation for $g$ gives the GWW loop equation, with $\lambda=D/\xi_0$ and $u=zg$:
-
-$$\lambda u^2+\big(z-\tfrac1z-\lambda\big)u-(z+W)=0,\qquad W=\tfrac1N\langle\operatorname{Tr}U\rangle .$$
-
-Hence $D(2zg-1)=\xi_0\big[-(z-\tfrac1z)+\sqrt\Delta\big]$, with $\Delta=(z-\tfrac1z-\lambda)^2+4\lambda(z+W)$.
-
-**Stationary equation.** With $H=zG$ (so $H\to1$ at $\infty$) everything combines into
-
-$$\boxed{\ \sqrt\Delta\;H'=\frac mz\,(1-2H)\ }$$
-
-**Strong phase ($\xi_0\le D/2$).** $z\sqrt\Delta=z^2+\lambda z+1=(z-z_0)(z-1/z_0)$, with $z_0<-1$. For
-$K=1-2H$ the solution is
-
-$$K\propto\Big[\frac{z-z_0}{z-1/z_0}\Big]^{q},\qquad q=\frac{2m}{1/z_0-z_0}.$$
-
-$G$ must be analytic at $z_0$, which lies outside the unit circle, so $q\in\{0,1,2,\dots\}$. The case $q=1$
-gives a non-positive measure ($K$ winds around 0 on the circle, so $\operatorname{Re}K$ changes sign), and
-larger $q$ fails the same way or needs $\lvert m\rvert>1$. So $m=0$, $H\equiv1$: **$\mu_y$ is uniform, and $\gamma_N\to0$.**
-
-**Weak phase ($\xi_0>D/2$).** $z\sqrt\Delta=(z+1)\,s(z)$, with $s=\sqrt{(z-e^{i\theta_c})(z-e^{-i\theta_c})}$ and
-$\cos(\theta_c/2)=\sqrt{1-D/2\xi_0}=:m_c$. $\mu_y$ is supported on the arc, so $G$ is one analytic function
-on $\mathbb C$ minus the arc, with $H(0)=0$. Integrating,
-
-$$K=-\Big[\frac{m_c(1-z)+s}{(1-m_c)(z+1)}\Big]^{m/m_c}.$$
-
-The bracket has a simple zero at $z=-1$, and it changes sign between $\infty$ and $0$. Analyticity at
-$z=-1$ together with $K(\infty)=-1$, $K(0)=+1$ forces $m/m_c$ to be an odd positive integer;
-$m/m_c=1$ is the solution with a positive density. Therefore
-
-$$\boxed{\ m=\sqrt{1-\frac{D}{2\xi_0}},\qquad\gamma_N\to\sqrt{\xi_0\big(\xi_0-\tfrac D2\big)}\ }$$
-
-$$\mu_y(\theta)\ \propto\ \frac{\sqrt{\sin^2(\theta_c/2)-\sin^2(\theta/2)}}{\cos(\theta/2)}\ \propto\ \frac{\rho_{\mathrm{GWW}}(\theta)}{\cos^2(\theta/2)} .$$
-
-The gap opens as a square root at the GWW transition. For $\xi_0\gg D$ it expands as
-$\xi_0-\tfrac D4-\tfrac{D^2}{32\xi_0}$.
-
-**Calibration on the top exponent.** For $f_1$ only the selection sign flips, giving
-
-$$\sqrt\Delta\,H'+\Big(2+\frac2{z^2}-\frac{2m}z\Big)H=2-\frac mz .$$
-
-Expanding at $z=\infty$, the order $z^{-2}$ gives $2m^2+\lambda m-2=0$,
-so $\xi_0m=\sqrt{\xi_0^2+D^2/16}-D/4=a_\ast-D/2$. This is the exact top result of the main note, in
-both phases. The same flow gives both ends of the spectrum.
-
-**Checks.** $\gamma_N$: table of §3. $\mu_y/\rho$ at $N=32$ (`flag_check.py`): at $\xi_0=0.25$, predicted
-0.66 0.69 0.77 0.89 1.09 1.36 1.68 1.93, measured 0.70 0.73 0.80 0.91 1.07 1.31 1.61 1.82; at $\xi_0=1$,
-predicted 0.84 0.91 1.07 1.40, measured 0.86 0.92 1.07 1.34.
-
-**Missing for a theorem by this route.** The closure (concentration of $\tfrac1N\operatorname{Tr}R$ and $\langle y,Ry\rangle$, exchange
-of limits); uniqueness among positive measures as a lemma; and for general $\Xi$ the resolvent of $U$ no
-longer closes, because $\Xi U$ is not normal. §10 avoids the closure in the weak phase.
-
-## 8. The block process (after Grabsch)
-
-**Dictionary with Grabsch, arXiv:2611.34455.** His Riccati matrix $Z$ ↔ our $U$; his QR factor $Q$ ↔
-our flag $F$; his $Y=Q^\dagger ZQ$ ↔ our $Y=F^\dagger UF$, with $\gamma_k=$ ladder $+\ \xi_0\langle\operatorname{Re}Y_{kk}\rangle$ (§6). As in his case
-the law of $Y$ is not known, but the first $k$ columns of $Y$, $(X_1;X_2)$, form a closed process
-when $\Xi=\xi_0I$. With only the inter-block rotation removed, the drift is
-
-$$\partial X_1=\xi_0\big(1-X_1^2+X_2^\dagger X_2\big),\qquad\partial X_2=-2\xi_0X_2X_1,\qquad X_1^\dagger X_1+X_2^\dagger X_2=1 .$$
-
-This is his (16) with $-E\to\xi_0$, on a compact manifold. Since $X_2^\dagger X_2=1-X_1^\dagger X_1$, the block
-$X:=X_1$ alone is closed up to conjugation by $U(k)$. The partial sums are
-
-$$\Gamma_k=\sum_{j\le k}\gamma_j=\sigma_H^2k\Big(1-\frac k{2N}\Big)+\xi_0\langle\operatorname{Re}\operatorname{Tr}X\rangle .$$
-
-**Why Gibbs only at $k=N$.** The drift is the gradient of $\langle S,\cdot\rangle$ for a metric that weights the
-root space $\alpha$ by $1/\alpha(H')$, with $H'=(1,\dots,1,0,\dots,0)$ ($k$ ones). The $K$-invariant noise weights all
-root spaces equally. For isotropic $k$-planes of $U(N,N)$ the tangent roots have $\alpha(H')\in\{1,2\}$: the $k^2$
-directions inside the block are twice as hot as the $4k(N-k)$ others. At $k=N$ only the value 2
-occurs, so the law is Gibbs. For $GL(N)$ Grassmannians only the value 1 occurs, which is why the MBM
-paper has a Gibbs law at every $k$. Grabsch's $T\Delta_{X_1}+\tfrac T2\Delta_{X_2}$ is the same $2:1$ structure.
-
-**Example, $k=1$.** $x=\langle f_1,Uf_1\rangle$ is a diffusion in the unit disk (Itô, any $\sigma_A$; only $D$ enters):
+$X$ is a closed diffusion: it is a function of the isotropic $k$-plane spanned by the columns of
+$\binom{F_k}{UF_k}$, on which $T$ acts linearly (Appendix A.1). For $k=N$ it is $U$ itself. For $k=1$ it is a
+diffusion in the unit disk,
 
 $$dx=\big[\xi_0(2-x^2-\lvert x\rvert^2)-Dx\big]dt+d\eta,\qquad\mathbb E\lvert d\eta\rvert^2=\frac{2D}N\,dt,\qquad\mathbb E\,d\eta^2=-\frac{2D}N\,x^2\,dt .$$
 
-**Scope.** The block closure needs $\Xi=\xi_0\times$ unitary. For anisotropic $\Xi$ see §11–12.
+For $k<N$ the stationary law is not of Gibbs form in $X$: the drift is a gradient only for a metric in
+which the $k^2$ directions inside the block weigh twice the others, while the noise is isotropic.
 
-## 9. The stationary law of the block and all exponents at finite $N$ ($\Xi=\xi_0I$)
+## 2. The stationary law of the block
 
-Notation: $t=\xi_0/D$, $s=D/N$, $\beta=2Nt$. $X=F_k^\dagger UF_k$ with $F_k$ an orthonormal basis of the span of the
-top $k$ flag vectors; $X$ is defined up to conjugation by $U(k)$. $\mu_k(dX)$ is the law of $X$ at $\xi_0=0$,
-the $k\times k$ corner of a Haar unitary.
+Notation: $t=\xi_0/D$, $s=D/N$, $\beta=2Nt$. $\mu_k(dX)$ is the law of $X$ at $\xi_0=0$, the $k\times k$ corner of a Haar
+unitary.
 
-### 9.1 Theorem
+**Theorem.** The stationary law of $X$ is $P_k(X)\,\mu_k(dX)/\mathcal Z_{N,k}$ with
 
-The stationary law of $X$ is $P_k(X)\,\mu_k(dX)/\mathcal Z_{N,k}$ with
+$$\boxed{\ P_k(X)=\int_{U(k)}dV\ \lvert\det(1+V)\rvert^{2(N-k)}\ \exp\Big(2Nt\operatorname{Re}\operatorname{Tr}\big[(1+V)X\big]\Big)\ }\tag{2.1}$$
 
-$$\boxed{\ P_k(X)=\int_{U(k)}dV\ \lvert\det(1+V)\rvert^{2(N-k)}\ \exp\Big(2Nt\operatorname{Re}\operatorname{Tr}\big[(1+V)X\big]\Big)\ }\tag{9.1}$$
-
-($dV$ Haar.) Equivalent forms (Appendix A.7), with $\Lambda$ Hermitian and $H$ positive Hermitian $k\times k$:
-
-$$P_k(X)\propto\int d\Lambda\,\frac{\exp\big(4Nt\operatorname{Re}\operatorname{Tr}[(1+i\Lambda)^{-1}X]\big)}{\det(1+\Lambda^2)^{N}}\ \propto\int_{H>0}dH\,(\det H)^{2(N-k)}e^{-\operatorname{Tr}H}\,\big\lvert{}_0F_1^{(2)}(;N;Nt\,HX)\big\rvert^2 .\tag{9.2}$$
-
-The last form is the analogue of Grabsch's (19).
+where $dV$ is Haar measure.
 
 * $k=N$: the weight is 1 and $\int dV\,e^{2Nt\operatorname{Re}\operatorname{Tr}VX}=Z_{\mathrm{BGW}}$ for unitary $X$, so $P_N\propto e^{2Nt\operatorname{Re}\operatorname{Tr}U}$: the
-  Gibbs law of §1.
-* $k=1$: a mixture of plane waves $e^{\operatorname{Re}(hx)}$ over the circle $h=2Nt(1+e^{i\theta})$ with weight $\lvert1+e^{i\theta}\rvert^{2N-2}$;
-  equivalently $P_1(x)\propto\int_0^\infty d\tau\,\tau^{2N-2}e^{-\tau}\lvert{}_0F_1(;N;Nt\tau x)\rvert^2$.
+  Gibbs law of §1.2.
+* $k=1$: a mixture of plane waves $e^{\operatorname{Re}(hx)}$ over the circle $h=2Nt(1+e^{i\theta})$ with weight $\lvert1+e^{i\theta}\rvert^{2N-2}$.
 
-### 9.2 Structure of the proof (details in Appendix A)
+**Proof (Appendix A), in four steps.**
 
 1. The process lives on the manifold of isotropic $k$-planes, a homogeneous space of
-   $K=U(N)\times U(N)$. At $\xi_0=0$ its generator is $\tfrac{D}{2N}$ times the $K$-Laplacian (a Casimir argument).
-   So the noise part $L_0$ is symmetric, depends only on $D$, and acts simply on plane waves.
-2. The drift is a vector field with divergence $-(4N-2k)\,\xi_0\operatorname{Re}\operatorname{Tr}X$.
-3. On a plane wave $e_h=e^{\operatorname{Re}\operatorname{Tr}hX}$ the adjoint generator acts by multiplication by an explicit
-   function $T_h(X)$.
-4. For $h=\beta(1+V)$, $T_h$ times the integrand of (9.1) is a total divergence on $U(k)$, of the vector
-   field $V\mapsto V\,[(Xu)^\dagger-Xu]$, $u=1+V$. In the Cayley coordinate $\Lambda$ of (9.2) this field is affine:
-   $\dot\Lambda=i(X^\dagger-X)-(X^\dagger\Lambda+\Lambda X)$. Integrating over $U(k)$ gives zero.
+   $K=U(N)\times U(N)$. At $\xi_0=0$ its generator $L_0$ is $\tfrac{D}{2N}$ times the $K$-Laplacian (a Casimir argument).
+   So $L_0$ is symmetric for the invariant measure and depends only on $D$.
+2. The drift is a vector field $V_S$ with divergence $-(4N-2k)\,\xi_0\operatorname{Re}\operatorname{Tr}X$. A density $\varrho$ is stationary
+   iff $L_0\varrho-V_S\varrho+(4N-2k)\,\xi_0\operatorname{Re}\operatorname{Tr}X\,\varrho=0$.
+3. On a plane wave $e_h=e^{\operatorname{Re}\operatorname{Tr}hX}$ this operator acts by multiplication by
 
-Independent checks of the result, not of the proof:
+$$T_h=-D\operatorname{Re}\operatorname{Tr}(hX)+\frac s2\Big(\operatorname{Tr}h^\dagger h-\operatorname{Re}\operatorname{Tr}(hXhX)\Big)-\xi_0\operatorname{Re}\operatorname{Tr}\big(h(2-X^2-X^\dagger X)\big)+(4N-2k)\,\xi_0\operatorname{Re}\operatorname{Tr}X .$$
 
-| check | result |
-|---|---|
-| $k=1$: (9.1) against the stationary PDE, symbolic in $N$ (`verify_density.py`) | zero residual through order $t^9$ |
-| $k=1$: exact perturbation series of $\langle\operatorname{Re}x\rangle$ in rational arithmetic (`k1_series.py`, `k1_fit_ratios.py`) | equals the ${}_1F_2$ formula to order $t^{11}$ for $N=2,3,7$ |
-| $k=2$: exact series of $\langle\operatorname{Tr}X\rangle$ from the generator on invariants (`k2_generator.py`, `k2_series.py`) | equals the $\mathcal Z_{N,2}$ formula as rational functions of $N$ at orders $t^2,t^4,t^6$; $N=3,4,5$ through $t^8$ |
-| $k=N=2$ | $\mathcal Z_{2,2}=Z_{\mathrm{BGW}}^2$ through $t^8$ |
+4. For $h=\beta u$, $u=1+V$, the product of $T_h$ with the integrand of (2.1) is a total divergence on
+   $U(k)$, of the vector field $V\mapsto V\,[(Xu)^\dagger-Xu]$. Its integral over $U(k)$ vanishes.
 
-The $k=2$, $N=3$ case is $k=N-1$, the one needed for $\gamma_N$.
+## 3. All exponents at finite $N$
 
-### 9.3 Partition functions and exponents
+Integrating (2.1) against $\mu_k$, and using that $X$ is the $k\times k$ corner of $U$:
 
-Integrating (9.1) against $\mu_k$, and using that $X$ is the $k\times k$ corner of $U$:
-
-$$\mathcal Z_{N,k}(t)=\int_{U(k)}dV\,\lvert\det(1+V)\rvert^{2(N-k)}\,Z_N^{\mathrm{BGW}}\big[t(1+V)\oplus0_{N-k}\big],\qquad Z_N^{\mathrm{BGW}}[A]=\int_{U(N)}dU\,e^{N\operatorname{Tr}(AU+U^\dagger A^\dagger)} .\tag{9.3}$$
+$$\mathcal Z_{N,k}(t)=\int_{U(k)}dV\,\lvert\det(1+V)\rvert^{2(N-k)}\,Z_N^{\mathrm{BGW}}\big[t(1+V)\oplus0_{N-k}\big],\qquad Z_N^{\mathrm{BGW}}[A]=\int_{U(N)}dU\,e^{N\operatorname{Tr}(AU+U^\dagger A^\dagger)} .\tag{3.1}$$
 
 $Z_N^{\mathrm{BGW}}[A]$ depends only on the singular values of $A$. With $e^{i\varphi_j}$ the eigenvalues of $V$ these are
 $a_j=2t\lvert\cos(\varphi_j/2)\rvert$, plus $N-k$ zeros, so
 
-$$\mathcal Z_{N,k}\propto\int\prod_{j=1}^kd\varphi_j\ \prod_{i<j}\big\lvert e^{i\varphi_i}-e^{i\varphi_j}\big\rvert^2\ \prod_j\big(2\cos\tfrac{\varphi_j}2\big)^{2(N-k)}\ Z_N^{\mathrm{BGW}}(a_1,\dots,a_k,0,\dots,0).\tag{9.4}$$
+$$\mathcal Z_{N,k}\propto\int\prod_{j=1}^kd\varphi_j\ \prod_{i<j}\big\lvert e^{i\varphi_i}-e^{i\varphi_j}\big\rvert^2\ \prod_j\big(2\cos\tfrac{\varphi_j}2\big)^{2(N-k)}\ Z_N^{\mathrm{BGW}}(a_1,\dots,a_k,0,\dots,0).\tag{3.2}$$
 
 **Exponents.** $h=\beta(1+V)$ is normal and $\int\mu_k(dX)\,X\,e_h(X)=h^\dagger\Phi(hh^\dagger)$ with $\Phi$ Hermitian, so
-$\langle\operatorname{Re}\operatorname{Tr}VX\rangle=\langle\operatorname{Re}\operatorname{Tr}X\rangle$ in the joint measure of $(V,X)$. Hence $t\partial_t\ln\mathcal Z_{N,k}=4Nt\,\langle\operatorname{Re}\operatorname{Tr}X\rangle$ and
+$\langle\operatorname{Re}\operatorname{Tr}VX\rangle=\langle\operatorname{Re}\operatorname{Tr}X\rangle$ in the joint measure of $(V,X)$. Hence $t\partial_t\ln\mathcal Z_{N,k}=4Nt\,\langle\operatorname{Re}\operatorname{Tr}X\rangle$, and with (1.1)
 
-$$\boxed{\ \Gamma_k=\sigma_H^2k\Big(1-\frac k{2N}\Big)+\frac D{4N}\,t\,\partial_t\ln\mathcal Z_{N,k}(t),\qquad\gamma_k=\Gamma_k-\Gamma_{k-1}\ }\tag{9.5}$$
-
-This is the analogue of Grabsch's (3).
+$$\boxed{\ \Gamma_k=\sigma_H^2k\Big(1-\frac k{2N}\Big)+\frac D{4N}\,t\,\partial_t\ln\mathcal Z_{N,k}(t),\qquad\gamma_k=\Gamma_k-\Gamma_{k-1}\ }\tag{3.3}$$
 
 * $k=1$: $Z_N^{\mathrm{BGW}}$ with a rank-one source is ${}_0F_1(;N;N^2a^2)$, and $\cos^2(\varphi/2)$ is Beta$(N-\tfrac12,\tfrac12)$ distributed
   under the weight $(2\cos\tfrac\varphi2)^{2N-2}d\varphi$. So $\mathcal Z_{N,1}={}_1F_2(N-\tfrac12;N,N;4N^2t^2)$ and
@@ -399,26 +155,24 @@ This is the analogue of Grabsch's (3).
 $$\gamma_1=\sigma_H^2\Big(1-\frac1{2N}\Big)+\frac D{4N}\,t\,\partial_t\ln{}_1F_2\big(N-\tfrac12;\,N,N;\,4N^2t^2\big).$$
 
   At $N=1$ this is the Bessel ratio $I_1(2t)/I_0(2t)$; as $N\to\infty$ it tends to the main-note value
-  (at $t=1$: 0.7792, 0.7804, 0.7807, 0.78075 for $N=16,64,256,1024$, against 0.78078).
+  $\sqrt{1+1/16t^2}-1/4t$.
 * $k=N$: $\mathcal Z_{N,N}=\int dU\,dV\,e^{2Nt\operatorname{Re}\operatorname{Tr}(U+VU)}=Z_{\mathrm{BGW}}(t)^2$, with $Z_{\mathrm{BGW}}=\det[I_{i-j}(2Nt)]$.
-* Schur form, from the $H$-integral in (9.2): $\mathcal Z_{N,k}=\sum_{\ell(\kappa)\le k}(Nt)^{2\lvert\kappa\rvert}\langle s_\kappa(H^2)\rangle/([N]_\kappa^3h_\kappa)$, with $\langle\cdot\rangle$
-  the Laguerre average, $\langle s_\mu(H)\rangle=s_\mu(1_k)[2N-k]_\mu$. This is the form used in the $k=2$ series check.
 * Bottom exponent at finite $N$:
 
-$$\gamma_N=\frac{\sigma_H^2}{2N}+\frac D{4N}\,t\,\partial_t\ln\frac{Z_{\mathrm{BGW}}(t)^2}{\mathcal Z_{N,N-1}(t)} .\tag{9.6}$$
+$$\gamma_N=\frac{\sigma_H^2}{2N}+\frac D{4N}\,t\,\partial_t\ln\frac{Z_{\mathrm{BGW}}(t)^2}{\mathcal Z_{N,N-1}(t)} .\tag{3.4}$$
 
-## 10. $\gamma_N$ at large $N$ from the stationary law
+## 4. $\gamma_N$ at large $N$ from the stationary law
 
-This derivation uses (9.4)–(9.6), the Brezin–Gross large-$N$ formula, and free probability. It does not
-use the self-averaging closure of §7. Take $D=1$ (so $t=\xi_0$); $\gamma_N$ scales with $D$.
+This derivation uses (3.2)–(3.4), the Brezin–Gross large-$N$ formula, and free probability. It does not
+use any self-averaging assumption. Take $D=1$ (so $t=\xi_0$); $\gamma_N$ scales with $D$.
 
 **Saddle point.** Let $k=\kappa N$ and let $\rho$ be the density of the eigenphases $\varphi$ of $V$. Then
 $\ln\mathcal Z_{N,k}=N^2F(\kappa,t)+O(N)$, $F=\max_\rho\mathcal S$, where, with $s(\varphi)=\sqrt{a(\varphi)^2+c}$ and $a=2t\lvert\cos\tfrac\varphi2\rvert$,
 
 $$\mathcal S=\kappa^2\!\iint\!\rho\rho'\ln\lvert e^{i\varphi}-e^{i\varphi'}\rvert+2\kappa(1-\kappa)\!\int\!\rho\ln\lvert1+e^{i\varphi}\rvert+2\Big[\kappa\!\int\!\rho s+(1-\kappa)\sqrt c\Big]-\frac12\Big[\kappa^2\!\iint\!\rho\rho'\ln(s+s')+2\kappa(1-\kappa)\!\int\!\rho\ln(s+\sqrt c)+(1-\kappa)^2\ln2\sqrt c\Big]-c-\frac34 .$$
 
-The first two terms are the Vandermonde and the weight in (9.4); the rest is Brezin–Gross for the
-sources $(a_j)$ plus $N-k$ zeros. $\mathcal S$ is stationary in $c$. By (9.5),
+The first two terms are the Vandermonde and the weight in (3.2); the rest is Brezin–Gross for the
+sources $(a_j)$ plus $N-k$ zeros. $\mathcal S$ is stationary in $c$. By (3.3),
 
 $$\gamma(\kappa)=\sigma_H^2(1-\kappa)+\frac D4\,t\,\partial_t\,\partial_\kappa F(\kappa,t),\qquad\gamma_N\to\frac D4\,t\,\partial_t\Phi(t),\qquad\Phi:=\partial_\kappa F\big|_{\kappa=1}.$$
 
@@ -452,49 +206,26 @@ $$\Lambda=2t(1-m_c)-\tfrac12+\ln(1+m_c),\qquad t\,\Lambda'=2t-\tfrac12-2t\,m_c .
 
 $$\boxed{\ \gamma_N\ \to\ D\,t\,m_c=\sqrt{\xi_0\big(\xi_0-\tfrac D2\big)}\qquad(\xi_0>D/2)\ }$$
 
-in agreement with §7. Note $\gamma_N=\xi_0m_c$ with $m_c=\cos(\theta_c/2)$: the same $m$ as in §7.
+Here $m_c=\cos(\theta_c/2)$, with $\pm\theta_c$ the edges of the GWW arc. Numerical checks: Appendix B.2, B.6.
 
 **Strong phase ($t<\tfrac12$).** At $\kappa=1$ the Brezin–Gross constant is $c>0$ and
 
 $$\Phi=4t^2+2c-2\!\int\!\rho^\ast s-2\sqrt c-2L+\int\!\rho^\ast\ln(s+\sqrt c)+{\mathrm{const}},\qquad\int\frac{\rho^\ast}{s}=2 .$$
 
-I have not evaluated this in closed form. Numerically $t\partial_t\Phi=0$ within the accuracy of the method
-(table), i.e. $\gamma_N\to0$, and $c=(1-4t^2)^2/4$ to three digits.
+I have not evaluated this in closed form. Numerically $t\partial_t\Phi=0$ within $\pm0.01$ (Appendix B.6),
+i.e. $\gamma_N\to0$, in agreement with the closure of Appendix C.
 
-**Numerical check** (`gamma_N_saddle.py`). $\rho^\ast$ is sampled as the spectrum of $WU^\dagger$ with $U$ diagonal at the GWW
-quantiles and $W$ a Haar-rotated copy (matrix size 1500; 400 for $t=0.52,\,0.55$). $L$ and the strong-phase
-$\Phi$ are evaluated on that spectrum and differentiated in $t$ by finite differences.
-
-| $t=\xi_0/D$ | phase | $\gamma_N/D$ from the saddle | $\sqrt{t(t-\frac12)}$ |
-|---|---|---|---|
-| 0.20 | strong | −0.007 | 0 |
-| 0.30 | strong | −0.008 | 0 |
-| 0.40 | strong | −0.000 | 0 |
-| 0.52 | weak | 0.1013 | 0.1020 |
-| 0.55 | weak | 0.1655 | 0.1658 |
-| 0.60 | weak | 0.2447 | 0.2449 |
-| 0.75 | weak | 0.4329 | 0.4330 |
-| 1.00 | weak | 0.7070 | 0.7071 |
-| 1.50 | weak | 1.2247 | 1.2247 |
-| 2.00 | weak | 1.7320 | 1.7321 |
-
-The strong-phase rows scatter by $\pm0.01$ and change sign with the matrix size (size 400 gives
-$-0.004,\,+0.003,\,-0.010$): they are zero within numerical noise, not to four digits. The identity
-$L=2\Lambda-\ln2$ holds to $3\times10^{-4}$ at $t=0.6,\,0.75,\,1,\,2$ (size 800). The weak-phase rows test
-only that identity and the closed form of $\Lambda$; the envelope steps above are algebra and are not
-tested separately, except through the agreement with §7 and the simulations of §3.
-
-**What this derivation assumes.** (i) The stationary law (9.1) at $k=N-1$, proved in Appendix A. (ii) The
+**What this derivation assumes.** (i) The stationary law (2.1) at $k=N-1$, proved in Appendix A. (ii) The
 Brezin–Gross formula with a macroscopic source and one zero eigenvalue, and the Coulomb-gas saddle
 point. (iii) Asymptotic freeness of $U$ and $W$, which is standard. (iv) That $O(N)$ corrections to
 $\ln\mathcal Z_{N,k}$ depend smoothly on $\kappa$, so that they contribute $O(1/N)$ to $\gamma_N$.
 
 **Not done.** The strong-phase $\Phi$ in closed form; the coefficient $\kappa$ of $\gamma_N=\kappa/N$ from this formula
-(§12.5 obtains it another way); the double-scaling
+(§6.5 obtains it another way); the double-scaling
 crossover at $\xi_0=D/2$ (both need the $O(N)$ term of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$); the bulk density of exponents
 $\gamma(\kappa)$ for $\kappa<1$, which needs the full saddle of $\mathcal S$.
 
-## 11. General $\Xi$: the bottom formula (conjecture) and a bottom-edge transition
+## 5. General $\Xi$: the bottom formula (conjecture) and a bottom-edge transition
 
 Notation: $\nu_+$ is the law of the singular values $\xi\ge0$ of $\Xi$, $\nu$ its symmetrisation (the spectral
 law of $S$), $w_N$ the bottom flag vector in $\mathbb C^{2N}$, and $M_N(ds)=\langle w_N,E_S(ds)\,w_N\rangle$ its spectral
@@ -504,7 +235,7 @@ measure on $S$. The top vector has $M_1(ds)=(D/2)\,\nu(ds)/(a_\ast-s)$ (main not
 
 $$\boxed{\ \int d\nu_+(\xi)\,\frac{\xi}{\xi^2-g^2}=\frac2D\ }$$
 
-* If $\int d\nu_+/\xi>2/D$ there is no root: $\gamma_N\to0$ (gapless). This is the Brezin–Gross criterion of §4.
+* If $\int d\nu_+/\xi>2/D$ there is no root: $\gamma_N\to0$ (gapless). This is the Brezin–Gross criterion of §1.2.
 * Otherwise $\gamma_N\to g$, and
 
 $$M_N(ds)=\frac D2\,\frac{\nu(ds)}{\lvert s\rvert-g\operatorname{sgn}s}.$$
@@ -518,7 +249,7 @@ $$\gamma_N\to\min(g_\ast,\xi_o),\qquad\text{overlap}\to1-\frac D2\int d\nu_+\,\f
 
 This is the mirror image of the top result $\gamma_1-(\sigma_H^2-D/2)=\max(a_\ast,\xi_1)$: the same
 house-of-cards form, with $a_\ast-s$ replaced by $\operatorname{sgn}(s)(s-g)$. For $\Xi=\xi_0I$ it reduces to the
-derived result of §7 and §10, $g^2=\xi_0^2-D\xi_0/2$.
+derived result of Appendix C and §4, $g^2=\xi_0^2-D\xi_0/2$.
 
 **Numerical tests** ($D=1$, $\sigma_A=0$). The predictions were fixed before the runs.
 
@@ -600,7 +331,7 @@ $p_i^+\approx p_i^-$, and follow
 
 $$N\,p_i^\pm=\frac{D/4}{\sqrt{\xi_i^2+cD^2}},\qquad\frac D2\int\frac{d\nu_+}{\sqrt{\xi^2+cD^2}}=1 .$$
 
-The normalisation is exactly the Brezin–Gross condition $\tfrac1N\sum_i1/s_i=2$ of §2, so $c$ is their
+The normalisation is exactly the Brezin–Gross condition $\tfrac1N\sum_i1/s_i=2$ of §1.2, so $c$ is their
 parameter (here $cD^2=0.057$). Measured against predicted, in eight groups of channels:
 0.612 0.595 0.543 0.509 0.474 0.445 0.419 0.403 against 0.627 0.583 0.543 0.507 0.475 0.447
 0.421 0.398; the unregularised $(D/4)/\xi$ would give 0.785 … 0.430. One run only.
@@ -608,9 +339,9 @@ parameter (here $cD^2=0.057$). Measured against predicted, in eight groups of ch
 So in both phases the weights are $(D/2)\,\nu(s)/r(s)$ with a "rate" $r(s)$: $r=\lvert s\rvert-g\operatorname{sgn}s$ when
 $c=0$, and $r=\sqrt{s^2+cD^2}$ when $g=0$. The bottom vector looks like the soft mode of the
 Brezin–Gross saddle: massless with profile $1/s_i$ in the strong phase, and with gap $g$ in the
-weak phase. This is consistent with §6, where $2\gamma_N$ is the slowest relaxation rate of $U$. It
+weak phase. This is consistent with §1.3, where $2\gamma_N$ is the slowest relaxation rate of $U$. It
 suggests deriving this section's conjecture from the stability operator of the large-$N$ BGW solution
-rather than from the vector flow. This is done in §12. (For $\Xi=\xi_0I$, §10 does obtain $\gamma_N$ from a Brezin–Gross saddle,
+rather than from the vector flow. This is done in §6. (For $\Xi=\xi_0I$, §4 does obtain $\gamma_N$ from a Brezin–Gross saddle,
 with the same $c$ appearing in the strong phase.)
 
 **What is derived and what is not.** Write $J=2P_L-1$ (reflection across the Lagrangian plane;
@@ -632,7 +363,7 @@ $$\operatorname{Re}\big\langle w_N,\,f(S)\,(J-\operatorname{sgn}S)(S-g)\,w_N\big
 i.e. $J$ may be replaced by $\operatorname{sgn}(S)$ at the cost of a shift $D/2$. **This is not derived.** It is
 not the naive statement "the plane is frozen at $U=1$": the diagonal of $J$ in the eigenbasis of $S$
 is $\operatorname{sgn}(s)\operatorname{Re}U_{ii}\ne\operatorname{sgn}(s)$, and the off-diagonal part contributes at the same order. For
-$\Xi=\xi_0I$ the identity follows from §7.
+$\Xi=\xi_0I$ the identity follows from Appendix C.
 
 Two leads for a derivation:
 
@@ -641,16 +372,16 @@ Two leads for a derivation:
   $dw_j=Sw_j-2\sum_{i<j}w_iH_{ij}-w_jH_{jj}$ with $H=W^\dagger SW$. A kinetic closure of its
   off-diagonal elements would also give the bulk of the Lyapunov spectrum.
 
-## 12. Derivation of §11: self-consistent Born approximation and the diffuson
+## 6. Derivation of §5: self-consistent Born approximation and the diffuson
 
-§11 follows from two standard large-$N$ statements about the *two-sided* Green's function of the
+§5 follows from two standard large-$N$ statements about the *two-sided* Green's function of the
 wire: the self-consistent Born approximation (SCBA) for its mean, and the ladder sum for its second
 moment. The Brezin–Gross parameter $c$ is the SCBA self-energy, and $2g$ is the decay rate (the
 "mass") of the diffuson. This is the precise version of "stability operator of the BGW saddle".
 It is a derivation at the level of large-$N$ diagrammatics, not a proof; the assumptions are listed
-in §12.7.
+in §6.7.
 
-### 12.1 The wire as a massive Dirac Hamiltonian
+### 6.1 The wire as a massive Dirac Hamiltonian
 
 $\partial_x\psi=(S+\dot{\mathcal H}+\dot{\mathcal A})\psi$ is the zero-energy equation $H\psi=0$ of the Hermitian operator
 
@@ -671,7 +402,7 @@ $$G(x,x')=K(x,x')\,i\Sigma,\qquad K(x,x')=\begin{cases}\ \ T(x,x')\,\Pi_R(x')&x>
 and $\lVert K(x,x')\rVert\sim e^{-\gamma_N\lvert x-x'\rvert}$, because $\gamma_N$ is the slowest decay rate inside $D_+$ (forward) and
 inside $L$ (backward).
 
-### 12.2 Mean Green's function: SCBA reproduces Brezin–Gross
+### 6.2 Mean Green's function: SCBA reproduces Brezin–Gross
 
 At large $N$ only non-crossing diagrams survive (the noise has the GUE index structure,
 $\mathbb E\lvert dB_{ij}\rvert^2=\sigma_H^2dt/N$). For white noise the self-energy is local. In transfer form, $\bar K=\mathbb E K$ obeys
@@ -693,12 +424,12 @@ $$\boxed{\ \eta=\eta_0+\frac D2\cdot\frac1N\sum_i\frac{\eta}{\sqrt{\xi_i^2+\eta^
   clean propagator: the disorder does not renormalise the mean Green's function at all.
 * **Metal**, $\eta>0$ with $\tfrac D2\int d\nu_+/\sqrt{\xi^2+\eta^2}=1$, when $\tfrac D2\int d\nu_+/\xi>1$.
 
-This is exactly Brezin–Gross (§2): $s_i=r_i/D$, $c=\eta^2/D^2$, weak phase $=$ insulator, strong phase
+This is exactly Brezin–Gross (§1.2): $s_i=r_i/D$, $c=\eta^2/D^2$, weak phase $=$ insulator, strong phase
 $=$ metal. So $c$ is the square of the band-centre self-energy, and $2\eta/D=\tfrac1N\sum_i\eta/r_i$ is the density
 of states at the band centre relative to the massless wire. In terms of §1, $Q_{11}=(1+W)(1-W)^{-1}$
 with $W=U^\dagger U'$ ($U'$ the unitary of $D_+$), so $\eta\ne0$ means that $W$ has eigenphases at $0$.
 
-### 12.3 Second moment: the diffuson gives $g$
+### 6.3 Second moment: the diffuson gives $g$
 
 Let $R(x)=\mathbb E\big[K(x,0)\,\rho\,K(x,0)^\dagger\big]$. The non-crossing diagrams for the second moment are the
 ladder:
@@ -717,9 +448,9 @@ Away from the source $\mathcal T\propto e^{-2g\lvert x\rvert}$ with
 
 $$1=\frac D2\int d\nu_+(\xi)\int dz\,e^{-2\xi\lvert z\rvert+2gz}=\frac D2\int d\nu_+(\xi)\,\frac{\xi}{\xi^2-g^2},$$
 
-which is the boxed equation of §11. The profile of the mode is the last rung of the ladder:
-for $x>0$ channel $i$ carries $\tfrac{D}{4N}\big[P_-/(\xi_i-g)+P_+/(\xi_i+g)\big]$, i.e. the weights $(D/4N)/\lvert s\mp g\rvert$ of §11
-(with the roles of $\pm$ exchanged by $\Sigma$, see §12.4).
+which is the boxed equation of §5. The profile of the mode is the last rung of the ladder:
+for $x>0$ channel $i$ carries $\tfrac{D}{4N}\big[P_-/(\xi_i-g)+P_+/(\xi_i+g)\big]$, i.e. the weights $(D/4N)/\lvert s\mp g\rvert$ of §5
+(with the roles of $\pm$ exchanged by $\Sigma$, see §6.4).
 
 If one channel has $\xi_o<g$, the unscattered term $\bar K\rho\bar K^\dagger\sim e^{-2\xi_ox}$ decays more slowly than the
 ladder, so the rate is $\min(g,\xi_o)$, and the fraction of $\mathcal T$ in the unscattered term is
@@ -728,7 +459,7 @@ $1-\tfrac D2\int d\nu_+\,\xi/(\xi^2-\xi_o^2)$: the bottom-edge transition and it
 *Metal.* Now $\bar K(z)=\operatorname{sgn}(z)e^{-r\lvert z\rvert}\tfrac12(1-\operatorname{sgn}(z)M/r)$. At $g=0$ the equation for $\mathcal T$ reads
 $1=\tfrac D2\int d\nu_+/r$, which is the SCBA condition: the diffuson is massless, as the Ward identity
 requires, and $\gamma_N\to0$. The profile is $\tfrac{D}{4N}\cdot\tfrac1{r_i}$ on both modes of channel $i$, the gapless weights
-found in §11.
+found in §5.
 
 Both phases in one line: $\tfrac D2\int d\nu_+\,r/(r^2-g^2)=1$ with $r=\sqrt{\xi^2+\eta^2}$ and $\eta\,g=0$.
 
@@ -736,7 +467,7 @@ Both phases in one line: $\tfrac D2\int d\nu_+\,r/(r^2-g^2)=1$ with $r=\sqrt{\xi
 one-sided propagator $\theta(z)e^{Sz}$. Both are $\int d\nu(s)/\lvert s-a\rvert=2/D$: $a=a_\ast$ above the spectrum of $S$
 (causal propagator) and $a=g$ inside its gap (bounded propagator).
 
-### 12.4 From the Green's function to $w_N$
+### 6.4 From the Green's function to $w_N$
 
 For the *value* of $\gamma_N$ nothing more is needed: $\mathbb E\lVert K(x,0)\rVert^2\sim e^{-2\gamma_Nx}$ up to $O(1/N)$ in the rate.
 
@@ -767,7 +498,7 @@ expanded over the *future*, while $w_N(t)$ is the direction least expanded over 
 $U$-process is a reversible gradient diffusion (§1), and for a reversible gradient flow the tangent
 cocycle over a reversed path is the adjoint, which would make the two directions equal in law.
 
-### 12.5 A new prediction: the $1/N$ coefficient in the gapless phase
+### 6.5 A new prediction: the $1/N$ coefficient in the gapless phase
 
 In the metal the ladder gives a diffusion equation. Keeping both $\mathcal T=\operatorname{tr}R$ and the conserved
 current $j=\operatorname{tr}\Sigma R$, the order-$q$ terms of the ladder give Fick's law $j=-\mathcal D\,\partial_x\mathcal T$ with
@@ -795,39 +526,39 @@ fixed before these runs and uses the $D=\sigma_H^2=1+1/N$ of the simulation:
 
 KAPPA_TABLE2
 
-### 12.6 Energy dependence
+### 6.6 Energy dependence
 
 With $S\to S-iE\Sigma$ the SCBA equation becomes $z=E+\tfrac D2\int d\nu_+\,z/\sqrt{\xi^2-z^2}$ for the complex
 energy $z$, which gives the density of states and, through the same ladder, $\gamma_N(E)$. Not worked out
 or tested here.
 
-### 12.7 What is assumed
+### 6.7 What is assumed
 
 1. Non-crossing (SCBA and ladder) diagrams are exact at $N\to\infty$ for this disorder. Standard for
    $N$-orbital models; not proved here.
 2. $2\gamma_N$ equals the decay rate of the second moment $\mathbb E\lVert K\rVert^2$. The finite-length exponent fluctuates
    by $O(1/N)$, so the two differ by $O(1/N)$. At finite $N$ the second moment also receives rare
    resonant contributions (heavy tail of $\lVert a\rVert^2$ above), which the large-$N$ limit suppresses.
-3. For the weights of $w_N$: the identification of §12.4, tested numerically, not derived.
+3. For the weights of $w_N$: the identification of §6.4, tested numerically, not derived.
 4. For $\kappa$: the Einstein relation and DMPK universality of the diffusive wire.
 
-The closure identity of §11 for $\langle w_N,f(S)JSw_N\rangle$ then holds as a consequence, but it has not been
+The closure identity of §5 for $\langle w_N,f(S)JSw_N\rangle$ then holds as a consequence, but it has not been
 derived directly from the SDE for $(w_N,J)$.
 
-## 13. Next steps
+## 7. Next steps
 
-1. The strong-phase saddle of §10 in closed form.
+1. The strong-phase saddle of §4 in closed form.
 2. The crossover at $\xi_0=D/2$ (double scaling), from the $O(N)$ term of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$ or from
-   the $1/N$ corrections to the ladder of §12. A determinantal form of (9.4) would help. ($\kappa$ itself is now given by §12.5.)
-3. The full saddle of $\mathcal S$ in §10 for $\kappa<1$: the density of Lyapunov exponents for $\Xi=\xi_0I$.
-4. §12 derives §11 by diagrammatics. Still missing: a proof that non-crossing diagrams are exact here; the
-   step of §12.4 (why $\Pi_L^\dagger w_N$ and $w_N$ share their weights); a direct derivation of the closure identity
-   from the SDE; the energy dependence of §12.6.
+   the $1/N$ corrections to the ladder of §6. A determinantal form of (3.2) would help. ($\kappa$ itself is now given by §6.5.)
+3. The full saddle of $\mathcal S$ in §4 for $\kappa<1$: the density of Lyapunov exponents for $\Xi=\xi_0I$.
+4. §6 derives §5 by diagrammatics. Still missing: a proof that non-crossing diagrams are exact here; the
+   step of §6.4 (why $\Pi_L^\dagger w_N$ and $w_N$ share their weights); a direct derivation of the closure identity
+   from the SDE; the energy dependence of §6.6.
 5. Run $N=128$ for $\xi_0=0.4,\,0.5,\,0.6$ to compare with item 2.
 6. Other classes. In AI, $U=U^T$ (COE-type BGW). In AII, $U$ is self-dual. The Lagrangian
    reduction should hold, with $\beta$-dependent Gibbs weights.
 
-## 14. Related work
+## 8. Related work
 
 From a literature search on 2026-12-18. The references were opened by a search agent; apart from
 Grabsch's paper I have not re-read them myself, so check details before citing.
@@ -837,11 +568,11 @@ Grabsch's paper I have not re-read them myself, so check details before citing.
 * A. Grabsch, *Exact Lyapunov spectrum and localization length of the multichannel disordered
   Schrödinger equation*, arXiv:2611.34455 (Nov 2026). Class A, $H=-d^2/dx^2+W(x)$ with matrix
   white noise. Uses a QR-modified Riccati matrix with $\gamma_k=\langle Y_{kk}\rangle$ (the analogue of the flag
-  formula in §6) and gets every exponent exactly. At large $N$ the smallest exponent is
+  formula in §1.3) and gets every exponent exactly. At large $N$ the smallest exponent is
   $\sqrt{d^2-J^2/(4d)}$ below a critical energy and 0 above, vanishing with exponent 1/4 and an
   $N^{-1/5}$ Painlevé-I crossover. Hermitian Riccati matrix; no Dirac mass, no unitary
   reflection matrix, no Gross–Witten law. **This is the main overlap and the source of the
-  method of §8–9** (finite-$N$ formulas for all $\gamma_k$ as log-ratios of partition functions).
+  method of §2–3** (finite-$N$ formulas for all $\gamma_k$ as log-ratios of partition functions).
 * Y. Fyodorov, P. Le Doussal, arXiv:2610.27154; Y. Fyodorov, arXiv:2611.21067; Fyodorov,
   Le Doussal, Ossipov, J. Math. Phys. 67, 103301 (2026). Same Schrödinger model: stationary
   Riccati law, density of states, sum of exponents. No individual exponents.
@@ -862,18 +593,18 @@ Lyapunov spectrum; an explicit statement that the flow on the Lagrangian Grassma
 exponents $-(\gamma_i+\gamma_j)$ (it should follow from M. Liao, Trans. AMS 341, 253 (1994), and
 San Martin–Seco, arXiv:0709.3278).
 
-**Assessment.** The BGW reflection law, the $\Gamma_N$ sum rule in this form, the block law (9.1), and the
+**Assessment.** The BGW reflection law, the $\Gamma_N$ sum rule in this form, the block law (2.1), and the
 formula $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$ appear to be new. The phenomenon (a large-$N$ square-root gap in the
 smallest exponent) is not: Grabsch's paper has it for the Schrödinger case.
 
-## Appendix A. Proof of the block stationary law (9.1)
+## Appendix A. Proof of the block stationary law (2.1)
 
 Setting: $\Xi=\xi_0I$, $1\le k\le N$, $s=D/N$, $\beta=2\xi_0/s=2Nt$. Throughout, $\{E_a\}$ is a basis of $u(n)$
 (anti-Hermitian $n\times n$ matrices) orthonormal for $\langle A,B\rangle=-\operatorname{Tr}AB$. It satisfies the completeness relations
 
 $$\sum_aE_a\,A\,E_a=-\operatorname{Tr}(A)\,1,\qquad\sum_aE_a^2=-n\,1,\qquad\sum_a\operatorname{Tr}(E_aA)\operatorname{Tr}(E_aB)=-\operatorname{Tr}(AB).\tag{A.1}$$
 
-All formulas of this appendix are checked numerically in `simulations/proof_appendix.py`.
+Numerical checks of the formulas of this appendix: Appendix B.5.
 
 ### A.1 The state space
 
@@ -884,7 +615,7 @@ space is
 
 $$\mathcal G_k=\{\text{isotropic }k\text{-planes}\}=\{(F_k,C_k)\}/U(k),\qquad X=F_k^\dagger C_k\ \ (\text{up to }X\to g^\dagger Xg).$$
 
-The transfer matrix acts linearly on planes, so the process on $\mathcal G_k$ is Markov. This is the closure of §8.
+The transfer matrix acts linearly on planes, so the process on $\mathcal G_k$ is Markov. This is the closure of §1.4.
 $K=U(N)\times U(N)$ acts transitively by $(g_1,g_2):(F_k,C_k)\to(g_1F_k,g_2C_k)$, under which
 
 $$X\ \to\ F_k^\dagger g_1^\dagger g_2\,C_k .\tag{A.2}$$
@@ -922,16 +653,13 @@ Consequences, with $P$ the stabiliser of an isotropic $k$-plane:
 
 * $L_0$ is a sum of squares of Killing fields of the $K$-invariant metric. So **$m_k$ is stationary at
   $\xi_0=0$ and $L_0$ is symmetric in $L^2(m_k)$.** (The noise process is Brownian motion on $\mathcal G_k$ for the
-  $K$-Laplacian; it is reversible although the $k=1$ diffusion of §8 looks irreversible in the
+  $K$-Laplacian; it is reversible although the $k=1$ diffusion of §1.4 looks irreversible in the
   coordinate $x$.)
 * Only $D=\sigma_H^2+\sigma_A^2$ enters.
 * By (A.2), on a function $\phi(X)$ lifted to pairs $(F_k,C_k)$, both factors of $K$ act through
   $X\to F_k^\dagger e^{\varepsilon a}C_k$, $a\in u(N)$, and
 
 $$L_0\phi=s\sum_a\frac{d^2}{d\varepsilon^2}\Big|_0\phi\big(F_k^\dagger e^{\varepsilon E_a}C_k\big),\qquad s=\frac DN .\tag{A.3}$$
-
-Check of (A.3) against the independently derived $k=2$ generator (`k2_generator.py`, $D=1$):
-$L_0\operatorname{Tr}X=-\operatorname{Tr}X$, $L_0\operatorname{Tr}X^2=-2\operatorname{Tr}X^2-\tfrac2N(\operatorname{Tr}X)^2$, $L_0\operatorname{Tr}XX^\dagger=-2\operatorname{Tr}XX^\dagger+\tfrac{2k^2}N$. All three agree.
 
 ### A.3 The drift field and its divergence
 
@@ -989,7 +717,7 @@ With the lift (A.4), $V_Se_h=\xi_0\operatorname{Re}\operatorname{Tr}(hB)\,e_h$. 
 $$T_h(X)=-D\operatorname{Re}\operatorname{Tr}(hX)+\frac s2\Big(\operatorname{Tr}h^\dagger h-\operatorname{Re}\operatorname{Tr}(hXhX)\Big)-\xi_0\operatorname{Re}\operatorname{Tr}\big(h(2-X^2-X^\dagger X)\big)+(4N-2k)\,\xi_0\operatorname{Re}\operatorname{Tr}X .\tag{A.6}$$
 
 The individual $e_h$ are not conjugation invariant; (A.6) is used only inside the invariant
-superposition (9.1), where the choice of lift does not matter.
+superposition (2.1), where the choice of lift does not matter.
 
 ### A.5 The total-derivative lemma
 
@@ -1041,42 +769,211 @@ since $w\,e\,\xi$ is smooth on the compact group $U(k)$ (for $N=k$, $w=1$; for $
 $u$ is singular). By uniqueness, $P_k\,m_k/\mathcal Z_{N,k}$ is the stationary law, and the law of $X$ is
 $P_k\,\mu_k/\mathcal Z_{N,k}$. $\blacksquare$
 
-*Remark (symmetric gauge).* With $\omega=0$ in A.3, and the noise written in the corresponding gauge, the
-plane-wave symbol has more terms, and the total-derivative field is $\tfrac12(V\tilde G+\tilde GV)$ with
-$\tilde G=M^\dagger-M$, $M=\tfrac12(uX+Xu)$. That version was found first, by a numerical fit, and is checked in
-`proof_lemma.py`. It differs from Lemma A.3 by terms that integrate to zero against conjugation-invariant
-weights.
+## Appendix B. Numerical checks
 
-### A.7 The Cayley transform: equivalent forms and the origin of the vector field
+All at $D=\sigma_H^2=1$, $\sigma_A=0$ unless stated. Scripts are in `simulations/`.
 
-**$\Lambda$-form.** Put $V=(1-i\Lambda)(1+i\Lambda)^{-1}$ with $\Lambda$ Hermitian. Then $u=2(1+i\Lambda)^{-1}$,
-$\lvert\det u\rvert^2=4^k/\det(1+\Lambda^2)$ and $dV\propto\det(1+\Lambda^2)^{-k}d\Lambda$, so
+### B.1 Sum rule $\Gamma_N$ (§1.2)
 
-$$P_k(X)\propto\int d\Lambda\ \varrho_X(\Lambda),\qquad\varrho_X(\Lambda)=\det(1+\Lambda^2)^{-N}\exp\Big(2\beta\operatorname{Re}\operatorname{Tr}\big[(1+i\Lambda)^{-1}X\big]\Big).$$
+BG: Brezin–Gross at $N=\infty$. Gibbs MC: Metropolis on $\pi$ (`bgw_gibbs_mc.py`). SDE: the full $U(N,N)$
+simulation (`bottom_exponent.py`). Both at $N=16/32/64$.
 
-From $\delta V=-\tfrac i2\,u\,\delta\Lambda\,u$ and (A.7), the field $\xi=VG$ becomes
+| $\Xi$ | BG ($N=\infty$) | Gibbs MC | SDE: $\Gamma_N/N-\tfrac12$ |
+|---|---|---|---|
+| $0$ | 0 | – | 0.030, 0.017, 0.009 |
+| $0.5\,I$ | 0.25 | – | 0.272, 0.259, 0.255 |
+| $I$ | 0.75 | 0.752, 0.751, 0.749 | 0.771, 0.757, 0.755 |
+| $2\,I$ | 1.75 | – | 1.771, 1.756, 1.755 |
+| $2\operatorname{diag}(I_{N/2},0)$ | 0.8214 ($c=0.081$) | 0.822, 0.821, 0.822 | 0.844, 0.830, 0.827 |
 
-$$\dot\Lambda=2i\,u^{-1}VG\,u^{-1}=i\,(X^\dagger-X)-(X^\dagger\Lambda+\Lambda X),$$
+The SDE carries an extra $\approx0.5/N$ offset in every row, already visible at $\Xi=0$. It is a
+finite-$N$ normalisation of the noise against $\sigma_H^2$, not a failure of the Gibbs law.
 
-and Lemma A.3 reads $T\,\varrho_X=\xi_0\,\partial_\Lambda\!\cdot(\varrho_X\dot\Lambda)$ with the flat divergence. So in the Cayley coordinate the
-field is affine: a constant plus the linear map $\Lambda\to-(X^\dagger\Lambda+\Lambda X)$, whose trace $-2k\operatorname{Re}\operatorname{Tr}X$ is the
-divergence term.
+### B.2 $\gamma_N$ from simulations (§4)
 
-**$H$-form.** For $\operatorname{Re}Z>0$ the matrix Laplace transform of ${}_0F_1^{(2)}$ is
+`bottom_exponent.py`: full spectrum by QR, $dt=0.01$, $T=2000/1500/1000$ at $N=16/32/64$; statistical
+error $\pm0.003$–$0.007$. Prediction: $\sqrt{\xi_0(\xi_0-\tfrac12)}$.
 
-$$\int_{H>0}dH\,(\det H)^{N-k}e^{-\operatorname{Tr}HZ}\,{}_0F_1^{(2)}(;N;HM)=\Gamma_k(N)\,(\det Z)^{-N}\,e^{\operatorname{Tr}(MZ^{-1})} .$$
+| $\xi_0$ | BG phase | predicted | measured $\gamma_N$ | $N\gamma_N$ |
+|---|---|---|---|---|
+| 0 | strong | 0 | 0.034, 0.018, 0.009 | 0.55, 0.59, 0.57 |
+| 0.25 | strong | 0 | 0.035, 0.019, 0.009 | 0.55, 0.61, 0.59 |
+| 0.4 | strong | 0 | 0.060, 0.030, 0.021 | 0.96, 0.96, 1.33±0.24 |
+| 0.5 | critical | 0 | 0.096, 0.085, 0.067 | 1.5, 2.7, 4.3 |
+| 0.55 | weak | 0.1658 | 0.183, 0.182, 0.186 | – |
+| 0.6 | weak | 0.2449 | 0.242, 0.251, 0.251 | – |
+| 0.75 | weak | 0.4330 | 0.435, 0.440, 0.434 | – |
+| 1 | weak | 0.7071 | 0.716, 0.717, 0.710 | – |
+| 1.5 | weak | 1.2247 | 1.235, 1.235, 1.228 | – |
+| 2 | weak | 1.7321 | 1.745, 1.746, 1.734 | – |
+| half-coupled, $\xi=2$ | strong ($c=0.08$) | 0 | 0.035, 0.019, 0.007 | 0.55, 0.60, 0.46 |
 
-With $Z=1+i\Lambda$ and $M=\beta X$, the function $\phi(H)=(\det H)^{N-k}e^{-\operatorname{Tr}H}{}_0F_1^{(2)}(;N;\beta HX)\,1_{H>0}$ has Fourier
-transform $\hat\phi(\Lambda)=\Gamma_k(N)\det(1+i\Lambda)^{-N}e^{\beta\operatorname{Tr}[(1+i\Lambda)^{-1}X]}$, and $\lvert\hat\phi\rvert^2=\Gamma_k(N)^2\varrho_X$. By Parseval,
+* The GWW critical window is $\lvert\xi_0-D/2\rvert\lesssim N^{-2/3}$ ($\approx0.06$ at $N=64$). $\xi_0=0.4$–$0.55$ lie inside
+  it. At $\xi_0=0.55$ the measured value sits 0.02 above the prediction and does not move with $N$; this is
+  plausibly finite-$N$ rounding of the square-root onset, but it is **not confirmed**. $N\ge128$ would settle it.
+* The half-coupled case ($\Xi=2\operatorname{diag}(I_{N/2},0)$) is gapless: a DMPK-like band $[0,\approx0.55]$ from the
+  uncoupled channels and a Bragg band $[\approx2.1,\,2.65]$.
+* The top exponent $\gamma_1$ matches the main-note formula in all cases ($N=64$: within 0.01).
 
-$$P_k(X)\propto\int d\Lambda\,\lvert\hat\phi(\Lambda)\rvert^2\propto\int_{H>0}dH\,(\det H)^{2(N-k)}e^{-2\operatorname{Tr}H}\,\big\lvert{}_0F_1^{(2)}(;N;\beta HX)\big\rvert^2 ,$$
+### B.3 Flag formula and the spectral measure of the bottom vector (§1.3, Appendix C)
 
-which is (9.2) after $H\to H/2$. So Grabsch's variable $H$ is the Fourier dual of the Cayley coordinate of
-$V$: multiplication by $\Lambda$ corresponds to $-i\partial_H$, and the affine field in $\Lambda$ corresponds to a
-first-order operator in $H$, which is how the total derivative appears in his proof (his field is
-$X_1H+HX_1-H^2$). I have not matched the two fields term by term, and the Laplace-transform identity is
-quoted from the theory of matrix-argument hypergeometric functions, not re-derived here.
+`flag_check.py`, $N=32$, $T=400$.
 
-**What the Cayley form does not explain.** It shows the field is as simple as it could be, but it
-does not derive the ansatz (9.1) from first principles. The ansatz was found from exact series for
-$k=1,2$ (§9.2) and the analogy with Grabsch's (19).
+* $\gamma_j-\mathbb E\operatorname{Re}\langle f_j,\Xi Uf_j\rangle$ is independent of $\xi_0$ within noise for $j=1$ and $j=N$, at
+  $\xi_0=0,\,0.25,\,0.75,\,1$.
+* $\mu_y/\rho$ (weight of $y$ on the eigenphases of $U$ relative to their density; prediction of Appendix C).
+  At $\xi_0=0.25$, 8 bins in $\lvert\theta\rvert$: predicted 0.66 0.69 0.77 0.89 1.09 1.36 1.68 1.93, measured
+  0.70 0.73 0.80 0.91 1.07 1.31 1.61 1.82. At $\xi_0=1$, 4 bins: predicted 0.84 0.91 1.07 1.40, measured
+  0.86 0.92 1.07 1.34.
+
+### B.4 The block law (§2–3) against exact series
+
+These checks are independent of the proof in Appendix A. They use perturbation theory in $\xi_0$ on
+polynomial observables, in exact rational arithmetic.
+
+| check | result |
+|---|---|
+| $k=1$: (2.1) inserted in the stationary PDE of the disk diffusion, symbolic in $N$ (`verify_density.py`) | zero residual through order $t^9$ |
+| $k=1$: series of $\langle\operatorname{Re}x\rangle$ (`k1_series.py`, `k1_fit_ratios.py`, `k1_check.py`) | equals the ${}_1F_2$ formula to order $t^{11}$ for $N=2,3,7$ |
+| $k=1$, $N\to\infty$ at $t=1$ | 0.7792, 0.7804, 0.7807, 0.78075 for $N=16,64,256,1024$; limit 0.78078 |
+| $k=2$: series of $\langle\operatorname{Tr}X\rangle$ from the generator on the five invariants $\operatorname{Tr}X,\operatorname{Tr}X^\dagger,\operatorname{Tr}X^2,\operatorname{Tr}X^{\dagger2},\operatorname{Tr}XX^\dagger$ (`k2_generator.py`, `k2_series.py`) | equals (3.3) as rational functions of $N$ at orders $t^2,t^4,t^6$; $N=3,4,5$ through $t^8$ |
+| $k=N=2$ | $\mathcal Z_{2,2}=Z_{\mathrm{BGW}}^2$ through $t^8$ |
+
+The $k=2$, $N=3$ case is $k=N-1$, the one needed for $\gamma_N$. For $k=2$ the partition function was
+evaluated through the Schur expansion $\mathcal Z_{N,k}=\sum_{\ell(\kappa)\le k}(Nt)^{2\lvert\kappa\rvert}\langle s_\kappa(H^2)\rangle/([N]_\kappa^3h_\kappa)$, with $\langle\cdot\rangle$ the
+average over the Laguerre weight $(\det H)^{2(N-k)}e^{-\operatorname{Tr}H}$ on positive $k\times k$ matrices. This form comes from
+an equivalent integral over positive matrices, which is not derived in this note; I have not expanded
+(3.1) directly for $k=2$.
+
+### B.5 The formulas of Appendix A
+
+`proof_appendix.py`, at random $X$ and $V$:
+
+| formula | deviation |
+|---|---|
+| Lemma A.3 for $k=1,\dots,5$, $N\in\{k,k+1,2k+1,3k+2\}$, $\xi_0\in\{0.15,0.8\}$ | relative $2\times10^{-11}$ |
+| Lemma A.2 (drift divergence), finite differences on $U(N)\times U(N)$, $(N,k)=(3,1),(4,2),(5,2),(4,4)$ | absolute $2\times10^{-10}$ |
+| (A.3) against the $k=2$ generator: $L_0\operatorname{Tr}X$, $L_0\operatorname{Tr}X^2$, $L_0\operatorname{Tr}XX^\dagger$ | equal |
+
+### B.6 The saddle point of §4
+
+`gamma_N_saddle.py`. $\rho^\ast$ is sampled as the spectrum of $WU^\dagger$ with $U$ diagonal at the GWW quantiles and
+$W$ a Haar-rotated copy (matrix size 1500; 400 for $t=0.52,\,0.55$). $L$ and the strong-phase $\Phi$ are
+evaluated on that spectrum and differentiated in $t$ by finite differences.
+
+| $t=\xi_0/D$ | phase | $\gamma_N/D$ from the saddle | $\sqrt{t(t-\frac12)}$ |
+|---|---|---|---|
+| 0.20 | strong | −0.007 | 0 |
+| 0.30 | strong | −0.008 | 0 |
+| 0.40 | strong | −0.000 | 0 |
+| 0.52 | weak | 0.1013 | 0.1020 |
+| 0.55 | weak | 0.1655 | 0.1658 |
+| 0.60 | weak | 0.2447 | 0.2449 |
+| 0.75 | weak | 0.4329 | 0.4330 |
+| 1.00 | weak | 0.7070 | 0.7071 |
+| 1.50 | weak | 1.2247 | 1.2247 |
+| 2.00 | weak | 1.7320 | 1.7321 |
+
+* The strong-phase rows scatter by $\pm0.01$ and change sign with the matrix size (size 400 gives
+  $-0.004,\,+0.003,\,-0.010$): zero within numerical noise, not to four digits. In those rows
+  $c=(1-4t^2)^2/4$ to three digits.
+* The identity $L=2\Lambda-\ln2$ holds to $3\times10^{-4}$ at $t=0.6,\,0.75,\,1,\,2$ (size 800).
+* The weak-phase rows test only that identity and the closed form of $\Lambda$. The envelope steps of §4
+  are algebra and are not tested separately, except through the agreement with B.2 and Appendix C.
+
+## Appendix C. An independent large-$N$ closure ($\Xi=\xi_0I$)
+
+This is a second route to the result of §4, found earlier. It also covers the strong phase and gives
+the spectral measure of the bottom vector. Level of rigour: as in the main note. Traces
+$\tfrac1N\operatorname{Tr}f(U)$ are replaced by their GWW values and $\langle y,f(U)y\rangle$ is treated as self-averaging.
+
+**Spectral measure of the bottom vector.** Let $\mu_y=\sum_a\lvert\langle a\vert y\rangle\rvert^2\delta_{\theta_a}$, with $e^{i\theta_a}$ the
+eigenvalues of $U$ and $\vert a\rangle$ its eigenvectors; then $\operatorname{Re}\langle y,\Xi Uy\rangle=\xi_0\int\cos\theta\,d\mu_y$.
+
+* Strong phase ($\xi_0=0.25$): $\mu_y$ is **uniform on the circle**, even though the eigenvalue density
+  of $U$ is $\rho=(1+2\xi_0\cos\theta/D)/2\pi$. The measured ratio $\mu_y/\rho$ is $0.70\dots1.82$, against
+  $1/(1+0.5\cos\theta)=0.67\dots1.96$ at the bin centres. Hence $\langle y,Uy\rangle\approx0$ (measured 0.0045), and
+  $\gamma_N=O(1/N)$.
+* Weak phase: $\rho$ has a hole around $\theta=\pi$, so the uniform measure is not available. $\mu_y$ is tilted
+  toward the edges of the support but keeps $\int\cos\theta\,d\mu_y>0$, which gives a gap.
+
+**Why uniform: transport cancels selection.** Under the drift, an eigenphase moves with
+$v(\theta)=-2\xi_0\sin\theta$. Under $A^{-\dagger}$, $y$'s weight on eigenvector $a$ grows at rate $-2\xi_0\cos\theta_a=v'(\theta_a)$.
+So for a weight carried along with its eigenvalue,
+
+$$\partial_t\mu+\partial_\theta(v\mu)=\big(v'-\langle v'\rangle_\mu\big)\mu,$$
+
+and the uniform measure is stationary.
+
+This is the tangent lemma restricted to the eigenvalue directions. It is exactly what the
+static-$U$ picture misses: $y$ does go toward $\theta\approx\pi$, but those eigenvalues leave $\pi$ at a rate that
+cancels the selection gain.
+
+**Itô equations.** Here $b$ is the unnormalised bottom vector ($b=A^{-\dagger}b_0$, $y=b/\lvert b\rvert$):
+
+$$dU=\big[\xi_0(1-U^2)-DU\big]dt+(dB^\dagger-U\,dB\,U)+(d\beta\,U-U\,d\alpha),$$
+
+$$db=-\big(\xi_0U^\dagger+\tfrac D2\big)b\,dt-(U^\dagger dB^\dagger-d\alpha)\,b .$$
+
+**Resolvents.** $R=(z-U)^{-1}$, $g(z)=\tfrac1N\operatorname{Tr}R$, $G(z)=\langle y,Ry\rangle=\int d\mu_y(\theta)/(z-e^{i\theta})$,
+$m=\langle y,Uy\rangle$ (real by the $\theta\to-\theta$ symmetry). Itô's formula for $\langle b,Rb\rangle$ has four groups of terms
+(written for $\lvert b\rvert=1$):
+
+| source | contribution |
+|---|---|
+| drift of $b$ | $-DG-\xi_0\langle y,(U+U^\dagger)Ry\rangle$ |
+| $\langle db,R\,db\rangle$ | $+Dg$ |
+| $\langle b,dR\,b\rangle$ | $\xi_0\langle y,R(1-U^2)Ry\rangle-D\langle y,RURy\rangle-2D(zg-1)\langle y,RURy\rangle$ |
+| cross $\langle db,dR\,b\rangle+{\mathrm{c.c.}}$ | $-D(zg-1)G+Dg\langle y,RUy\rangle$ |
+
+The "mutation" term $Dg$ cancels. After normalising (rate $-2\xi_0m$), the $D$-terms collapse to a
+single product:
+
+$$\partial_tG=D(2zg-1)\,\partial_z(zG)+\xi_0\Big[(z^2-1)G'+\big(z-\tfrac1z\big)G-\tfrac mz+2mG\Big].$$
+
+The $\xi_0$ bracket is exactly "transport by $v=-2\xi_0\sin\theta$, plus selection $v'$, minus its mean" (above).
+The same computation for $g$ gives the GWW loop equation, with $\lambda=D/\xi_0$ and $u=zg$:
+
+$$\lambda u^2+\big(z-\tfrac1z-\lambda\big)u-(z+W)=0,\qquad W=\tfrac1N\langle\operatorname{Tr}U\rangle .$$
+
+Hence $D(2zg-1)=\xi_0\big[-(z-\tfrac1z)+\sqrt\Delta\big]$, with $\Delta=(z-\tfrac1z-\lambda)^2+4\lambda(z+W)$.
+
+**Stationary equation.** With $H=zG$ (so $H\to1$ at $\infty$) everything combines into
+
+$$\boxed{\ \sqrt\Delta\;H'=\frac mz\,(1-2H)\ }$$
+
+**Strong phase ($\xi_0\le D/2$).** $z\sqrt\Delta=z^2+\lambda z+1=(z-z_0)(z-1/z_0)$, with $z_0<-1$. For
+$K=1-2H$ the solution is
+
+$$K\propto\Big[\frac{z-z_0}{z-1/z_0}\Big]^{q},\qquad q=\frac{2m}{1/z_0-z_0}.$$
+
+$G$ must be analytic at $z_0$, which lies outside the unit circle, so $q\in\{0,1,2,\dots\}$. The case $q=1$
+gives a non-positive measure ($K$ winds around 0 on the circle, so $\operatorname{Re}K$ changes sign), and
+larger $q$ fails the same way or needs $\lvert m\rvert>1$. So $m=0$, $H\equiv1$: **$\mu_y$ is uniform, and $\gamma_N\to0$.**
+
+**Weak phase ($\xi_0>D/2$).** $z\sqrt\Delta=(z+1)\,s(z)$, with $s=\sqrt{(z-e^{i\theta_c})(z-e^{-i\theta_c})}$ and
+$\cos(\theta_c/2)=\sqrt{1-D/2\xi_0}=:m_c$. $\mu_y$ is supported on the arc, so $G$ is one analytic function
+on $\mathbb C$ minus the arc, with $H(0)=0$. Integrating,
+
+$$K=-\Big[\frac{m_c(1-z)+s}{(1-m_c)(z+1)}\Big]^{m/m_c}.$$
+
+The bracket has a simple zero at $z=-1$, and it changes sign between $\infty$ and $0$. Analyticity at
+$z=-1$ together with $K(\infty)=-1$, $K(0)=+1$ forces $m/m_c$ to be an odd positive integer;
+$m/m_c=1$ is the solution with a positive density. Therefore
+
+$$\boxed{\ m=\sqrt{1-\frac{D}{2\xi_0}},\qquad\gamma_N\to\sqrt{\xi_0\big(\xi_0-\tfrac D2\big)}\ }$$
+
+$$\mu_y(\theta)\ \propto\ \frac{\sqrt{\sin^2(\theta_c/2)-\sin^2(\theta/2)}}{\cos(\theta/2)}\ \propto\ \frac{\rho_{\mathrm{GWW}}(\theta)}{\cos^2(\theta/2)} .$$
+
+The gap opens as a square root at the GWW transition. For $\xi_0\gg D$ it expands as
+$\xi_0-\tfrac D4-\tfrac{D^2}{32\xi_0}$.
+
+**Check on the top exponent.** For $f_1$ only the selection sign flips:
+
+$$\sqrt\Delta\,H'+\Big(2+\frac2{z^2}-\frac{2m}z\Big)H=2-\frac mz .$$
+
+At order $z^{-2}$ this gives $2m^2+\lambda m-2=0$, so $\xi_0m=\sqrt{\xi_0^2+D^2/16}-D/4=a_\ast-D/2$, the exact top
+result of the main note in both phases. Numerical check of $\mu_y$: Appendix B.3.
+
+**Missing for a theorem by this route.** The closure (concentration of $\tfrac1N\operatorname{Tr}R$ and $\langle y,Ry\rangle$, exchange
+of limits), and uniqueness among positive measures as a lemma.

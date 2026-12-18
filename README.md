@@ -17,10 +17,11 @@ repository, which ignores `notes/`.
 - `cartan_classes_setup.md`: the SDE setup used for all ten symmetry classes
   (group forms, involutions, noise construction, normalisation, algorithm).
 - `bottom_exponent.md`: the smallest positive exponent gamma_N (transport).
-  Exact Lagrangian-plane reduction to a BGW Gibbs law for the reflection
-  matrix, the sum rule for Gamma_N, the stationary law of the k-block for
-  Xi = xi0*I (all exponents at finite N), gamma_N = sqrt(xi0(xi0-D/2)) at
-  large N, and the conjecture for general Xi. Formulas are in `$...$` LaTeX.
+  Sections 1-4: exact reduction to the reflection matrix, the stationary law
+  of the k-block for Xi = xi0*I, all exponents at finite N, and
+  gamma_N = sqrt(xi0(xi0-D/2)) at large N. Sections 5-6: general Xi.
+  Appendix A: proof of the block law. Appendix B: all numerical checks.
+  Appendix C: an independent large-N closure.
 - `simulations/k1_*.py`, `k2_*.py`, `verify_density.py`: exact perturbation
   series for the k = 1 and k = 2 blocks and checks of the stationary density.
 - `simulations/proof_appendix.py`: numerical checks of every formula in the
@@ -33,7 +34,7 @@ repository, which ignores `notes/`.
   `gamma_N_saddle.py [matrix size] [t1,t2,...]`.
 - `simulations/two_level.py`, `bottom_weights.py`, `bottom_outlier.py`,
   `bottom_bulk.py`, `bottom_bulk_analyse.py`: tests of the general-Xi
-  conjecture (section 11).
+  formula (section 5).
 - `simulations/check_varprinciple.py`: checks that argmax of the free fitness
   reproduces the condensate weight and that sup F = (D/2) J_GH.
 - `simulations/cartan_classes.py`: the transition across ten symmetry classes
