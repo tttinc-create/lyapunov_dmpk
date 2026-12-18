@@ -1,0 +1,8 @@
+# check_sigmaA.py, k=1, sH2=1. Case 0 with N=400, R=64, dt=2e-3, L=300, burn=60;
+# cases 1-5 with N=300, R=32, dt=4e-3, L=200, burn=40.  Run 2026-12-18.
+rank-one     xi=2.0 sH2=1.0 sA2=0.0:  <wSw>=1.500 (pred 1.500)   overlap=0.750 (pred 0.750)
+rank-one     xi=2.0 sH2=1.0 sA2=1.0:  <wSw>=1.003 (pred 1.000)   overlap=0.502 (pred 0.500)
+rank-one     xi=0.8 sH2=1.0 sA2=0.0:  <wSw>=0.302 (pred 0.300)   overlap=0.378 (pred 0.375)
+rank-one     xi=0.8 sH2=1.0 sA2=1.0:  <wSw>=0.006 (pred 0.000)   overlap=0.008 (pred 0.000)
+bulk U[0,1]  xi=2.0 sH2=1.0 sA2=0.0:  <wSw>=1.500 (pred 1.500)   overlap=0.726 (pred 0.725)
+bulk U[0,1]  xi=2.0 sH2=1.0 sA2=1.0:  <wSw>=1.003 (pred 1.000)   overlap=0.453 (pred 0.451)
