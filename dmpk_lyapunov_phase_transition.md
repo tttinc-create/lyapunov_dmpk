@@ -369,7 +369,7 @@ The first row used \(N=400\) and the others \(N=300\).
 - Time-reversal-symmetric classes \(\beta=1,4\), where \(\Xi_N\) must respect the symmetry. One expects the same \(\beta\)-independent thresholds.
 - Detuned gratings, where the drift has a part that does not commute with \(S_N\).
 - Couplings \(\Xi_N(z)\) that vary along the wire.
-- Other noncompact symmetric spaces, such as the chiral and Bogoliubov–de Gennes classes. Equation (2.1) and the MBM model of [4] are both isotropic Brownian motions on a noncompact symmetric space \(G/K\) with a constant drift in \(\mathfrak p\). The argument of Sections 5–9 uses this structure only through the contraction rules (4.1)–(4.2).
+- Other noncompact symmetric spaces, such as the chiral and Bogoliubov–de Gennes classes. Equation (2.1) and the MBM model of [4] are both isotropic Brownian motions on a noncompact symmetric space \(G/K\) with a constant drift in \(\mathfrak p\). `closure_lemma.md` proves Steps 1–4 for this general setting under three explicit conditions: trace-type noise contractions, a balanced orbit, and a scalar Itô correction. It also shows that the selection step depends on the class only through the noise's partner directions.
 
 ## References
 

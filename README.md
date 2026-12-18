@@ -10,6 +10,12 @@ repository, which ignores `notes/`.
 - `dmpk_lyapunov_phase_transition.md`: the note. Model, main result
   (leading exponents and overlaps for backward and forward scattering strengths
   sigma_H^2, sigma_A^2), and the large-N proof organised in six steps.
+- `closure_lemma.md`: the abstract version. A closure lemma for isotropic
+  Brownian motion on G/K with a drift in p, the variational (free-fitness,
+  Fisher–Rao gradient) structure behind the proof, and what remains open per
+  symmetry class.
+- `simulations/check_varprinciple.py`: checks that argmax of the free fitness
+  reproduces the condensate weight and that sup F = (D/2) J_GH.
 - `simulations/check_sigmaA.py`: k = 1 check of the large-N predictions,
   using the projective dynamics with exact O(N) sampling of the noise.
 - `simulations/results_k1.txt`: output of that check.
