@@ -168,7 +168,7 @@ still ≈ 0.6 (no measurable change). Near the transition finite-N data grow (ξ
   expanded direction of A, i.e. the top direction of A^{−†}. That is a k = 1 problem for
   A^{−†}, but in a random environment U that is correlated with the noise. No closure is known.
 
-## 7. From the Gibbs law to γ_N: the tangent cocycle
+## 6. From the Gibbs law to γ_N: the tangent cocycle
 
 **Lemma (derivative of the Möbius action).** Let U' = (T₂₁+T₂₂U)A⁻¹ with A = T₁₁+T₁₂U and
 T ∈ U(N,N). Then T₂₂ − U'T₁₂ = U'A^{−†}U†. For the left-trivialised tangent X = U†δU this gives
@@ -246,7 +246,7 @@ cancels the selection gain.
    of the polar-rotated U. The half-coupled case is easy: y lives on the uncoupled block, where
    ΞU = 0.
 
-## 8. Next steps
+## 7. Next steps
 
 1. Run N = 128 for ξ₀ = 0.4, 0.5, 0.6 to pin down κ and how it diverges at the transition.
 2. Test the gap criterion with a non-uniform Ξ whose singular values are bounded away from 0
