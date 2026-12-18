@@ -548,7 +548,9 @@ identity becomes a flux balance:
 
   Re⟨y, [Π_i, M] y⟩ = (D/2)(a_i − 1/N).
 
-The right side is half the rate at which the noise relaxes a_i to 1/N. Not derived.
+The right side is half the rate at which the noise relaxes a_i to 1/N. Not derived, and this
+N-channel rewriting has not itself been checked numerically; the tested statements are the
+weights and local quotients above.
 
 **Gapless phase: the Brezin–Gross parameter.** For uniform [0.3, 0.6] the weights are symmetric,
 p_i⁺ ≈ p_i⁻, and follow
