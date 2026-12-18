@@ -10,7 +10,7 @@ $N\to\infty$ and says nothing at $k=N$.
 
 **Plan.** §1 sets up the exact reduction. §2–3 give the stationary law of the $k\times k$ block for
 $\Xi=\xi_0I$ and, from it, every exponent at every $N$. §4 takes $N\to\infty$ and obtains
-$\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$. §5–6 treat general $\Xi$. Appendix A is the proof of §2, Appendix B collects all
+$\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$, then the whole spectrum and the crossover (§4.1–4.2). §5–6 treat general $\Xi$. Appendix A is the proof of §2, Appendix B collects all
 numerical checks, Appendix C is an independent large-$N$ closure, Appendix D has the details of §5–6.
 
 Math is written with `$…$` and `$$…$$` (renders in the VS Code preview, GitHub and pandoc).
@@ -23,11 +23,14 @@ Math is written with `$…$` and `$$…$$` (renders in the VS Code preview, GitH
 | $\gamma_j=\sigma_H^2\tfrac{2N-2j+1}{2N}+\mathbb E\operatorname{Re}\langle f_j,\Xi Uf_j\rangle$ (§1.3). | exact |
 | $\Xi=\xi_0I$: the $k\times k$ block has stationary density $P_k(X)=\int_{U(k)}dV\,\lvert\det(1+V)\rvert^{2(N-k)}e^{2Nt\operatorname{Re}\operatorname{Tr}[(1+V)X]}$, $t=\xi_0/D$ (§2). | proved (Appendix A) |
 | Hence $\Gamma_k=\sigma_H^2k(1-\tfrac{k}{2N})+\tfrac{D}{4N}\,t\partial_t\ln\mathcal Z_{N,k}$, with $\mathcal Z_{N,1}={}_1F_2(N-\tfrac12;N,N;4N^2t^2)$ and $\mathcal Z_{N,N}=Z_{\mathrm{BGW}}^2$ (§3). | exact |
-| $\Xi=\xi_0I$: $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$ for $\xi_0>D/2$, and $0$ below (§4). | weak phase: saddle point of the exact formula. Strong phase: saddle evaluated numerically only; the closure of Appendix C gives 0. Simulations agree to $\approx1\%$ (Appendix B) |
+| $\Xi=\xi_0I$: $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$ for $\xi_0>D/2$, and $0$ below (§4). | saddle point of the exact formula, in closed form in both phases (§4, §4.1). Simulations agree to $\approx1\%$ (Appendix B) |
+| $\Xi=\xi_0I$: every exponent at large $N$, $\gamma(\kappa)$ of (4.1)–(4.2). Strong phase: $N\gamma_N\to\sigma_H^2/2+Dt^2/(1-4t^2)$ (§4.1). | closed-form saddle of the exact formula (Appendix D.6); 19 simulated spectra agree with rms deviation $\le0.004$ (B.10); the coefficient equals (5.3) |
+| Crossover: $\gamma_N\simeq DN^{-1/3}f\big(N^{2/3}(t-\tfrac12)\big)$, with the mean-field estimate (4.3) of $f$ (§4.2). | scaling form from matching the two phases; exact $f$ not derived; simulations are 8–12% below the estimate at $x=0$ (B.10) |
 | General $\Xi$, weak phase: $\gamma_N\to g$ with $\int d\nu_+\,\xi/(\xi^2-g^2)=2/D$; weights $(D/2)\nu(ds)/\lvert s-g\rvert$; bottom-edge transition $\gamma_N=\min(g_\ast,\xi_o)$ (§5). | derived at large $N$ from the two-sided Green's function (SCBA + ladder, §6), not proved; confirmed numerically on two-level, one-weak-channel and continuous $\Xi$ (B.7) |
 | The Brezin–Gross constant is the band-centre self-energy of the wire, $\eta=D\sqrt c$ (§6.2). | SCBA reproduces the Brezin–Gross condition exactly |
-| Strong phase: weights $(D/2)\nu(ds)/\sqrt{s^2+cD^2}$ and $N\gamma_N\to1/(2\ell_{\mathrm{eff}})$, eq. (5.3). | from the ladder, the Einstein relation and DMPK universality (§6.4); agrees with simulations within errors of 3–5% (B.9) |
-| A proof of §6: exactness of non-crossing diagrams; why $w_N$ and $\Pi_-^\dagger w_N$ share their weights. The crossover at $\xi_0=D/2$. | open |
+| Strong phase: weights $(D/2)\nu(ds)/\sqrt{s^2+cD^2}$ and $N\gamma_N\to1/(2\ell_{\mathrm{eff}})$, eq. (5.3). | from the ladder, the Einstein relation and DMPK universality (§6.4); agrees with simulations within errors of 3–5% (B.9); for $\Xi=\xi_0I$ identical to the saddle result of §4.1 |
+| Energy dependence: SCBA (6.5), in-gap exponent (6.6), gap edge $E_g$ where $\gamma_N(E)\to0$ (§6.6). | same derivation as §6; the in-gap value agrees with simulations after $1/N$ extrapolation at one energy; near the gap edge the test is not sharp (B.11) |
+| A proof of §6: exactness of non-crossing diagrams (power counting only, D.7); a rigorous version of the time-reversal step for the weights of $w_N$ (D.3). The exact crossover function $f$. | open |
 
 ## 1. Setup: the reflection matrix and the flag
 
@@ -208,22 +211,65 @@ $$\boxed{\ \gamma_N\ \to\ D\,t\,m_c=\sqrt{\xi_0\big(\xi_0-\tfrac D2\big)}\qquad(
 
 Here $m_c=\cos(\theta_c/2)$, with $\pm\theta_c$ the edges of the GWW arc. Numerical checks: Appendix B.2, B.6.
 
-**Strong phase ($t<\tfrac12$).** At $\kappa=1$ the Brezin–Gross constant is $c>0$ and
-
-$$\Phi=4t^2+2c-2\!\int\!\rho^\ast s-2\sqrt c-2L+\int\!\rho^\ast\ln(s+\sqrt c)+{\mathrm{const}},\qquad\int\frac{\rho^\ast}{s}=2 .$$
-
-I have not evaluated this in closed form. Numerically $t\partial_t\Phi=0$ within $\pm0.01$ (Appendix B.6),
-i.e. $\gamma_N\to0$, in agreement with the closure of Appendix C.
+**Strong phase ($t<\tfrac12$).** At $\kappa=1$ the Brezin–Gross constant is $c>0$ and $\rho^\ast$ is ungapped. The free-probability
+route is not needed: the closed-form saddle of §4.1 gives $\gamma(\kappa)\to0$ as $\kappa\to1$, with the coefficient of
+$1/N$. This agrees with the numerical saddle (Appendix B.6) and the closure of Appendix C.
 
 **What this derivation assumes.** (i) The stationary law (2.1) at $k=N-1$, proved in Appendix A. (ii) The
 Brezin–Gross formula with a macroscopic source and one zero eigenvalue, and the Coulomb-gas saddle
 point. (iii) Asymptotic freeness of $U$ and $W$, which is standard. (iv) That $O(N)$ corrections to
 $\ln\mathcal Z_{N,k}$ depend smoothly on $\kappa$, so that they contribute $O(1/N)$ to $\gamma_N$.
 
-**Not done.** The strong-phase $\Phi$ in closed form; the coefficient $\kappa$ of $\gamma_N=\kappa/N$ from this formula
-((5.3) obtains it another way); the double-scaling
-crossover at $\xi_0=D/2$ (both need the $O(N)$ term of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$); the bulk density of exponents
-$\gamma(\kappa)$ for $\kappa<1$, which needs the full saddle of $\mathcal S$.
+**Not done.** The exact scaling function of the crossover at $\xi_0=D/2$ (§4.2), which needs the $O(N)$ term
+of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$ in the double-scaling window.
+
+### 4.1 The whole spectrum: the saddle for every $\kappa$
+
+The saddle of $\mathcal S$ can be solved in closed form for every $\kappa\in(0,1]$ and both phases (Appendix D.6). In
+the variable $u=(s-\sqrt c)/Y\in[0,1]$, $Y=\sqrt{4t^2+c}-\sqrt c$, the two logarithmic kernels of $\mathcal S$ combine and
+the saddle is a one-cut log-gas on $[\omega^2,1]$ with a hard edge at $u=1$:
+
+$$\kappa\,\mathrm{PV}\!\!\int\!\frac{\sigma(u')\,du'}{u-u'}+\frac{1-\kappa}{u}+2Y=0 .$$
+
+With $\varepsilon=1-\kappa$, the Brezin–Gross condition gives $\sqrt c=\varepsilon/2\omega$, and $\omega\in(\varepsilon,1)$ solves
+
+$$4t^2\,\omega\,(1-\omega^2)^2=(\omega-\varepsilon)(1-\varepsilon\omega).\tag{4.1}$$
+
+Then $\tfrac1N\langle\operatorname{Re}\operatorname{Tr}X\rangle=t(1-\omega^2)+\dfrac{(\omega-\varepsilon)^2}{4t(1-\omega^2)}$, this expression is stationary in $\omega$ on (4.1), and
+(3.3) gives the exponent at the quantile $\kappa$:
+
+$$\boxed{\ \gamma(\kappa)=\sigma_H^2\,(1-\kappa)+\frac D2\cdot\frac{\omega-\varepsilon}{1-\omega^2},\qquad\varepsilon=1-\kappa\ }\tag{4.2}$$
+
+At finite $N$, $\gamma_j\approx\gamma(\kappa_j)$ with $\kappa_j=(j-\tfrac12)/N$; the density of exponents is $-d\kappa/d\gamma$.
+
+* *Top*, $\kappa\to0$: $\omega\to1$ and $\gamma\to\sigma_H^2-\tfrac D4+\sqrt{\tfrac{D^2}{16}+\xi_0^2}$, the main-note value.
+* *Bottom, weak phase*, $\kappa=1$, $t>\tfrac12$: $\omega^2=1-\tfrac1{2t}$, so $\omega=m_c$ and $\gamma=Dt\,m_c=\sqrt{\xi_0(\xi_0-D/2)}$. This is a second
+  derivation of the boxed result above, without free probability.
+* *Bottom, strong phase*, $\kappa\to1$, $t<\tfrac12$: $\omega\approx\varepsilon/(1-4t^2)$, $c\to(1-4t^2)^2/4$, and
+
+$$\gamma\approx(1-\kappa)\Big[\sigma_H^2+\frac{2Dt^2}{1-4t^2}\Big],\qquad\text{so}\qquad N\gamma_N\to\frac{\sigma_H^2}2+\frac{Dt^2}{1-4t^2}.$$
+
+  So $\gamma_N\to0$ analytically (this closes the strong-phase case left open above), and the coefficient
+  is identical to (5.3) for $\Xi=\xi_0I$, which was obtained there from the diffusion constant.
+* *At the transition*, $t=\tfrac12$: $\omega\approx(\varepsilon/2)^{1/3}$ and $\gamma\approx\tfrac D2\,(\varepsilon/2)^{1/3}$.
+
+Comparison with simulated spectra: Appendix B.10.
+
+### 4.2 The crossover at $\xi_0=D/2$
+
+Matching the two sides, $\gamma_N\approx D\sqrt{x'/2}$ for $x'=t-\tfrac12>0$ and $\gamma_N\approx D/(16N\lvert x'\rvert)$ for $x'<0$, fixes the
+scaling form
+
+$$\gamma_N\simeq D\,N^{-1/3}\,f\big(N^{2/3}(t-\tfrac12)\big),\qquad f(x)\to\sqrt{x/2}\ \ (x\to+\infty),\qquad f(x)\to\frac1{16\lvert x\rvert}\ \ (x\to-\infty).$$
+
+The window $\lvert t-\tfrac12\rvert\sim N^{-2/3}$ is the double-scaling window of the GWW transition. Inserting
+$\varepsilon=1/2N$ in (4.1)–(4.2) gives a mean-field estimate of $f$ with both limits correct:
+
+$$32\,f_{\mathrm{sc}}^3-16\,x\,f_{\mathrm{sc}}-1=0,\qquad f_{\mathrm{sc}}(0)=32^{-1/3}\approx0.315 .\tag{4.3}$$
+
+This is the saddle density evaluated at the last quantile. Inside the window the fluctuations of the
+last exponent are of the same order as its mean, so $f_{\mathrm{sc}}$ is not the exact scaling function; that
+function is expected to involve Painlevé II (a guess from the GWW double scaling) and is not derived here. Simulations: Appendix B.10.
 
 ## 5. General $\Xi$: the bottom formula and a bottom-edge transition
 
@@ -262,11 +308,13 @@ $$\gamma_N\to\min(g_\ast,\xi_o),\qquad\text{overlap}\to1-\frac D2\int d\nu_+\,\f
 * *Equipartition.* (5.2) says that every channel has the same local Rayleigh quotient,
   $\langle w_N,\Pi_iS\,w_N\rangle=g\,\langle w_N,\Pi_iw_N\rangle$, with channel weight $\langle w_N,\Pi_iw_N\rangle=(D/N)\,\xi_i/(\xi_i^2-g^2)$ ($\Pi_i$ projects
   on the two modes $\pm\xi_i$ of channel $i$). The top vector has no such property.
-* *Uniform coupling.* For $\Xi=\xi_0I$, (5.1) gives $g^2=\xi_0^2-D\xi_0/2$, the result of §4 and Appendix C.
+* *Uniform coupling.* For $\Xi=\xi_0I$, (5.1) gives $g^2=\xi_0^2-D\xi_0/2$, the result of §4 and Appendix C, and (5.3)
+  gives $N\gamma_N\to\sigma_H^2/2+Dt^2/(1-4t^2)$, the result of §4.1. So for uniform coupling both phases of §5,
+  including the dependence on $\sigma_A$, follow from the exact formula (3.3) without the assumptions of §6.5.
 * *Both phases at once.* With $r_i=Ds_i=\sqrt{\xi_i^2+cD^2}$: $\tfrac D2\int d\nu_+\,r/(r^2-g^2)=1$ and $c\,g=0$.
 
-Numerical tests: Appendix B.7 (value of $\gamma_N$, weights, bottom edge), B.8 (the step of §6.3 that is
-not derived) and B.9 (the $1/N$ coefficient). The predictions were fixed before the runs.
+Numerical tests: Appendix B.7 (value of $\gamma_N$, weights, bottom edge), B.8 (the weights step of
+§6.3) and B.9 (the $1/N$ coefficient). The predictions were fixed before the runs.
 
 ## 6. Derivation of §5: the two-sided Green's function
 
@@ -329,11 +377,12 @@ $$n(x)=n_0(x)+\frac D2\int dx'\,\Big[\frac1N\sum_ie^{-2\xi_i\lvert x-x'\rvert}\B
 Away from the source $n\propto e^{-2g\lvert x\rvert}$ with $1=\tfrac D2\int d\nu_+(\xi)\int dz\,e^{-2\xi\lvert z\rvert+2gz}$, which is (5.1). By (6.1) and
 assumption 2 below, $\gamma_N\to g$.
 
-*Weights.* The last rung of the ladder gives the profile of the mode: for $x>0$,
-$\mathcal R\propto\tfrac D{4N}\big[E_-/(\lvert S\rvert-g)+E_+/(\lvert S\rvert+g)\big]$. This is the second moment of the direction of the columns of
-$\mathcal G(x,0)$, which is $\Sigma\,\Pi_-^\dagger w_N$ up to a mirror reflection (Appendix D.3). $\Sigma$ exchanges $E_+$ and $E_-$, so
-$\Pi_-^\dagger w_N$ has the weights (5.2). That $w_N$ itself has the same weights as $\Pi_-^\dagger w_N$ is **not derived**;
-it holds numerically to three digits (Appendix B.8).
+*Weights.* The last rung of the ladder gives the profile of the mode. For $x<0$ it is
+$\mathcal R\propto\tfrac D{4N}\big[E_+/(\lvert S\rvert-g)+E_-/(\lvert S\rvert+g)\big]$, the second moment of the direction $e(x)\in L(x)$ of the columns of
+$\mathcal G(x,0)$. This $e$ is the direction of $L$ least expanded over the future, and $w_N$ is the direction least
+expanded over the past. $U$ is a reversible diffusion, and time reversal maps one to the other in
+law (Appendix D.3). Hence $w_N$ has the weights (5.2). The argument is formal; its consequence that
+$\Pi_-^\dagger w_N$ has the same weights as $w_N$ holds numerically to three digits (Appendix B.8).
 
 *Bottom edge.* If one channel has $\xi_o<g$, the unscattered term $\bar{\mathcal G}\rho\bar{\mathcal G}^\dagger\sim e^{-2\xi_ox}$ decays more slowly
 than the ladder. The rate is then $\min(g,\xi_o)$, and the unscattered fraction of $n$ is the overlap in (5.4).
@@ -359,26 +408,48 @@ $\ell_{\mathrm{eff}}$ has $\gamma_N=1/(2N\ell_{\mathrm{eff}})$ (the DMPK ladder 
 ### 6.5 What is assumed
 
 1. Non-crossing diagrams (SCBA and ladder) are exact as $N\to\infty$. This is standard for $N$-orbital
-   models and is not proved here.
+   models and is not proved here; Appendix D.7 gives the power counting.
 2. $2\gamma_N$ is the decay rate of the second moment $\mathbb E\lVert\mathcal G\rVert^2$. The finite-length exponent fluctuates by
    $O(1/N)$, so the two rates differ by $O(1/N)$.
-3. For the weights of $w_N$: that $w_N$ and $\Pi_-^\dagger w_N$ have the same weights on $S$ (tested, B.8).
+3. For the weights of $w_N$: the time-reversal step of Appendix D.3, which is formal (its consequence is
+   tested, B.8).
 4. For $\ell_{\mathrm{eff}}$: the Einstein relation, and DMPK universality of the diffusive wire (tested, B.9).
 
 The value of $\gamma_N$ in the weak phase needs only 1 and 2. A direct derivation from the SDE of
 $(w_N,U)$ is still missing; Appendix D.4 states the identity it would have to produce.
 
+### 6.6 Energy dependence
+
+Away from the band centre $S\to S-iE\Sigma$. The SCBA solution is $\bar S=S-iz\Sigma$ with
+
+$$z=E+\frac D2\int d\nu_+(\xi)\,\frac{z}{\sqrt{\xi^2-z^2}} .\tag{6.5}$$
+
+At $E=0$, $z=i\eta$ and (6.5) is (6.2). The density of states per channel is $(2/D)\operatorname{Im}z$. In the weak
+phase there is a gap $\lvert E\rvert<E_g$ in which $z$ is real. There $\bar S^2=r^2$ with $r_i=\sqrt{\xi_i^2-z^2}$, the kernel of (6.4)
+becomes $(\xi_i^2/r_i^2)\,e^{-2r_i\lvert x-x'\rvert}$, and $\gamma_N(E)\to g$ with
+
+$$\frac D2\int d\nu_+(\xi)\,\frac{\xi^2}{r\,(r^2-g^2)}=1 .\tag{6.6}$$
+
+The gap edge is where $dE/dz=0$ in (6.5), i.e. $\tfrac D2\int d\nu_+\,\xi^2/r^3=1$. This is (6.6) at $g=0$: the exponent
+vanishes exactly where the density of states appears. For $\Xi=\xi_0I$,
+
+$$g^2=r^2-\frac{D\xi_0^2}{2r},\qquad E_g=\xi_0\Big[1-\Big(\frac D{2\xi_0}\Big)^{2/3}\Big]^{3/2},$$
+
+the form of the Abrikosov–Gor'kov gap. Above $E_g$ the wire is a diffusive metal and $\gamma_N=O(1/N)$; its
+coefficient at $E\neq0$ is not derived. Test: Appendix B.11.
+
 ## 7. Next steps
 
-1. The strong-phase saddle of §4 in closed form.
-2. The crossover at $\xi_0=D/2$ (double scaling), from the $O(N)$ term of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$ or from
-   the $1/N$ corrections to the ladder of §6. A determinantal form of (3.2) would help. (The coefficient itself is given by (5.3).)
-3. The full saddle of $\mathcal S$ in §4 for $\kappa<1$: the density of Lyapunov exponents for $\Xi=\xi_0I$.
-4. For §6: a proof that non-crossing diagrams are exact here; the step from $\Pi_-^\dagger w_N$ to $w_N$ (D.3); a
-   direct derivation of the closure identity from the SDE (D.4); the energy dependence, where the SCBA
-   equation becomes $z=E+\tfrac D2\int d\nu_+\,z/\sqrt{\xi^2-z^2}$ and the same ladder gives $\gamma_N(E)$.
-5. Run $N=128$ for $\xi_0=0.4,\,0.5,\,0.6$ to compare with item 2.
-6. Other classes. In AI, $U=U^T$ (COE-type BGW). In AII, $U$ is self-dual. The Lagrangian
+1. The exact scaling function $f$ of the crossover (§4.2): the $O(N)$ term of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$ in the
+   double-scaling window, or the $1/N$ corrections to the ladder of §6. A determinantal form of (3.2)
+   would help. Larger $N$ is needed to see the collapse (B.10).
+2. For §6: a proof that non-crossing diagrams are exact here (D.7 is only power counting); the
+   time-reversal step of D.3 with the Stratonovich corrections checked; a direct derivation of the
+   closure identity from the SDE (D.4).
+3. Energy dependence (§6.6): the $1/N$ coefficient in the metal at $E\neq0$; the rounding of the gap edge at
+   finite $N$.
+4. The density of exponents for general $\Xi$ (§4.1 is for $\Xi=\xi_0I$ only).
+5. Other classes. In AI, $U=U^T$ (COE-type BGW). In AII, $U$ is self-dual. The Lagrangian
    reduction should hold, with $\beta$-dependent Gibbs weights.
 
 ## 8. Related work
@@ -816,6 +887,68 @@ $\sigma_H^2=1+1/N$ of the simulation; the last column is its $N=\infty$ value at
 * The noise normalisation of each run is calibrated from 100 samples and is itself uncertain by a
   few per cent.
 
+### B.10 The whole spectrum and the crossover (§4.1–4.2)
+
+`crossover.py` ($\Xi=\xi_0I$, $\sigma_A=0$, noise normalised exactly to $D=1$), error of $\gamma_N$ from 20 blocks.
+`spectrum_closed_form.py` evaluates (4.1)–(4.3). The predictions were fixed before the runs.
+
+*Whole spectrum.* All $N$ exponents against $\gamma(\kappa_j)$, $\kappa_j=(j-\tfrac12)/N$, in 19 runs
+($N=16,32,64,128$; $\xi_0$ from 0.26 to 1.0, both phases). The rms deviation over $j$ is between 0.0012 and
+0.0036 in every run; the largest single deviation is 0.013, at $j=N$, $\xi_0=\tfrac12$, $N=16$. Examples
+(simulation / (4.2)):
+
+| run | $\kappa=0.02$ | $0.25$ | $0.5$ | $0.75$ | $0.9$ |
+|---|---|---|---|---|---|
+| $N=128$, $\xi_0=0.4705$ | 1.2585 / 1.2620 | 1.0096 / 1.0104 | 0.7331 / 0.7342 | 0.4392 / 0.4396 | 0.2378 / 0.2359 |
+| $N=128$, $\xi_0=0.5$ | 1.2851 / 1.2883 | 1.0359 / 1.0369 | 0.7608 / 0.7612 | 0.4695 / 0.4684 | 0.2713 / 0.2692 |
+| $N=64$, $\xi_0=0.5938$ | 1.3694 / 1.3694 | 1.1187 / 1.1188 | 0.8453 / 0.8452 | 0.5609 / 0.5585 | 0.3855 / 0.3831 |
+| $N=32$, $\xi_0=1$ | 1.7651 / 1.7644 | 1.4980 / 1.5017 | 1.2357 / 1.2361 | 0.9692 / 0.9663 | 0.8309 / 0.8291 |
+
+`spectrum_saddle.py` solves the saddle numerically, without the closed form; the two agree to all
+printed digits (edge, $\sqrt c$, $R$, $\gamma$) for $t=0.25,0.5,1,2$ and $\kappa=0.1,0.5,0.9,0.99$.
+
+*Crossover.* $N^{1/3}\gamma_N$ at $\xi_0=\tfrac12+x\,N^{-2/3}$. In brackets: (4.2) at the last quantile, $N^{1/3}\gamma(1-\tfrac1{2N})$. Last
+column: its $N\to\infty$ limit $f_{\mathrm{sc}}(x)$ of (4.3).
+
+| $x$ | $N=16$ | $N=32$ | $N=64$ | $N=128$ | $f_{\mathrm{sc}}$ |
+|---|---|---|---|---|---|
+| $-1.5$ | 0.087 ± 0.004 [0.094] | 0.074 ± 0.003 [0.074] | 0.065 ± 0.006 [0.062] | – | 0.042 |
+| $-0.75$ | 0.136 ± 0.004 [0.133] | 0.121 ± 0.004 [0.114] | 0.109 ± 0.007 [0.102] | 0.108 ± 0.016 [0.094] | 0.082 |
+| $0$ | 0.351 ± 0.004 [0.384] | 0.332 ± 0.006 [0.359] | 0.300 ± 0.012 [0.342] | 0.303 ± 0.026 [0.332] | 0.315 |
+| $0.75$ | 0.782 ± 0.004 [0.797] | 0.720 ± 0.005 [0.743] | 0.713 ± 0.006 [0.709] | 0.688 ± 0.017 [0.688] | 0.650 |
+| $1.5$ | 1.149 ± 0.004 [1.149] | 1.061 ± 0.003 [1.056] | 1.000 ± 0.005 [0.995] | – | 0.886 |
+
+* Away from $x=0$ the finite-$N$ saddle value is within about two standard errors in 11 of 13
+  entries (the exceptions are $x=0.75$ at $N=16$ and $32$, 3–5 standard errors low).
+* At $x=0$ the measured value is 8–12% below the saddle value at every $N$. This is the expected
+  failure of the mean-field estimate inside the window, where the last exponent fluctuates as much
+  as its mean.
+* The rows drift with $N$ at fixed $x$, so the collapse is not yet reached at $N=128$; corrections to
+  scaling are of relative order $N^{-1/3}$. From $N=64,128$: $f(0)\approx0.30\pm0.02$.
+
+### B.11 Energy dependence (§6.6)
+
+`crossover.py` with $S\to S-iE\Sigma$, $\Xi=\xi_0I$, $\sigma_A=0$, $D=1$. `g_of_E` in `spectrum_closed_form.py` evaluates
+(6.5)–(6.6). Predictions fixed before the runs: $E_g=0.2251$ for $\xi_0=1$ and $E_g=0.0865$ for $\xi_0=0.75$.
+
+| $\xi_0$ | $E$ | $g$ from (6.6) | $N=16$ | $N=32$ | $N=64$ | linear in $1/N$ from the last two |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0.7071 | – | 0.7230 ± 0.0024 | – | – |
+| 1 | 0.1 | 0.6689 | 0.7111 ± 0.0026 | 0.6940 ± 0.0027 | 0.6821 ± 0.0023 | 0.670 ± 0.005 |
+| 1 | 0.2 | 0.4790 | 0.5690 ± 0.0039 | 0.5332 ± 0.0041 | – | 0.497 ± 0.009 |
+| 0.75 | 0.05 | 0.3928 | – | 0.4233 ± 0.0037 | – | – |
+| 1 | 0.3 (metal) | – | – | 0.1132 ± 0.0044 | – | – |
+| 0.75 | 0.15 (metal) | – | – | 0.0808 ± 0.0028 | – | – |
+
+* At $E=0.1$ the excess over $g$ is $0.042,\,0.025,\,0.013$ at $N=16,32,64$, i.e. $N(\gamma_N-g)=0.68,\,0.80,\,0.85$: an $O(1/N)$
+  correction, and the extrapolation agrees with (6.6). At $E=0$ the excess is 0.016.
+* At $E=0.2$, close to $E_g$, the excess is larger (0.090, 0.054) and decreases more slowly than $1/N$;
+  the two-point extrapolation is 2 standard errors above $g$. The edge is rounded at finite $N$, so
+  this point does not test (6.6) sharply.
+* Above the predicted edge $\gamma_N$ drops by a factor 5–6 ($N\gamma_N=3.6$ and $2.6$ at $N=32$). There is no
+  prediction for these values, and one $N$ does not show that $\gamma_N\propto1/N$ there.
+* The $1/N$ coefficient inside the gap grows towards the edge and is not derived.
+
 ## Appendix C. An independent large-$N$ closure ($\Xi=\xi_0I$)
 
 This is a second route to the result of §4, found earlier. It also covers the strong phase and gives
@@ -953,23 +1086,43 @@ $$j\,\Big[1+\tfrac12\eta^2\langle r^{-3}\rangle(\sigma_H^2-\sigma_A^2)\Big]=-\tf
 At $\Xi=0$: $\eta=r=D/2$, $h=1$, and this is the two-stream equation $\partial_xn=-2\sigma_H^2\,j$ for right and left
 movers with backscattering rate $\sigma_H^2$; forward scattering drops out, as it must.
 
-### D.3 From the Green's function to $w_N$
+### D.3 From the Green's function to $w_N$: time reversal
 
-By (6.1), for $x'\to-\infty$ the matrix $\mathcal G(x',x)=-T(x',x)\Pi_-(x)$ has rank one to leading order. Its
-input direction inside $L(x)$ is the direction least contracted by the backward flow, which is
-$w_N(x)$. So the rows of $\mathcal G(x',x)$ are proportional to $\tilde w=\Pi_-^\dagger w_N$. Explicitly, for $w_N=(y,Uy)/\sqrt2$,
+*Columns of $\mathcal G$.* By (6.1), for $x\to-\infty$, $\mathcal G(x,0)=-\big(T(0,x)\vert_{L(x)}\big)^{-1}\Pi_-(0)$ has rank one to leading order.
+Its columns point along $e(x)\in L(x)$, the direction of $L(x)$ least expanded by $T(0,x)$, i.e. over the
+*future* of $x$. So the ladder profile at $x<0$ is $\mathbb E\big[\lVert\cdot\rVert^2\,e\,e^\dagger\big]$. In the coordinates of §1.1,
+$e=(y_e,Uy_e)/\sqrt2$ with $y_e$ the lowest right singular vector of $A$ over the future, while $w_N=(y,Uy)/\sqrt2$
+with $y$ the lowest left singular vector of $A$ over the *past*.
 
-$$\tilde w=\sqrt2\,\big(v,\,-U_+v\big),\qquad v=(1-U^\dagger U_+)^{-1}y .$$
+*Time reversal.* In Stratonovich form $dA\,A^{-1}=\Xi U\,dt+dB\,U+d\alpha$. Split $dB\,U=H+K$ into Hermitian
+and anti-Hermitian parts, write $\Xi U=(\Xi U)_h+(\Xi U)_a$ likewise, and $d\beta'=U^\dagger d\beta\,U$. Then by §1.1
 
-By the mirror symmetry $x\to-x$, which acts as $\Sigma$, the rows of $\mathcal G(x',x)$ at $x'\to-\infty$ have the law of
-$\Sigma$ times the columns of $\mathcal G(x,0)$ at $x\to+\infty$. So the ladder profile of §6.3 is $\mathbb E\big[\lVert\tilde w\rVert^2\,\Sigma\,\hat w\hat w^\dagger\Sigma\big]$ with
-$\hat w=\tilde w/\lVert\tilde w\rVert$, up to normalisation.
+$$U^{-1}dU=-2(\Xi U)_a\,dt-2K+d\beta'-d\alpha,\qquad dA\,A^{-1}=\big[(\Xi U)_h\,dt+H\big]+\tfrac12\big(d\alpha+d\beta'\big)-\tfrac12\,U^{-1}dU .$$
 
-What is missing is the step from $\tilde w$ to $w_N$. A possible reason for it: the ladder profile is also
-the second moment of the direction in $L(x)$ that is least expanded over the *future*, while $w_N(x)$
-is the direction least expanded over the *past*. The process $U$ is a reversible gradient diffusion
-(§1.1), and for such a flow the tangent cocycle along a reversed path is the adjoint. That would
-make the two directions equal in law. Not worked out.
+The three pieces behave differently under reversal of a stationary path of $U$:
+
+* $(\Xi U)_h\,dt+H$ is Hermitian; $H$ is independent of the noise $K$, $d\beta'-d\alpha$ that drives $U$;
+* $\tfrac12(d\alpha+d\beta')$ is anti-Hermitian, independent of $d\beta'-d\alpha$, and symmetric in law;
+* $-\tfrac12U^{-1}dU$ is a one-form on the path and changes sign.
+
+$U$ is a reversible diffusion (gradient drift, Gibbs law, §1.2), so the reversed path has the law of
+the path. Along it the generator is, in law, the adjoint of the original one, and the factors come in
+the opposite order. Hence $A_{\mathrm{reversed}}=A^\dagger$ in law, jointly with the end points of the path. The left
+singular vectors of $A_{\mathrm{reversed}}$ at its end point are the right singular vectors of $A$ at its starting
+point, so
+
+$$\big(U(x),\,y_e(x)\big)\ \overset{d}{=}\ \big(U(x),\,y(x)\big),$$
+
+and $e$ and $w_N$ have the same weights on $S$. This argument is formal: the Stratonovich corrections
+and the dependence of the splitting $H+K$ on $U$ have not been checked term by term.
+
+*The vector $\Pi_-^\dagger w_N$.* The mirror symmetry $x\to-x$ acts as $\Sigma$ and maps $e$ to the column direction $d$
+of $\mathcal G(x,0)$ at $x\to+\infty$. From (6.1), $d\propto\Sigma\,\Pi_-^\dagger w_N$, and explicitly
+
+$$\Pi_-^\dagger w_N=\sqrt2\,\big(v,\,-U_+v\big),\qquad v=(1-U^\dagger U_+)^{-1}y .$$
+
+So $\Pi_-^\dagger w_N$, normalised, must have the same weights as $e$ and therefore as $w_N$. This consequence is
+what Appendix B.8 tests.
 
 ### D.4 The closure identity in the SDE
 
@@ -1022,3 +1175,52 @@ the main note is already present in $\Lambda_2$. By Jensen $\gamma_1\le\tfrac12\
 bound of the main note at every $N$. The lower bound needs that the growth rate concentrates
 ($\tfrac12\Lambda_2-\gamma_1\to0$), which is the content of the self-averaging step there. The same remark applies to
 the top $k$ exponents with $\Lambda^kT$ in place of $T$.
+
+### D.6 The saddle of §4 for every $\kappa$
+
+*Change of variables.* The saddle density $\rho$ is even in $\varphi$. Let $a=2t\lvert\cos\tfrac\varphi2\rvert$, $s=\sqrt{a^2+c}$, and let $\sigma$ be
+the law of $u=(s-\sqrt c)/Y$ on $[0,1]$, $Y=\sqrt{4t^2+c}-\sqrt c$. Three identities:
+
+$$\tfrac12\big(\ln\lvert e^{i\varphi}-e^{i\varphi'}\rvert+\ln\lvert e^{i\varphi}-e^{-i\varphi'}\rvert\big)=\tfrac12\ln\frac{\lvert s^2-s'^2\rvert}{t^2},\qquad\lvert1+e^{i\varphi}\rvert=\frac at,\qquad2\ln a-\ln(s+\sqrt c)=\ln(s-\sqrt c).$$
+
+By the first, the Vandermonde term of $\mathcal S$ is $\tfrac{\kappa^2}2\iint[\ln\lvert s-s'\rvert+\ln(s+s')]$, and its second half cancels the
+Brezin–Gross term $-\tfrac{\kappa^2}2\iint\ln(s+s')$. By the other two, the weight and the cross term combine into
+$\kappa(1-\kappa)\int\ln(s-\sqrt c)$. Hence
+
+$$\mathcal S=\frac{\kappa^2}2\!\iint\!\sigma\sigma'\ln\lvert u-u'\rvert+\kappa(1-\kappa)\!\int\!\sigma\ln u+2\kappa Y\!\int\!\sigma u+\tfrac12\kappa(2-\kappa)\ln Y+2\sqrt c-\tfrac12(1-\kappa)^2\ln2\sqrt c-c-\tfrac34-\kappa(2-\kappa)\ln t .$$
+
+*Resolvent.* The saddle equation is the one displayed in §4.1. The linear term pushes the gas against
+the wall $u=1$ and the logarithm repels it from $u=0$, so the support is $[\omega^2,1]$ and
+
+$$G(z)=\int\frac{\sigma(u)\,du}{z-u}=-\frac1\kappa\Big[\frac{1-\kappa}z+2Y-\sqrt{\frac{z-\omega^2}{z-1}}\,\Big(2Y+\frac Bz\Big)\Big],\qquad B=\frac{1-\kappa}{\omega}=1-Y(1-\omega^2).$$
+
+The first form of $B$ removes the pole at $z=0$; the second is $G\sim1/z$ at infinity.
+
+*The constant $c$.* At fixed $\rho$, $\partial_c\mathcal S=-\big(\tfrac12[\kappa\langle1/s\rangle+(1-\kappa)/\sqrt c]-1\big)^2$, so the stationary point is the Brezin–Gross
+condition $\kappa\langle1/s\rangle+(1-\kappa)/\sqrt c=2$. Since $\kappa\langle1/s\rangle=-\tfrac\kappa YG(-\sqrt c/Y)$, the condition reduces to $B=2\sqrt c$. With
+$\varepsilon=1-\kappa$:
+
+$$\sqrt c=\frac\varepsilon{2\omega},\qquad Y=\frac{\omega-\varepsilon}{\omega(1-\omega^2)},\qquad4t^2=Y(Y+2\sqrt c)\ \Longrightarrow\ (4.1).$$
+
+*The exponent.* By (3.3), $\tfrac1N\langle\operatorname{Re}\operatorname{Tr}X\rangle=\tfrac1{4t}\,t\partial_tF$, and by the envelope theorem $t\partial_tF$ is the explicit
+$t$-derivative of $\mathcal S$ (through $Y$ and $\ln t$). With $\int\sigma u$ read off from $G$ at order $z^{-2}$, and (4.1),
+
+$$\frac1N\langle\operatorname{Re}\operatorname{Tr}X\rangle=t(1-\omega^2)+\frac{(\omega-\varepsilon)^2}{4t(1-\omega^2)}=:R(\omega,\varepsilon).$$
+
+On (4.1), $\partial_\omega R=0$. So $dR/d\kappa=-\partial_\varepsilon R=(\omega-\varepsilon)/\big(2t(1-\omega^2)\big)$ and $\gamma(\kappa)=\sigma_H^2(1-\kappa)+Dt\,dR/d\kappa$ is (4.2).
+
+*Checks.* At $\kappa=1$: $R=1-\tfrac1{4t}$ (weak) and $R=t$ (strong), the GWW values of §1.2. `spectrum_saddle.py`
+solves the saddle numerically without the closed form and verifies the Brezin–Gross condition;
+`spectrum_closed_form.py` evaluates (4.1)–(4.2).
+
+### D.7 Why non-crossing diagrams dominate
+
+Expand $\mathcal G$ in powers of the disorder around the clean propagator and average with Wick's theorem.
+Each contraction of two factors of $dB$ carries $1/N$ and identifies two pairs of channel indices; each
+closed index loop gives a factor $N$. A diagram with $p$ contractions and no crossing has $p$ loops and is
+$O(1)$; every crossing removes at least one loop and costs $1/N$. The same counting applies to $d\alpha$, $d\beta$
+and to the two-line diagrams of the second moment, where the ladder is the planar class. This is the
+counting of Wegner's $n$-orbital model (F. Wegner, Phys. Rev. B 19, 783 (1979); cited from memory),
+for which the limit is proved. What is not proved here is convergence and uniformity in $x$ for the
+two-sided propagator, in particular in the strong phase, where the expansion is not around the
+clean $\bar{\mathcal G}$.

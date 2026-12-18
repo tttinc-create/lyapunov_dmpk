@@ -39,6 +39,11 @@ repository, which ignores `notes/`.
   Green's-function derivation (`bottom_exponent.md` §6, Appendix B.8, B.9, D.5): the row vector of
   the two-sided Green's function, the 1/N coefficient in the strong phase, and the exact
   second-moment exponent at the top.
+- `simulations/spectrum_closed_form.py`, `spectrum_saddle.py`, `crossover.py`: the whole
+  Lyapunov spectrum for Xi = xi0 I in closed form and from the numerical saddle
+  (`bottom_exponent.md` §4.1, Appendix D.6), the crossover at xi0 = D/2 (§4.2, B.10) and the
+  energy dependence (§6.6, B.11). `crossover.py OUT.npy NPROC N:xi0:E:T,...` normalises the
+  noise exactly; xi0 may be `x=<value>`, meaning xi0 = 1/2 + x N^(-2/3).
 - `simulations/check_varprinciple.py`: checks that argmax of the free fitness
   reproduces the condensate weight and that sup F = (D/2) J_GH.
 - `simulations/cartan_classes.py`: the transition across ten symmetry classes
