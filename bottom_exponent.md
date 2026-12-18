@@ -19,7 +19,8 @@ exponent γ_N lives at the other end, k = N, where the flow (5.5) of the main no
 | 2γ_N is the synchronisation rate of the reflection matrix; γ_j = DMPK ladder + E Re⟨f_j,ΞUf_j⟩ (§6). | exact |
 | Ξ = ξ₀I, finite N: γ₁ = σ_H²(1 − 1/2N) + (D/4N) t∂_t ln ₁F₂(N − ½; N, N; 4N²t²), t = ξ₀/D (§8–9). | stationary density found; verified to order t⁹ |
 | Ξ = ξ₀I, finite N, all k: Grabsch-type stationary law and 𝒵_{N,k} (§9). | conjecture; k = 2 matches exact series |
-| γ_N for general Ξ; the 1/N coefficient κ in the gapless phase. | open |
+| General Ξ: γ_N → g with ∫dν₊ ξ/(ξ² − g²) = 2/D; weights (D/2)ν/(\|s\| − g sgn s); bottom-edge transition γ_N = min(g_*, ξ_o) (§10). | conjecture; confirmed numerically on two-level and one-weak-channel Ξ |
+| A derivation of §10; the 1/N coefficient κ in the gapless phase. | open |
 
 So γ_N *is* determined by Ξ, but through its whole singular-value law ν, and through a
 different functional from the top exponent. Top: G_ν(b+) = ∫dν/(b−ξ) vs 2/D (condensation at the
@@ -454,17 +455,100 @@ recurrence check would do it). k ≥ 2: conjecture, supported as in the table; t
 itself is not checked against the k = 2 stationary equation, only its normalisation against the
 series. A determinantal form of 𝒵_{N,k} is not worked out.
 
-## 10. Next steps
+## 10. General Ξ: the bottom formula (conjecture) and a bottom-edge transition
+
+Notation: ν₊ is the law of the singular values ξ ≥ 0 of Ξ, ν its symmetrisation (the spectral
+law of S), w_N the bottom flag vector in ℂ^{2N}, and M_N(ds) = ⟨w_N, E_S(ds) w_N⟩ its spectral
+measure on S. The top vector has M₁(ds) = (D/2)ν(ds)/(a_* − s) (main note).
+
+**Conjecture.** Let g ∈ [0, ξ_min) solve
+
+  **∫ dν₊(ξ) ξ/(ξ² − g²) = 2/D.**
+
+* If ∫dν₊/ξ > 2/D there is no root: γ_N → 0 (gapless). This is the Brezin–Gross criterion of §4.
+* Otherwise γ_N → g, and **M_N(ds) = (D/2) ν(ds) / (|s| − g·sgn s)**. The normalisation of M_N is
+  the equation for g, and ∫s M_N = g holds identically, so the form is self-consistent.
+* If the left side is still below 2/D as g → ξ_min, then γ_N → ξ_min, with a condensate on
+  the weakest channel. For one weak channel ξ_o below a bulk with root g_*:
+
+   **γ_N → min(g_*, ξ_o),  overlap → 1 − (D/2)∫dν₊ ξ/(ξ² − ξ_o²) for ξ_o < g_*.**
+
+This is the mirror image of the top result γ₁ − (σ_H² − D/2) = max(a_*, ξ₁): the same
+house-of-cards form, with a_* − s replaced by sgn(s)(s − g). For Ξ = ξ₀I it reduces to the
+derived result of §7, g² = ξ₀² − Dξ₀/2.
+
+**Numerical tests** (D = 1, σ_A = 0). The predictions were fixed before the runs.
+
+Two-level Ξ = diag(ξ_a on N/2 channels, ξ_b on N/2), `two_level.py`; ± ≈ 0.004:
+
+| (ξ_a, ξ_b) | ∫dν₊/ξ | predicted γ_N | measured, N = 32 / 64 |
+|---|---|---|---|
+| (1, 3) | 0.67 | 0.8515 | 0.865, 0.863 |
+| (0.75, 1.5) | 1.00 | 0.5740 | 0.588, 0.579 |
+| (0.4, 3) | 1.42 | 0.2255 | 0.230, 0.229 |
+| (0.2, 3) | 2.67 | 0 | 0.027, 0.006 (N·γ_N = 0.9, 0.4) |
+
+The (0.4, 3) case is gapped although its weak channels alone (ξ = 0.4 < D/2) would be gapless.
+The measured values sit 0.004–0.012 above the prediction. That is the size of the finite-N
+terms (σ_H²/(2N) and the O(1/N) noise normalisation of these runs); for (1, 3) it does not
+shrink between N = 32 and 64 within errors.
+
+Weights of w_N on the four eigenspaces s = +ξ_a, −ξ_a, +ξ_b, −ξ_b (`bottom_weights.py`):
+
+| case | measured | predicted |
+|---|---|---|
+| (1, 3), N = 64 | 0.839, 0.069, 0.059, 0.033 | 0.839, 0.069, 0.059, 0.033 |
+| (0.4, 3), N = 32 | 0.703, 0.211, 0.046, 0.040 | 0.705, 0.209, 0.046, 0.040 |
+| (0.75, 1.5), N = 32 | 0.700, 0.096, 0.144, 0.061 | 0.702, 0.098, 0.138, 0.062 |
+
+The same runs reproduce the top-vector weights (D/2)ν/(a_* − s) to 0.001.
+
+One weak channel ξ_o in a bulk ξ = 2 (g_* = 1.732), `bottom_outlier.py`, N = 64:
+
+| ξ_o | γ_N (pred) | γ_{N−1} (pred 1.732) | overlap (pred) |
+|---|---|---|---|
+| 0.5 | 0.508 (0.500) | 1.743 | 0.729 (0.733) |
+| 1.0 | 1.005 (1.000) | 1.750 | 0.666 (0.667) |
+| 1.4 | 1.399 (1.400) | 1.746 | 0.521 (0.510) |
+| 1.9 | 1.730 (1.732) | 1.755 | 0.023 (0) |
+
+**What is derived and what is not.** Write J = 2P_L − 1 (reflection across the Lagrangian plane;
+Jw_N = w_N, ΣJΣ = −J). Then, in Stratonovich form,
+
+  dw_N = −J(S dt + dℋ)w_N + (g dt + ⟨w_N, dℋ w_N⟩)w_N + d𝒜 w_N,
+  dJ = (S dt + dℋ) − J(S dt + dℋ)J + [d𝒜, J].
+
+At large N the noise gives the same mutation term as at the top, and for any test function f
+
+  d/dt ⟨w_N, f(S) w_N⟩ = −2 Re⟨w_N, f(S) J S w_N⟩ + (2g − D)⟨w_N, f(S) w_N⟩ + D∫f dν.
+
+This holds up to the usual self-averaging. The one term that does not close is
+⟨w_N, f(S) J S w_N⟩. The conjecture is equivalent to the stationary identity
+
+  Re⟨w_N, f(S) (J − sgn S)(S − g) w_N⟩ = −(D/2)⟨w_N, f(S) w_N⟩ for all f,
+
+i.e. J may be replaced by sgn(S) at the cost of a shift D/2. **This is not derived.** It is
+not the naive statement "the plane is frozen at U = 1": the diagonal of J in the eigenbasis of S
+is sgn(s)·Re U_ii ≠ sgn(s), and the off-diagonal part contributes at the same order. For
+Ξ = ξ₀I the identity follows from §7.
+
+Two leads for a derivation:
+
+* w_N ∝ P_L u, where u obeys the linear equation du = −(S dt + dX†)u.
+* The flag-resolved matrix measure W†E_S(ds)W in the QR gauge, where
+  dw_j = S w_j − 2Σ_{i<j} w_i H_{ij} − w_j H_jj with H = W†SW. A kinetic closure of its
+  off-diagonal elements would also give the bulk of the Lyapunov spectrum.
+
+## 11. Next steps
 
 1. Run N = 128 for ξ₀ = 0.4, 0.5, 0.6 to pin down κ and how it diverges at the transition.
-2. Test the gap criterion with a non-uniform Ξ whose singular values are bounded away from 0
-   but cross ∫dν/|ξ| = 2/D, e.g. a two-level Ξ.
+2. Derive the closure identity of §10 (general Ξ).
 3. Other classes. In AI, U = Uᵀ (COE-type BGW). In AII, U is self-dual. The Lagrangian
    reduction should hold, with β-dependent Gibbs weights.
 4. A finite-N formula for ⟨Re Tr ΞU⟩ (Leutwyler–Smilga determinant) would make Γ_N exact at
    every N.
 
-## 11. Related work
+## 12. Related work
 
 From a literature search on 2026-12-18. The references were opened by a search agent; I have
 not re-read them myself, so check details before citing.
