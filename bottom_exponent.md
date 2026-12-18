@@ -15,8 +15,9 @@ exponent γ_N lives at the other end, k = N, where the flow (5.5) of the main no
 | Its stationary law is the Brezin–Gross–Witten measure π(U) ∝ exp((2N/D) Re Tr ΞU), at every N. | exact, checked numerically |
 | Γ_N = Σ_j γ_j = σ_H² N/2 + ⟨Re Tr ΞU⟩_BGW, so −(1/L)⟨ln det t†t⟩ → 2Γ_N. | exact; large N from Brezin–Gross, checked |
 | γ_N = O(1) (ξ_loc independent of N) iff Brezin–Gross is in its weak phase c = 0, i.e. ∫ dν(ξ)/\|ξ\| ≤ 2/D. Otherwise γ_N = κ/N. | conjecture, supported numerically |
-| Deep in the gapped phase: γ_N ≈ ⟨Re Tr ΞU⟩/N − D²/(32ξ₀) (Ξ = ξ₀I). | asymptotic; numerically good |
-| A closed formula for γ_N, or for κ, in general. | open |
+| Ξ = ξ₀I: **γ_N → √(ξ₀(ξ₀ − D/2))** for ξ₀ > D/2, and 0 below (§7). | derived at large N (closure assumed); matches numerics to ≈1% |
+| 2γ_N is the synchronisation rate of the reflection matrix; γ_j = DMPK ladder + E Re⟨f_j,ΞUf_j⟩ (§6). | exact |
+| γ_N for general Ξ; the 1/N coefficient κ in the gapless phase. | open |
 
 So γ_N *is* determined by Ξ, but through its whole singular-value law ν, and through a
 different functional from the top exponent. Top: G_ν(b+) = ∫dν/(b−ξ) vs 2/D (condensation at the
@@ -227,26 +228,106 @@ This is the tangent lemma restricted to the eigenvalue directions. It is exactly
 static-U picture misses: y does go toward θ ≈ π, but those eigenvalues leave π at a rate that
 cancels the selection gain.
 
-**Status of a proof.**
+The next section turns this into a closed large-N equation and solves it.
 
-1. *Gap for ξ₀ > D: essentially proved.* For normal U, Re⟨y,Uy⟩ ≥ min_a cos θ_a. In the
-   weak phase the eigenvalues lie in the GWW support |θ| ≤ θ_c, sin²(θ_c/2) = D/2ξ₀, except
-   with probability e^{−cN}. Hence γ_N ≥ ξ₀ cos θ_c − o(1) = ξ₀ − D − o(1). Check: at ξ₀ = 2
-   the bound is 1.0 and the measured value is 1.73. For general Ξ the bound is
-   γ_N ≥ E λ_min(Herm ΞU), so the gap is proved whenever π concentrates on Herm(ΞU) ≥ c > 0.
-2. *D/2 < ξ₀ ≤ D and the strong phase: needs the measure flow.* Derive the closed large-N
-   equation for μ_y: transport by the GWW collective velocity, selection v', plus the
-   eigenvector-mixing ("mutation") terms. This is the analogue of flow (5.5). Then show:
-   (a) uniform is the stationary solution iff ρ > 0 on the whole circle, giving
-   γ_N = O(1/N) in the strong phase; (b) otherwise ∫cos θ dμ_y > 0.
+## 7. Large-N solution for Ξ = ξ₀I: the measure flow for the bottom direction
 
-   Calibration test: the same equation for f₁ (selection with the opposite sign) must reproduce
-   the exact top value E Re⟨f₁,ΞUf₁⟩ → a_* − D/2.
-3. Non-normal ΞU (general Ξ): the eigenvalue picture must be replaced by the spectral measure
-   of the polar-rotated U. The half-coupled case is easy: y lives on the uncoupled block, where
-   ΞU = 0.
+Level of rigour: the same as the main note's large-N proof. Traces (1/N)Tr f(U) are replaced by
+their GWW values, and ⟨y, f(U) y⟩ is treated as self-averaging.
 
-## 7. Next steps
+**Itô equations.** Here b is the unnormalised bottom vector (b = A^{−†}b₀, y = b/|b|):
+
+  dU = [ξ₀(1 − U²) − D U] dt + (dB† − U dB U) + (dβ U − U dα),
+  db = −(ξ₀U† + D/2) b dt − (U†dB† − dα) b.
+
+**Resolvents.** R = (z − U)⁻¹, g(z) = (1/N)Tr R, G(z) = ⟨y, R y⟩ = ∫dμ_y(θ)/(z − e^{iθ}),
+m = ⟨y,Uy⟩ (real by θ → −θ symmetry). Itô's formula for ⟨b,Rb⟩ has four groups of terms:
+
+| source | contribution (|b| = 1) |
+|---|---|
+| drift of b | −D G − ξ₀⟨y,(U+U†)R y⟩ |
+| ⟨db, R db⟩ | + D g |
+| ⟨b, dR b⟩ | ξ₀⟨y,R(1−U²)R y⟩ − D⟨y,RUR y⟩ − 2D(zg−1)⟨y,RUR y⟩ |
+| cross ⟨db,dR b⟩ + c.c. | − D(zg−1)G + D g⟨y,RU y⟩ |
+
+The "mutation" term Dg cancels. After normalising (rate −2ξ₀m), the D-terms collapse to a
+single product:
+
+  ∂_t G = D(2zg − 1)·∂_z(zG) + ξ₀[(z² − 1)G′ + (z − 1/z)G − m/z + 2mG].
+
+The ξ₀ bracket is exactly "transport by v = −2ξ₀ sin θ, plus selection v′, minus its mean" (§6).
+The same computation for g gives the GWW loop equation, with λ = D/ξ₀ and u = zg:
+
+  λu² + (z − 1/z − λ)u − (z + W) = 0, W = ⟨Tr U⟩/N.
+
+Hence D(2zg − 1) = ξ₀[−(z − 1/z) + √Δ], with Δ = (z − 1/z − λ)² + 4λ(z + W).
+
+**Stationary equation.** With H = zG (so H → 1 at ∞) everything combines into
+
+  **√Δ · H′ = (m/z)(1 − 2H).**
+
+**Strong phase (ξ₀ ≤ D/2).** z√Δ = z² + λz + 1 = (z − z₀)(z − 1/z₀), with z₀ < −1. For
+K = 1 − 2H the solution is K ∝ [(z − z₀)/(z − 1/z₀)]^q, q = 2m/(1/z₀ − z₀). G must be
+analytic at z₀, which lies outside the unit circle, so q ∈ {0, 1, 2, …}. The case q = 1
+gives a non-positive measure (K winds around 0 on the circle, so Re K changes sign), and
+larger q fails the same way or needs |m| > 1. So m = 0, H ≡ 1: **μ_y is uniform, and γ_N → 0.**
+
+**Weak phase (ξ₀ > D/2).** z√Δ = (z + 1)s(z), with s = √((z − e^{iθ_c})(z − e^{−iθ_c})) and
+cos(θ_c/2) = √(1 − D/2ξ₀) =: m_c. μ_y is supported on the arc, so G is one analytic function
+on ℂ minus the arc, with H(0) = 0. Integrating,
+
+  K = −[(m_c(1 − z) + s)/((1 − m_c)(z + 1))]^{m/m_c}.
+
+The bracket has a simple zero at z = −1, and it changes sign between ∞ and 0. Analyticity at
+z = −1 together with K(∞) = −1, K(0) = +1 forces m/m_c to be an odd positive integer;
+m/m_c = 1 is the solution with a positive density. Therefore
+
+  **m = √(1 − D/(2ξ₀)), γ_N → √(ξ₀(ξ₀ − D/2)),**
+
+  μ_y(θ) ∝ √(sin²(θ_c/2) − sin²(θ/2)) / cos(θ/2) ∝ ρ_GWW(θ)/cos²(θ/2).
+
+The gap opens as a square root at the GWW transition. For ξ₀ ≫ D it expands as
+ξ₀ − D/4 − D²/(32ξ₀), the asymptotics of §4.
+
+**Calibration on the top exponent.** For f₁ only the selection sign flips, giving
+√Δ H′ + (2 + 2/z² − 2m/z)H = 2 − m/z. Expanding at z = ∞, the order z⁻² gives 2m² + λm − 2 = 0,
+so ξ₀m = √(ξ₀² + D²/16) − D/4 = a_* − D/2. This is the exact top result of the main note, in
+both phases. The same flow gives both ends of the spectrum.
+
+**Checks.** D = 1. γ_N values are at N = 16 / 32 / 64; the μ_y/ρ rows are at N = 32
+(`flag_check.py`).
+
+| quantity | predicted | measured |
+|---|---|---|
+| γ_N, ξ₀ = 0.55 (inside the critical window) | 0.1658 | 0.183, 0.182, 0.186 |
+| γ_N, ξ₀ = 0.6 | 0.2449 | 0.242, 0.251, 0.251 |
+| γ_N, ξ₀ = 1.5 | 1.2247 | 1.235, 1.235, 1.228 |
+| γ_N, ξ₀ = 0.75 | 0.4330 | 0.435, 0.440, 0.434 |
+| γ_N, ξ₀ = 1 | 0.7071 | 0.716, 0.717, 0.710 |
+| γ_N, ξ₀ = 2 | 1.7321 | 1.745, 1.746, 1.734 |
+| μ_y/ρ, ξ₀ = 0.25 (8 bins in \|θ\|) | 0.66 0.69 0.77 0.89 1.09 1.36 1.68 1.93 | 0.70 0.73 0.80 0.91 1.07 1.31 1.61 1.82 |
+| μ_y/ρ, ξ₀ = 1 (4 bins) | 0.84 0.91 1.07 1.40 | 0.86 0.92 1.07 1.34 |
+
+Statistical errors are ±0.003–0.007. At ξ₀ = 0.55 the measured value sits 0.02 above the
+prediction and does not move between N = 16 and 64. The critical point itself converges
+slowly (ξ₀ = 0.5: 0.096, 0.085, 0.067 against a limit of 0), so this is plausibly finite-N
+rounding of the square-root onset, but it is **not confirmed**; N ≥ 128 near the transition
+would settle it.
+
+**What is still missing for a theorem.**
+
+1. Justifying the closure: concentration of (1/N)Tr R and of ⟨y,Ry⟩, and exchange of N → ∞
+   with t → ∞. This is the same gap as in the main note.
+2. Uniqueness of the stationary solution among positive measures is argued above but not
+   written as a lemma (odd integer exponents ≥ 3 need to be excluded in general).
+3. A soft rigorous bound is already available for ξ₀ > D: γ_N ≥ ξ₀E[min_a cos θ_a] → ξ₀ − D,
+   since U's eigenvalues stay in the GWW arc up to probability e^{−cN}.
+4. General Ξ: ΞU is not normal, and the resolvent of U no longer closes. The natural object is
+   ⟨y, (z − ΞU)⁻¹y⟩ or a two-variable resolvent. The conjectured criterion ∫dν/|ξ| ≤ 2/D is
+   untested beyond the half-coupled case.
+5. The 1/N coefficient κ in the strong phase requires the next order of the same equation.
+
+## 8. Next steps
 
 1. Run N = 128 for ξ₀ = 0.4, 0.5, 0.6 to pin down κ and how it diverges at the transition.
 2. Test the gap criterion with a non-uniform Ξ whose singular values are bounded away from 0
@@ -255,3 +336,42 @@ cancels the selection gain.
    reduction should hold, with β-dependent Gibbs weights.
 4. A finite-N formula for ⟨Re Tr ΞU⟩ (Leutwyler–Smilga determinant) would make Γ_N exact at
    every N.
+
+## 9. Related work
+
+From a literature search on 2026-12-18. The references were opened by a search agent; I have
+not re-read them myself, so check details before citing.
+
+**Closest.**
+
+* A. Grabsch, *Exact Lyapunov spectrum and localization length of the multichannel disordered
+  Schrödinger equation*, arXiv:2611.34455 (Nov 2026). Class A, H = −d²/dx² + W(x) with matrix
+  white noise. Uses a QR-modified Riccati matrix with γ_k = ⟨Y_kk⟩ (the analogue of the flag
+  formula in §6) and gets every exponent exactly. At large N the smallest exponent is
+  √(d² − J²/(4d)) below a critical energy and 0 above, vanishing with exponent 1/4 and an
+  N^{−1/5} Painlevé-I crossover. Hermitian Riccati matrix; no Dirac mass, no unitary
+  reflection matrix, no Gross–Witten law. **This is the main overlap and the main
+  methodological lead** (finite-N formulas for all γ_k as log-ratios of partition functions).
+* Y. Fyodorov, P. Le Doussal, arXiv:2610.27154; Y. Fyodorov, arXiv:2611.21067; Fyodorov,
+  Le Doussal, Ossipov, J. Math. Phys. 67, 103301 (2026). Same Schrödinger model: stationary
+  Riccati law, density of states, sum of exponents. No individual exponents.
+* T. Misirpashaev, J. Paasschens, C. Beenakker, Physica A 236, 189 (1997). Multimode guide with
+  absorption: ℓ/ξ = √(|γ|(2+|γ|)) + O(1/N), plus an exact sum rule. The same square-root
+  structure, with absorption in place of the Bragg coupling.
+* C. Beenakker, J. Paasschens, P. Brouwer, PRL 76, 1368 (1996). Reflection eigenvalues of an
+  absorbing guide follow a Laguerre ensemble: the non-compact twin of the BGW law of §1.
+
+**Chiral and BdG wires with a mean mass.** Brouwer, Mudry, Simons, Altland, PRL 81, 862 (1998);
+Grabsch, Texier, EPL 116, 17004 (2016); and later topological-wire papers. There a mass shifts
+the equally spaced ladder rigidly, γ_n ∝ μ − (β/2)(N − 2n + 1), and exponents cross zero one at
+a time. Class A is different because of the mirror images.
+
+**Not found.** A class-A DMPK equation with uniform coherent backscattering; any appearance of
+the Gross–Witten–Wadia or Brezin–Gross–Witten model as a reflection-matrix law or in a
+Lyapunov spectrum; an explicit statement that the flow on the Lagrangian Grassmannian has
+exponents −(γ_i + γ_j) (it should follow from M. Liao, Trans. AMS 341, 253 (1994), and
+San Martin–Seco, arXiv:0709.3278).
+
+**Assessment.** The BGW reflection law, the Γ_N sum rule in this form, and the formula
+γ_N → √(ξ₀(ξ₀ − D/2)) appear to be new. The phenomenon (a large-N square-root gap in the
+smallest exponent) is not: Grabsch's paper has it for the Schrödinger case.
