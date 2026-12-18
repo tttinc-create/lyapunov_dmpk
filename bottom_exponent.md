@@ -168,7 +168,85 @@ still ≈ 0.6 (no measurable change). Near the transition finite-N data grow (ξ
   expanded direction of A, i.e. the top direction of A^{−†}. That is a k = 1 problem for
   A^{−†}, but in a random environment U that is correlated with the noise. No closure is known.
 
-## 6. Next steps
+## 7. From the Gibbs law to γ_N: the tangent cocycle
+
+**Lemma (derivative of the Möbius action).** Let U' = (T₂₁+T₂₂U)A⁻¹ with A = T₁₁+T₁₂U and
+T ∈ U(N,N). Then T₂₂ − U'T₁₂ = U'A^{−†}U†. For the left-trivialised tangent X = U†δU this gives
+
+  X' = A^{−†} X A⁻¹.
+
+*Proof.* Perturbing U'A = T₂₁+T₂₂U gives δU' = (T₂₂ − U'T₁₂) δU A⁻¹. Then expand
+(U'A)†(T₂₂ − U'T₁₂) and use the U(N,N) relations T₁₁†T₁₂ = T₂₁†T₂₂ and
+T₂₂†T₂₂ − T₁₂†T₁₂ = I. The result is U†. ∎
+
+So the reflection-matrix process U(t), viewed as a random dynamical system on U(N) (all initial
+conditions driven by the same disorder), has Lyapunov spectrum {−(γ_i + γ_j)}. This gives two
+consequences:
+
+* **Γ_N is a Liouville quantity.** The sum of the flow exponents is −2NΓ_N, and it equals
+  E_π[divergence]. The drift 2∇ Re Tr ΞU has divergence 2Δ Re Tr ΞU = −2N Re Tr ΞU, because
+  matrix elements of U are Laplacian eigenfunctions on U(N). So a **one-point** average under π
+  suffices. That is why the Gibbs law gives Γ_N.
+* **2γ_N is the slowest contraction rate.** It is the rate at which two reflection matrices
+  driven by the same disorder synchronise: how fast the semi-infinite guide forgets its far
+  boundary condition. This is a **two-point** (tangent) property and is not contained in π.
+  The top tangent direction is X ∝ i yy†, where y is the least-expanded direction of A.
+
+**Exact flag formula.** Each Oseledets/QR flag vector f_j of A inside the Lagrangian plane
+satisfies
+
+  γ_j = σ_H²(2N − 2j + 1)/(2N) + E Re⟨f_j, ΞU f_j⟩.
+
+The noise dBU + dα is isotropic given the past, so the Itô terms do not depend on the flag. They
+are the DMPK ladder. Summing over j gives back Γ_N, because Σ_j⟨f_j,ΞUf_j⟩ = Tr ΞU for any
+orthonormal flag. So the flag drops out only at k = N. For the bottom:
+
+  **γ_N = σ_H²/(2N) + E Re⟨y, ΞU y⟩**, with y = f_N.
+
+γ_N therefore needs the conditional law of y given U, not just π(U).
+
+Numerical check, `simulations/flag_check.py` (N = 32, T = 400): γ_j − E Re⟨f_j,ΞUf_j⟩ is
+independent of ξ₀ within noise, for j = 1 and j = N, at ξ₀ = 0, 0.25, 0.75, 1.
+
+**Where y sits in U's spectrum (Ξ = ξ₀I).** Let μ_y = Σ_a |⟨a|y⟩|² δ_{θ_a}, with e^{iθ_a} the
+eigenvalues of U and |a⟩ its eigenvectors; then Re⟨y,ΞUy⟩ = ξ₀∫cos θ dμ_y.
+
+* Strong phase (ξ₀ = 0.25): μ_y is **uniform on the circle**, even though the eigenvalue density
+  of U is ρ = (1 + 2ξ₀cos θ/D)/2π. The measured ratio μ_y/ρ is 0.70 … 1.82, against
+  1/(1 + 0.5 cos θ) = 0.67 … 1.96 at the bin centres. Hence ⟨y,Uy⟩ ≈ 0 (measured 0.0045), and
+  γ_N = O(1/N).
+* Weak phase: ρ has a hole around θ = π, so the uniform measure is not available. μ_y is tilted
+  toward the edges of the support but keeps ∫cos θ dμ_y > 0, which gives a gap.
+
+**Why uniform: transport cancels selection.** Under the drift, an eigenphase moves with
+v(θ) = −2ξ₀ sin θ. Under A^{−†}, y's weight on eigenvector a grows at rate −2ξ₀ cos θ_a = v'(θ_a).
+So for a weight carried along with its eigenvalue, ∂_t μ + ∂_θ(vμ) = (v' − ⟨v'⟩_μ)μ, and the
+uniform measure is stationary.
+
+This is the tangent lemma restricted to the eigenvalue directions. It is exactly what the
+static-U picture misses: y does go toward θ ≈ π, but those eigenvalues leave π at a rate that
+cancels the selection gain.
+
+**Status of a proof.**
+
+1. *Gap for ξ₀ > D: essentially proved.* For normal U, Re⟨y,Uy⟩ ≥ min_a cos θ_a. In the
+   weak phase the eigenvalues lie in the GWW support |θ| ≤ θ_c, sin²(θ_c/2) = D/2ξ₀, except
+   with probability e^{−cN}. Hence γ_N ≥ ξ₀ cos θ_c − o(1) = ξ₀ − D − o(1). Check: at ξ₀ = 2
+   the bound is 1.0 and the measured value is 1.73. For general Ξ the bound is
+   γ_N ≥ E λ_min(Herm ΞU), so the gap is proved whenever π concentrates on Herm(ΞU) ≥ c > 0.
+2. *D/2 < ξ₀ ≤ D and the strong phase: needs the measure flow.* Derive the closed large-N
+   equation for μ_y: transport by the GWW collective velocity, selection v', plus the
+   eigenvector-mixing ("mutation") terms. This is the analogue of flow (5.5). Then show:
+   (a) uniform is the stationary solution iff ρ > 0 on the whole circle, giving
+   γ_N = O(1/N) in the strong phase; (b) otherwise ∫cos θ dμ_y > 0.
+
+   Calibration test: the same equation for f₁ (selection with the opposite sign) must reproduce
+   the exact top value E Re⟨f₁,ΞUf₁⟩ → a_* − D/2.
+3. Non-normal ΞU (general Ξ): the eigenvalue picture must be replaced by the spectral measure
+   of the polar-rotated U. The half-coupled case is easy: y lives on the uncoupled block, where
+   ΞU = 0.
+
+## 8. Next steps
 
 1. Run N = 128 for ξ₀ = 0.4, 0.5, 0.6 to pin down κ and how it diverges at the transition.
 2. Test the gap criterion with a non-uniform Ξ whose singular values are bounded away from 0
