@@ -11,7 +11,8 @@ $N\to\infty$ and says nothing at $k=N$.
 **Plan.** §1 sets up the exact reduction. §2–3 give the stationary law of the $k\times k$ block for
 $\Xi=\xi_0I$ and, from it, every exponent at every $N$. §4 takes $N\to\infty$ and obtains
 $\gamma_N\to\sqrt{\xi_0(\xi_0-D/2)}$, then the whole spectrum and the crossover (§4.1–4.2). §5–6 treat general $\Xi$. Appendix A is the proof of §2, Appendix B collects all
-numerical checks, Appendix C is an independent large-$N$ closure, Appendix D has the details of §5–6.
+numerical checks, Appendix C is an independent large-$N$ closure, Appendix D has the details of §5–6, Appendix E
+examines the assumptions of §6.
 
 Math is written with `$…$` and `$$…$$` (renders in the VS Code preview, GitHub and pandoc).
 
@@ -30,7 +31,9 @@ Math is written with `$…$` and `$$…$$` (renders in the VS Code preview, GitH
 | The Brezin–Gross constant is the band-centre self-energy of the wire, $\eta=D\sqrt c$ (§6.2). | SCBA reproduces the Brezin–Gross condition exactly |
 | Strong phase: weights $(D/2)\nu(ds)/\sqrt{s^2+cD^2}$ and $N\gamma_N\to1/(2\ell_{\mathrm{eff}})$, eq. (5.3). | from the ladder, the Einstein relation and DMPK universality (§6.4); agrees with simulations within errors of 3–5% (B.9); for $\Xi=\xi_0I$ identical to the saddle result of §4.1 |
 | Energy dependence: SCBA (6.5), in-gap exponent (6.6), gap edge $E_g$ where $\gamma_N(E)\to0$ (§6.6). | same derivation as §6; the in-gap value agrees with simulations after $1/N$ extrapolation at one energy; near the gap edge the test is not sharp (B.11) |
-| A proof of §6: exactness of non-crossing diagrams (power counting only, D.7); a rigorous version of the time-reversal step for the weights of $w_N$ (D.3). The exact crossover function $f$. | open |
+| $\ln R_{NN}(x)=\tfrac{\sigma_H^2}{2N}x+\int_0^x\langle w_N,Sw_N\rangle dt+M_x$ with $M$ a Brownian motion independent of $(U,w_N)$; hence $\gamma_N\ge\sigma_H^2/2N+{}$(decay rate of the averaged intensity) (E.1–E.2). | proved, every $N$ and $\Xi$; checked numerically (E.5) |
+| Time reversal: $(U(0),U(x),A)\overset d=(U(x),U(0),A^\dagger)$; the ladder weights are those of $w_N$ in the intensity-weighted average (E.3). | proved up to a standard convergence step; checked numerically (E.5) |
+| A proof of §6: exactness of non-crossing diagrams (power counting only, D.7); that the local mass $\langle w_N,Sw_N\rangle$ self-averages, (E.4), which is what remains of assumptions 2 and 3; assumption 4. The exact crossover function $f$. | open; the variance in (E.4) is $O(1/N)$ numerically |
 
 ## 1. Setup: the reflection matrix and the flag
 
@@ -382,8 +385,9 @@ assumption 2 below, $\gamma_N\to g$.
 $\mathcal R\propto\tfrac D{4N}\big[E_+/(\lvert S\rvert-g)+E_-/(\lvert S\rvert+g)\big]$, the second moment of the direction $e(x)\in L(x)$ of the columns of
 $\mathcal G(x,0)$. This $e$ is the direction of $L$ least expanded over the future, and $w_N$ is the direction least
 expanded over the past. $U$ is a reversible diffusion, and time reversal maps one to the other in
-law (Appendix D.3). Hence $w_N$ has the weights (5.2). The argument is formal; its consequence that
-$\Pi_-^\dagger w_N$ has the same weights as $w_N$ holds numerically to three digits (Appendix B.8).
+law (Appendix D.3). Hence $w_N$ has the weights (5.2) in the average weighted by the intensity (proved,
+Appendix E.3); removing the weight is assumption 3. The consequence that $\Pi_-^\dagger w_N$ has the same
+weights as $w_N$ holds numerically to three digits (Appendix B.8).
 
 *Bottom edge.* If one channel has $\xi_o<g$, the unscattered term $\bar{\mathcal G}\rho\bar{\mathcal G}^\dagger\sim e^{-2\xi_ox}$ decays more slowly
 than the ladder. The rate is then $\min(g,\xi_o)$, and the unscattered fraction of $n$ is the overlap in (5.4).
@@ -410,13 +414,16 @@ $\ell_{\mathrm{eff}}$ has $\gamma_N=1/(2N\ell_{\mathrm{eff}})$ (the DMPK ladder 
 
 1. Non-crossing diagrams (SCBA and ladder) are exact as $N\to\infty$. This is standard for $N$-orbital
    models and is not proved here; Appendix D.7 gives the power counting.
-2. $2\gamma_N$ is the decay rate of the second moment $\mathbb E\lVert\mathcal G\rVert^2$. The finite-length exponent fluctuates by
-   $O(1/N)$, so the two rates differ by $O(1/N)$.
-3. For the weights of $w_N$: the time-reversal step of Appendix D.3, which is formal (its consequence is
-   tested, B.8).
+2. $2\gamma_N$ is the decay rate of the second moment $\mathbb E\lVert\mathcal G\rVert^2$: the typical intensity decays like the
+   averaged one. One half is proved: $\gamma_N\ge\sigma_H^2/2N+g_n$ at every $N$ (Corollary E.2). The other half is
+   equivalent to (E.4): the local mass $\langle w_N,Sw_N\rangle$ seen by the mode, averaged along the wire, does not
+   fluctuate. Not proved; its variance is $O(1/N)$ numerically (E.5).
+3. For the weights of $w_N$: the time-reversal step is proved (Proposition E.3). What remains is the
+   same statement as in 2, that the average weighted by the intensity equals the plain one.
 4. For $\ell_{\mathrm{eff}}$: the Einstein relation, and DMPK universality of the diffusive wire (tested, B.9).
 
-The value of $\gamma_N$ in the weak phase needs only 1 and 2. A direct derivation from the SDE of
+The value of $\gamma_N$ in the weak phase needs only 1 and 2. Appendix E has the proofs and the physical
+picture behind 2 and 3. A direct derivation from the SDE of
 $(w_N,U)$ is still missing; Appendix D.4 states the identity it would have to produce.
 
 ### 6.6 Energy dependence
@@ -444,9 +451,9 @@ coefficient at $E\neq0$ is not derived. Test: Appendix B.11.
 1. The exact scaling function $f$ of the crossover (§4.2): the $O(N)$ term of $\ln(Z_{\mathrm{BGW}}^2/\mathcal Z_{N,N-1})$ in the
    double-scaling window, or the $1/N$ corrections to the ladder of §6. A determinantal form of (3.2)
    would help. Larger $N$ is needed to see the collapse (B.10).
-2. For §6: a proof that non-crossing diagrams are exact here (D.7 is only power counting); the
-   time-reversal step of D.3 with the Stratonovich corrections checked; a direct derivation of the
-   closure identity from the SDE (D.4).
+2. For §6: a proof that non-crossing diagrams are exact here (D.7 is only power counting); a proof of
+   (E.4), i.e. that $\sigma_\varphi^2\to0$ and the same for the tilted processes; assumption 4 for general $\Xi$; a
+   direct derivation of the closure identity from the SDE (D.4).
 3. Energy dependence (§6.6): the $1/N$ coefficient in the metal at $E\neq0$; the rounding of the gap edge at
    finite $N$.
 4. The density of exponents for general $\Xi$ (§4.1 is for $\Xi=\xi_0I$ only).
@@ -1114,8 +1121,8 @@ point, so
 
 $$\big(U(x),\,y_e(x)\big)\ \overset{d}{=}\ \big(U(x),\,y(x)\big),$$
 
-and $e$ and $w_N$ have the same weights on $S$. This argument is formal: the Stratonovich corrections
-and the dependence of the splitting $H+K$ on $U$ have not been checked term by term.
+and $e$ and $w_N$ have the same weights on $S$. Proposition E.3 is the precise statement, with a proof
+that treats the Stratonovich corrections and the dependence of the splitting $H+K$ on $U$.
 
 *The vector $\Pi_-^\dagger w_N$.* The mirror symmetry $x\to-x$ acts as $\Sigma$ and maps $e$ to the column direction $d$
 of $\mathcal G(x,0)$ at $x\to+\infty$. From (6.1), $d\propto\Sigma\,\Pi_-^\dagger w_N$, and explicitly
@@ -1310,3 +1317,250 @@ index loop: $O(1/N)$ relative to the two-rung ladder.
 **What is kept.** All diagrams that can be drawn without crossing dashed lines, with the two
 propagator lines of the second moment drawn as the two sides of a strip. Appendix D.7 gives the
 counting for a general diagram.
+
+## Appendix E. The assumptions of §6.5: what can be proved
+
+Assumptions 2 and 3 of §6.5 both say that an average weighted by the squared norm of the Green's
+function equals the unweighted one. This appendix proves two exact statements, valid for every $N$,
+$\Xi$ and $\sigma_A$, which give one half of assumption 2 and the time-reversal step of assumption 3. What
+remains of both is a single statement about fluctuations, (E.4), which is tested numerically (E.5).
+
+**Physical picture.** $\lVert\mathcal G(x,0)\rVert^2$ is the intensity at $x$ of a wave injected at $0$ at an energy inside
+the gap of the clean wire: an evanescent wave. The ladder of §6.3 computes the intensity averaged
+over disorder, $n(x)$. The exponent $\gamma_N$ is the decay rate of the intensity in one typical sample. The
+two differ in general, because the average is dominated by rare samples in which the wave decays
+unusually slowly; this is the difference between $\langle T\rangle$ and $e^{\langle\ln T\rangle}$ of one-dimensional localization.
+Assumption 2 says that with $N$ channels the difference disappears in the insulating phase: the
+evanescent mode is spread over all channels and each sample averages itself. Assumption 3 says the
+same for the shape of the mode: its distribution over the channels in a typical sample is the
+one of the averaged intensity.
+
+Notation: $y=f_N$, $w_N=(y,Uy)/\sqrt2$, and
+
+$$\varphi:=\langle w_N,S\,w_N\rangle=\operatorname{Re}\langle y,\Xi Uy\rangle,\qquad\mu:=\frac{\sigma_H^2}{2N},\qquad\lvert\varphi\rvert\le\lVert\Xi\rVert .$$
+
+$A=A(x)$ is the matrix of §1.1 over $[0,x]$, $A(0)=1$, and $A(x)Q_0=Q(x)R(x)$ is its QR decomposition for a
+fixed unitary $Q_0$ with last column $q_0$. Then $R^{-1}Q^\dagger=Q_0^\dagger A^{-1}$, and its last row gives
+
+$$R_{NN}(x)^{-1}=\lVert A(x)^{-\dagger}q_0\rVert,\qquad y(x)=\frac{A(x)^{-\dagger}q_0}{\lVert A(x)^{-\dagger}q_0\rVert}.\tag{E.1}$$
+
+So $R_{NN}^{-2}$ is quadratic in $A^{-1}$: it is an intensity, a second moment of the kind the ladder computes.
+$\varphi$ is the local mass seen by the bottom mode: the expectation of the mass matrix $S$ in the mode, which
+is $+\xi_i$ on one of the two modes of channel $i$ and $-\xi_i$ on the other.
+
+### E.1 The growth of the bottom vector
+
+**Proposition E.1.** For every $N$, $\Xi$, $\sigma_A$ and every initial condition $(U(0),q_0)$,
+
+$$\ln R_{NN}(x)=\mu x+\int_0^x\varphi\,dt+M_x ,$$
+
+where $M$ is a Brownian motion with $\mathbb E M_x^2=\mu x$, **independent of the path of $(U,y)$**. Consequently,
+for every real $q$,
+
+$$\mathbb E\,R_{NN}(x)^{-q}=e^{q(q-2)\mu x/2}\ \mathbb E\exp\Big(-q\int_0^x\varphi\,dt\Big),\qquad\text{in particular}\qquad\mathbb E\,\lVert A^{-\dagger}q_0\rVert^2=\mathbb E\,e^{-2\int_0^x\varphi\,dt}.\tag{E.2}$$
+
+*Proof.* In Itô form for both noises, §1.1 reads $dA\,A^{-1}=\big[\tfrac12(\sigma_H^2-\sigma_A^2)+\Xi U\big]dt+dG+d\alpha$, where $G=\int dB\,U$
+is a Ginibre Brownian motion ($\mathbb E\lvert dG_{ij}\rvert^2=\sigma_H^2dt/N$). With $(dG+d\alpha)^2=-\sigma_A^2dt$, the vector $a=A^{-\dagger}q_0$ obeys
+$da=-\big[\tfrac12D+U^\dagger\Xi^\dagger\big]a\,dt-(dG^\dagger-d\alpha)\,a$. Using $dG\,dG^\dagger=\sigma_H^2dt$, $d\alpha\,d\alpha^\dagger=\sigma_A^2dt$ and $\langle y,d\alpha\,y\rangle\in i\mathbb R$,
+
+$$\frac{d\lVert a\rVert^2}{\lVert a\rVert^2}=-2\varphi\,dt-2\,dM,\qquad dM:=\langle y,dH\,y\rangle,\qquad H:=\tfrac12(G+G^\dagger),\qquad d\langle M\rangle=\mu\,dt .$$
+
+So $d\ln\lVert a\rVert=-(\mu+\varphi)dt-dM$, which is the first claim with (E.1), and $M$ is a Brownian motion by
+Lévy's theorem.
+
+*Independence.* $U$ is driven by $K=\tfrac12(G-G^\dagger)$, $\alpha$, $\beta$ (§1.1), and $H$ is independent of them. The direction
+$y$ is driven by $(1-yy^\dagger)\,da$, in which $H$ enters only through $(1-yy^\dagger)\,dH\,y$. Fix $\theta\in\mathbb R$ and let
+$d\mathbb P^\theta=\exp(\theta M_x-\tfrac12\theta^2\mu x)\,d\mathbb P$. Since $d\langle H_{ij},M\rangle=\mu\,y_i\bar y_j\,dt$, under $\mathbb P^\theta$ the process $\tilde H=H-\theta\mu\int yy^\dagger dt$ has the
+law of $H$, and $K,\alpha,\beta$ are unchanged (Girsanov). Replacing $dH$ by $d\tilde H+\theta\mu\,yy^\dagger dt$ in the equations of
+$(U,y)$ changes nothing, because $(1-yy^\dagger)\,yy^\dagger y=0$. So $(U,y)$ solves the same equation under $\mathbb P^\theta$ and $\mathbb P$,
+and by uniqueness in law its path has the same law under both. Hence for every bounded functional
+$\Phi$ of the path, $\mathbb E\big[e^{\theta M_x}\Phi\big]=e^{\theta^2\mu x/2}\,\mathbb E[\Phi]$: $M_x$ is Gaussian and independent of the path. (E.2)
+follows from $R_{NN}^{-q}=e^{-q\mu x}e^{-q\int\varphi}e^{-qM_x}$. $\qquad\blacksquare$
+
+*Physical meaning.* The log-amplitude of the bottom mode is a biased random walk with three
+terms. $\varphi$ is the local evanescent decay rate set by the mass. $M$ is backscattering of the mode into
+itself: the diagonal element $\langle y,dH\,y\rangle$ rescales the amplitude and cannot change the shape of the mode
+or the reflection matrix, which is why it is independent of both. $\mu$ is the DMPK term, the bias that
+this random walk acquires because the mode is the last of $N$.
+
+For the intensity ($q=2$) the walk and its bias cancel exactly in the average: $\mathbb E\,e^{-2\mu x-2M_x}=1$. So
+
+* the *averaged* intensity decays only through the mass, at the rate $-\Lambda(-2)$ of (E.2). At $\Xi=0$ it
+  does not decay at all, at any $N$: this is flux conservation, the massless diffuson of §6.4;
+* the *typical* intensity decays at $2\gamma_N=2\mu+2\,\mathbb E\varphi$. The term $2\mu$ is pure fluctuation: it is the whole
+  localization length of the massless wire, $\xi_{\mathrm{loc}}=2N\ell$.
+
+*Remarks.*
+* The same argument applies to every $j$, with $y\to f_j$ and drift $\sigma_H^2(2N-2j+1)/2N$: the $M_j=\int\langle f_j,dH\,f_j\rangle$
+  are independent Brownian motions, independent of the path of $U$ and of the flag. (Only $j=N$ is
+  checked numerically here.)
+* At $\Xi=0$, $\varphi=0$: the $\ln R_{jj}$ are exactly independent Gaussians with mean and variance given by
+  DMPK, at every $N$ and $x$, and $\mathbb E R_{NN}^{-2}=1$.
+* The variance of the finite-length exponent is exactly $\operatorname{Var}\ln R_{NN}(x)=\mu x+\operatorname{Var}\int_0^x\varphi\,dt$.
+
+### E.2 Assumption 2: second moment against $\gamma_N$
+
+Let $\Lambda(\theta)=\lim_{x\to\infty}\tfrac1x\ln\mathbb E\exp\big(\theta\int_0^x\varphi\,dt\big)$. It is convex, $\Lambda(0)=0$, and $\Lambda'(0)=\mathbb E_\pi\varphi=\gamma_N-\mu$ (§1.3). I assume
+that the limit exists and is twice differentiable on $[-2,0]$ at fixed $N$ (it is the principal
+eigenvalue of the generator of $(U,y)$ plus $\theta\varphi$). By (E.2) the second moment decays at the rate
+$2g_2:=-\Lambda(-2)$.
+
+**Corollary E.2 (one half of assumption 2).** For every $N$,
+
+$$\gamma_N\ \ge\ \frac{\sigma_H^2}{2N}+g_2\ \ge\ \frac{\sigma_H^2}{2N}+g_n ,$$
+
+where $2g_n$ is the decay rate of $n(x)=\operatorname{Tr}\mathcal R(x)$ in §6.3 (source $\rho=1$).
+
+*Physical meaning.* The typical intensity decays at least as fast as the averaged one, and the
+difference is at least the DMPK term. The ladder therefore gives a lower bound on $\gamma_N$.
+
+*Proof.* The first inequality is Jensen, $\Lambda(-2)\ge-2\Lambda'(0)$. For the second, write $\Pi_-v=(Cv,\,UCv)$. The
+orthogonal projector on $L$ is of this form with $C_0C_0^\dagger=\tfrac12$, and $\Pi_-\Pi_-^\dagger\ge P_L$ for any projector on $L$, so
+$CC^\dagger\ge\tfrac12$. Since $T(x,0)$ maps $(y,U(0)y)$ to $(A^{-1}y,\,U(x)A^{-1}y)$ for $x<0$ ($A$ over $[x,0]$),
+
+$$n(x)=\mathbb E\operatorname{Tr}\big[T\,\Pi_-\Pi_-^\dagger T^\dagger\big]=2\,\mathbb E\operatorname{Tr}\big[A^{-1}CC^\dagger A^{-\dagger}\big]\ \ge\ \mathbb E\operatorname{Tr}\big[A^{-1}A^{-\dagger}\big]=N\,\mathbb E_{q_0}\lVert A^{-\dagger}q_0\rVert^2 ,$$
+
+with $q_0$ uniform on the sphere. So $n$ decays no faster than the second moment in (E.2). $\qquad\blacksquare$
+
+With assumption 1 ($g_n\to g$) this gives $\liminf\gamma_N\ge g$, and it explains the offset $g+\sigma_H^2/2N$ used in the
+comparisons of Appendix B.
+
+**The other half.** Taylor's formula for $\Lambda$ gives the exact difference
+
+$$\gamma_N-\frac{\sigma_H^2}{2N}-g_2=\frac12\int_{-2}^0(2+\theta)\,\Lambda''(\theta)\,d\theta\ \le\ \sup_{[-2,0]}\Lambda'' ,\tag{E.3}$$
+
+where $\Lambda''(\theta)\ge0$ is the variance per unit length of $\int\varphi\,dt$ in the process tilted by $e^{\theta\int\varphi}$. At $\theta=0$ it is
+
+$$\sigma_\varphi^2:=\lim_{x\to\infty}\frac1x\operatorname{Var}\int_0^x\varphi\,dt=2\int_0^\infty\operatorname{Cov}_\pi\big(\varphi(0),\varphi(t)\big)\,dt .$$
+
+So assumption 2 is equivalent to
+
+$$\int_{-2}^0(2+\theta)\,\Lambda''(\theta)\,d\theta\ \longrightarrow\ 0\qquad(N\to\infty),\tag{E.4}$$
+
+for which $\sup_{[-2,0]}\Lambda''\to0$ suffices: the local mass $\varphi$ seen by the mode, averaged along the wire, must
+not fluctuate from sample to sample. If it did, the averaged intensity would be carried by rare
+stretches of wire where the mode sees a smaller mass (as in a Lifshitz tail), and the ladder would
+underestimate $\gamma_N$. This is **not proved**. $\varphi$ is a sum over the $2N$ modes of $S$ with weights of order $1/N$
+(5.2), so $\sigma_\varphi^2=O(1/N)$ is what one expects, and it is what the simulations show (E.5).
+
+### E.3 Assumption 3: time reversal
+
+**Proposition E.3.** Let $U$ be stationary on $[0,x]$. Then
+
+$$\big(U(0),\,U(x),\,A\big)\ \overset{d}{=}\ \big(U(x),\,U(0),\,A^\dagger\big).$$
+
+*Physical meaning.* This is reciprocity. A sample read from right to left is an equally likely
+sample, because the reflection matrix is a reversible process, and the wave operator of the
+mirrored sample is the adjoint. So the pattern over the channels at the detector, for a source far
+away, has the same statistics as the pattern at the source, for a detector far away. The first is
+the mode $w_N$, built up from the past. The second is what the last rung of the ladder describes.
+
+*Proof.* In Stratonovich form (§1.1; $G$, $\alpha$, $\beta'=\int U^\dagger d\beta\,U$ are Brownian motions and $H$, $K$ are as in E.1)
+
+$$dA\,A^{-1}=\underbrace{\big[\tfrac12\sigma_H^2+(\Xi U)_h\big]dt+dH}_{\text{Hermitian}}+\underbrace{\tfrac12\,d(\alpha+\beta')}_{\text{anti-Hermitian}}-\tfrac12\,U^{-1}\!\circ dU,\qquad U^{-1}\!\circ dU=-2(\Xi U)_a\,dt-2\,dK+d(\beta'-\alpha).$$
+
+(i) $(G,\alpha,\beta')$ is a Brownian motion with deterministic covariances, so $H$, $K$, $\alpha+\beta'$, $\beta'-\alpha$ are
+independent. $U$ is a strong solution driven by $(K,\beta'-\alpha)$. Hence $\mathcal N:=H+\tfrac12(\alpha+\beta')$ is independent of the
+path of $U$.
+
+(ii) $U$ is a gradient diffusion with isotropic noise (§1.1–1.2), hence reversible: $\hat U(t)=U(x-t)$ has the
+law of $U$.
+
+(iii) $A(x)$ is the limit of the symmetric products $\prod_ie^{\Delta_i}$ (later factors on the left), with
+
+$$\Delta_i=\big[\tfrac12\sigma_H^2+(\Xi\bar U_i)_h\big]\Delta t+\Delta_i\mathcal N-\tfrac12\ln\big(U_i^{-1}U_{i+1}\big),\qquad\bar U_i\ \text{the midpoint}.$$
+
+Then $A(x)^\dagger=\prod_ie^{\Delta_i^\dagger}$ with the *earlier* factors on the left, and
+$\Delta_i^\dagger=\big[\tfrac12\sigma_H^2+(\Xi\bar U_i)_h\big]\Delta t+(\Delta_i\mathcal N)^\dagger-\tfrac12\ln\big(U_{i+1}^{-1}U_i\big)$. This is the same product for the reversed path $\hat U$
+and the noise $\hat{\mathcal N}$ with increments $(\Delta_i\mathcal N)^\dagger$ in reversed order. $\hat{\mathcal N}$ has the law of $\mathcal N$ (the adjoint flips the
+sign of the anti-Hermitian part) and is independent of $\hat U$. With (ii), $(\hat U,\hat{\mathcal N})$ has the law of $(U,\mathcal N)$,
+which is the claim. $\qquad\blacksquare$
+
+The only step not written out is the convergence of the symmetric products in (iii) to the
+Stratonovich solution, which is standard.
+
+**Corollary E.4.** For every $x$, $N$ and every matrix function $Q(U)$,
+
+$$\mathbb E\operatorname{Tr}\big[A^{-1}\,Q(U(x))\,A^{-\dagger}\big]=\mathbb E\operatorname{Tr}\big[A^{-\dagger}\,Q(U(0))\,A^{-1}\big].$$
+
+The left side is $N\,\mathbb E\big[R_{NN}^{-2}\,\langle y,Q(U)y\rangle\big]$ by (E.1), with $q_0$ uniform: the profile of $w_N$ weighted by the
+second moment. The right side is the profile of the columns of $A^{-1}$ at the far end, which is
+what the ladder of §6.3 computes at $x\to-\infty$ (the factor $CC^\dagger$ at the other end changes only the
+normalisation, if the tilted generator has a spectral gap). So
+
+$$\text{ladder weights }(5.2)\ =\ \text{weights of }w_N\text{ in the average weighted by }R_{NN}^{-2} ,$$
+
+exactly, and the time-reversal step of Appendix D.3 is proved. What remains of assumption 3 is to
+remove the weight $R_{NN}^{-2}=e^{-2\int\varphi}\times$(independent factor): the same kind of statement as (E.4), for
+the covariance of $\int\varphi\,dt$ with the weights of $w_N$.
+
+*Consistency.* By E.1, $\tfrac d{dx}\mathbb E\lVert a\rVert^2=-2\,\mathbb E\big[\lVert a\rVert^2\varphi\big]$, so $g_2$ is the weighted mean of $\varphi=\int s\,\langle w_N,E_S(ds)w_N\rangle$. With
+the weights (5.2) this is $\int s\,M_N(ds)=g\cdot\tfrac D2\int d\nu_+\,\xi/(\xi^2-g^2)=g$ by (5.1). So the value of the rate and the
+weights are tied by the exact flag formula: if (5.2) holds for the unweighted law of $w_N$, then
+$\gamma_N=\mu+g$ follows from §1.3 without assumption 2.
+
+### E.4 Assumption 4
+
+Not proved. Two things can be said.
+
+* For $\Xi=\xi_0I$ assumption 4 is not needed: (5.3) is the slope of the closed-form saddle (§4.1).
+* By E.1, $\gamma_N=\sigma_H^2/2N+\mathbb E_\pi\varphi$ exactly, and (5.3) is equivalent to
+
+$$N\,\mathbb E_\pi\varphi\ \to\ \frac D2\Big[\frac1{c\,\langle s^{-3}\rangle}-\frac12\Big],$$
+
+  a function of $D$ and $\Xi$ only. So the term of (5.3) that distinguishes $\sigma_H$ from $\sigma_A$ is the exact term
+  $\sigma_H^2/2N$, and assumption 4 is needed only for the part that depends on $D$.
+* DMPK universality for class A says that the bottom exponent of a diffusive wire has variance
+  per unit length equal to its mean (single-parameter scaling). With the last remark of E.1 this reads $\sigma_\varphi^2=\mathbb E_\pi\varphi$ at order $1/N$
+  in the strong phase, which is a test of that half of assumption 4 (E.5).
+
+### E.5 Numerical checks
+
+*E.1 and E.3* (`exact_identities.py`: $N=3$, $\Xi=\operatorname{diag}(0.4,1,2)$, $\sigma_H^2=1$, $\sigma_A^2=\tfrac12$, $8\times10^4$ windows of length
+$x=1$ from the stationary state, step $0.01$; errors from 20 blocks).
+
+| quantity | measured | exact statement |
+|---|---|---|
+| $\mathbb E M_x$ | −0.0017 ± 0.0018 | 0 |
+| $\operatorname{Var}M_x/x$ | 0.1646 ± 0.0009 | $\mu=0.1667$ |
+| $\operatorname{Cov}(M_x,\int\varphi)$ | 0.0005 ± 0.0003 | 0 ($\operatorname{Var}\int\varphi=0.071$) |
+| $\mathbb E R_{NN}^{-1}$ against (E.2) | 0.7556 ± 0.0018 | 0.7548 ± 0.0014 |
+| $\mathbb E R_{NN}^{-2}$ against (E.2) | 0.7288 ± 0.0044 | 0.7284 ± 0.0030 |
+| $\mathbb E R_{NN}^{-3}$ against (E.2) | 0.906 ± 0.015 | 0.906 ± 0.006 |
+| $\mathbb E\operatorname{Tr}[A^{-1}Q(U(x))A^{-\dagger}]$ against $\mathbb E\operatorname{Tr}[A^{-\dagger}Q(U(0))A^{-1}]$ | 0.2453 ± 0.0042 | 0.2451 ± 0.0039 (difference 0.0003 ± 0.0029) |
+| control: $\mathbb E\operatorname{Tr}[A^{-1}Q(U(0))A^{-\dagger}]$ | 0.5128 ± 0.0031 | differs, as it should |
+| $\mathbb E\operatorname{Tr}[A^\dagger AQ(U(x))]$ against $\mathbb E\operatorname{Tr}[AA^\dagger Q(U(0))]$ | 246.2 ± 0.7 | 246.4 ± 0.8 (control: 279.3 ± 0.8) |
+
+$Q(U)=(\Xi U)_h$. The variance of $M$ is 1.2% low (2.3 standard errors), which is a step-size effect: with step
+$0.0025$ it is $0.1659\pm0.0010$.
+
+*Fluctuations of $\varphi$* (`phi_variance.py`: $\sigma_H^2=D=1$, $\sigma_A=0$, noise normalised exactly; $T=8000$ for $N\le16$,
+$6000$ for $N=32$, $3000$ for $N=64$; $\sigma_\varphi^2$ from the variance of means over blocks of length 20, error from the
+$\chi^2$ law of a variance).
+
+| $\Xi$ | $N$ | $\sigma_\varphi^2$ | $N\sigma_\varphi^2$ | variance rate of the exponent | $\mu+\sigma_\varphi^2$ |
+|---|---|---|---|---|---|
+| $I$ (weak) | 8 | 0.0100 ± 0.0007 | 0.080 | 0.069 ± 0.005 | 0.073 |
+| | 16 | 0.0045 ± 0.0003 | 0.072 | 0.033 ± 0.002 | 0.036 |
+| | 32 | 0.0019 ± 0.0002 | 0.061 | 0.019 ± 0.002 | 0.018 |
+| | 64 | 0.0010 ± 0.0001 | 0.061 | 0.008 ± 0.001 | 0.009 |
+| two-level (1, 3) (weak) | 16 | 0.0029 ± 0.0002 | 0.047 | 0.032 ± 0.002 | 0.034 |
+| | 32 | 0.0018 ± 0.0001 | 0.056 | 0.016 ± 0.001 | 0.017 |
+| $0.25\,I$ (strong) | 8 | 0.0101 ± 0.0007 | 0.081 | 0.074 ± 0.005 | 0.073 |
+| | 16 | 0.0052 ± 0.0004 | 0.083 | 0.039 ± 0.003 | 0.036 |
+| | 32 | 0.0026 ± 0.0002 | 0.082 | 0.017 ± 0.001 | 0.018 |
+| | 64 | 0.0012 ± 0.0001 | 0.077 | 0.009 ± 0.001 | 0.009 |
+
+* $\sigma_\varphi^2=O(1/N)$ in all three cases, which is (E.4) at $\theta=0$. $\Lambda''$ at $\theta\ne0$ was not measured.
+* *Weak phase, $\Xi=I$.* If $\Lambda''$ is constant on $[-2,0]$, (E.3) reads $\gamma_N-\mu-g_2=\sigma_\varphi^2$. The left side is known
+  independently of §6: the exact formula (4.2) at the last quantile gives $N(\gamma_N-\mu-g)=0.0596,\,0.0610,\,0.0617,\,0.0621$
+  at $N=8,16,32,64$ (limit $\tfrac1{16}$). The measured $N\sigma_\varphi^2$ is $0.061\pm0.005$ at $N=32$ and $0.061\pm0.007$ at $N=64$. So for
+  uniform coupling the $1/N$ difference between the typical and the averaged decay is the
+  fluctuation of the local mass, as (E.3) says.
+* *Strong phase.* DMPK universality (E.4) predicts $N\sigma_\varphi^2=N\,\mathbb E_\pi\varphi\to Dt^2/(1-4t^2)=0.0833$ at $t=0.25$. Measured:
+  $0.081,\,0.083,\,0.082,\,0.077$, each with an error of 7–12%. Variance equal to mean also gives $g_2\approx0$ in
+  (E.3): the averaged intensity does not decay, as for the massless diffuson.
+* The last two columns test the last remark of E.1; they agree within 1.5 standard errors.
+* With blocks of length 80 the estimates of $\sigma_\varphi^2$ agree within errors, except at $N=64$ (37 blocks only),
+  where they scatter by a factor 2 in both directions.
+
