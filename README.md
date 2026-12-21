@@ -44,6 +44,8 @@ repository, which ignores `notes/`.
   (`bottom_exponent.md` §4.1, Appendix D.6), the crossover at xi0 = D/2 (§4.2, B.10) and the
   energy dependence (§6.6, B.11). `crossover.py OUT.npy NPROC N:xi0:E:T,...` normalises the
   noise exactly; xi0 may be `x=<value>`, meaning xi0 = 1/2 + x N^(-2/3).
+- `simulations/draw_diagrams.py`: draws the Feynman diagrams of `bottom_exponent.md`
+  Appendix D.8 into `figures/`.
 - `simulations/check_varprinciple.py`: checks that argmax of the free fitness
   reproduces the condensate weight and that sup F = (D/2) J_GH.
 - `simulations/cartan_classes.py`: the transition across ten symmetry classes

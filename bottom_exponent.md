@@ -344,7 +344,7 @@ backward.
 ### 6.2 The mean: SCBA is the Brezin–Gross condition
 
 The disorder has the index structure of a Gaussian unitary matrix ($\mathbb E\lvert dB_{ij}\rvert^2=\sigma_H^2dt/N$), so at large $N$
-only non-crossing diagrams contribute. For white noise the self-energy is local, and the mean
+only non-crossing diagrams contribute (Feynman rules and sample diagrams: Appendix D.8). For white noise the self-energy is local, and the mean
 $\bar{\mathcal G}=\mathbb E\,\mathcal G$ is the Green's function of a constant generator $\bar S$:
 
 $$\bar S=S+\tfrac12\,\mathbb E\big[dX\,(\Pi_+-\Pi_-)\,dX\big]/dx,\qquad\Pi_+-\Pi_-=-\operatorname{sgn}\bar S .$$
@@ -367,7 +367,8 @@ Let $\mathcal R(x)=\mathbb E\big[\mathcal G(x,0)\,\rho\,\mathcal G(x,0)^\dagger\
 
 $$\mathcal R(x)=\bar{\mathcal G}(x)\rho\,\bar{\mathcal G}(x)^\dagger+\int dx'\ \bar{\mathcal G}(x-x')\,\mathcal N[\mathcal R(x')]\,\bar{\mathcal G}(x-x')^\dagger,\qquad\mathcal N[\mathcal R]=\mathbb E\big[dX\,\mathcal R\,dX^\dagger\big]/dx .\tag{6.3}$$
 
-$\mathcal N[\mathcal R]$ is a multiple of the identity in each of the two $N\times N$ blocks (Appendix D.1).
+$\mathcal N[\mathcal R]$ is a multiple of the identity in each of the two $N\times N$ blocks (Appendix D.1). The diagrams
+are drawn in Appendix D.8.
 
 **Weak phase.** $\bar{\mathcal G}(z)=\operatorname{sgn}(z)\,e^{-\lvert S\rvert\lvert z\rvert}E_{\mp}$, where $E_\pm=E_S(\pm s>0)$ and the lower sign is for $z>0$. Only
 $n(x)=\operatorname{Tr}\mathcal R(x)$ feeds back:
@@ -1215,7 +1216,8 @@ solves the saddle numerically without the closed form and verifies the Brezin–
 
 ### D.7 Why non-crossing diagrams dominate
 
-Expand $\mathcal G$ in powers of the disorder around the clean propagator and average with Wick's theorem.
+Expand $\mathcal G$ in powers of the disorder around the clean propagator and average with Wick's theorem
+(rules and examples: Appendix D.8).
 Each contraction of two factors of $dB$ carries $1/N$ and identifies two pairs of channel indices; each
 closed index loop gives a factor $N$. A diagram with $p$ contractions and no crossing has $p$ loops and is
 $O(1)$; every crossing removes at least one loop and costs $1/N$. The same counting applies to $d\alpha$, $d\beta$
@@ -1224,3 +1226,87 @@ counting of Wegner's $n$-orbital model (F. Wegner, Phys. Rev. B 19, 783 (1979); 
 for which the limit is proved. What is not proved here is convergence and uniformity in $x$ for the
 two-sided propagator, in particular in the strong phase, where the expansion is not around the
 clean $\bar{\mathcal G}$.
+
+### D.8 Feynman rules and sample diagrams
+
+This section spells out the diagrams behind §6.2–6.3. The figures are drawn by
+`simulations/draw_diagrams.py`.
+
+**Expansion.** With $\mathcal G_0=(\partial_x-S)^{-1}$, the definition of $\mathcal G$ in §6.1 gives the series
+
+$$\mathcal G=\mathcal G_0+\mathcal G_0\dot X\mathcal G_0+\mathcal G_0\dot X\mathcal G_0\dot X\mathcal G_0+\cdots,\qquad\mathcal G_0(z)=\operatorname{sgn}(z)\,e^{-\lvert S\rvert\lvert z\rvert}E_\mp ,$$
+
+with an integral over the position of every $\dot X$. $\mathcal G_0$ propagates in both directions (forward on $E_-$,
+backward on $E_+$), so a path may return to a point it has visited. This is the difference from the
+one-sided propagator $\theta(z)e^{Sz}$ of the transfer matrix.
+
+![Feynman rules](figures/diagrams_rules.svg)
+
+**Rules.**
+
+1. A thin line from $x'$ to $x$ is $\mathcal G_0(x-x')$, a $2N\times2N$ matrix. A thick line is $\bar{\mathcal G}$.
+2. A dot at $x$ is $\dot X(x)$; integrate over $x$. Matrices are multiplied along the line.
+3. Average with Wick's theorem: join the dots in pairs by dashed lines. The noise is white, so a
+   dashed line puts its two ends at the same position and removes one integral. With a channel
+   index $i$ and a chirality index $a\in\{1,2\}$ (the two blocks),
+
+$$\mathbb E\big[\dot X_{(ai)(bj)}(x)\,\dot X_{(ck)(dl)}(x')\big]=\delta(x-x')\,\frac{\lambda_{ab}}N\,\delta_{il}\,\delta_{jk}\,\delta_{ad}\,\delta_{bc},\qquad\lambda_{ab}=\begin{cases}\ \ \sigma_H^2&a\ne b\\-\sigma_A^2&a=b\end{cases}$$
+
+   For a matrix $Q$ between the two dots this is $\mathbb E[dX\,Q\,dX]/dx$ of Appendix D.1: a multiple of the
+   identity in each block, proportional to a block trace of $Q$.
+4. Index counting (panel e): a dashed line carries $1/N$, joins the two outer channel indices and
+   closes the two inner ones into a loop, which gives $N$ when summed.
+5. $\mathcal G_0$ at coinciding points is the mean of its two limits, $\mathcal G_0(0)=\tfrac12(E_--E_+)=-\tfrac12\operatorname{sgn}S$. This is the
+   Stratonovich convention.
+6. For the second moment, the lower line is $\mathcal G^\dagger$ with dots $\dot X^\dagger$. A dashed line between the two lines
+   (a rung) is $\mathcal N[\mathcal R]=\mathbb E[dX\,\mathcal R\,dX^\dagger]/dx$, where $\mathcal R$ is everything between the rung and the source. Both
+   noises enter $\mathcal N$ with a plus sign, because $d\mathcal A^\dagger=-d\mathcal A$.
+
+**The mean.**
+
+![Diagrams for the mean](figures/diagrams_mean.svg)
+
+* (a) $=\mathcal G_0\,\Sigma^{(1)}\mathcal G_0$ with $\Sigma^{(1)}=\mathbb E[dX\,\mathcal G_0(0)\,dX]/dx$: one dashed line, one loop, $O(1)$.
+* (b) has $\mathcal G_0(x_1-x_2)\,\Sigma^{(1)}\mathcal G_0(x_2-x_1)$ under the outer arc: two dashed lines, two loops, $O(1)$. It exists
+  only because $\mathcal G_0$ can return. For the one-sided propagator it vanishes, and (a) alone gives the Itô
+  drift.
+* (c) is (a) repeated; the Dyson equation in the first row generates it.
+* (d) has two dashed lines and one loop: $O(1/N)$.
+
+Summing all diagrams without crossings gives the first row: $\bar{\mathcal G}=\mathcal G_0+\mathcal G_0\,\Sigma\,\bar{\mathcal G}$ with $\Sigma=\mathbb E[dX\,\bar{\mathcal G}(0)\,dX]/dx$.
+$\Sigma$ is local and constant, so $\bar{\mathcal G}=(\partial_x-\bar S)^{-1}$ with $\bar S=S+\Sigma$, and $\bar{\mathcal G}(0)=-\tfrac12\operatorname{sgn}\bar S$. This is the equation
+for $\bar S$ in §6.2.
+
+*Why the weak phase has $\bar{\mathcal G}=\mathcal G_0$.* $\operatorname{sgn}S$ has no diagonal blocks, and rule 3 only sees block traces.
+So $\Sigma^{(1)}=0$, and every diagram of the series vanishes at $E=0$. With a small imaginary energy,
+$S\to S-\epsilon\Sigma$, the diagonal blocks of $\mathcal G_0(0)$ are $\pm\epsilon/2\xi_i$ and each nesting as in (b) multiplies the
+result by $\tfrac D2\cdot\tfrac1N\sum_i1/\xi_i$:
+
+$$\eta=\epsilon\Big[1+\frac D2\Big\langle\frac1\xi\Big\rangle+\Big(\frac D2\Big\langle\frac1\xi\Big\rangle\Big)^2+\cdots\Big]=\frac{\epsilon}{1-\tfrac D2\langle1/\xi\rangle}.$$
+
+The series converges iff $\int d\nu_+/\xi<2/D$, the weak-phase condition. Beyond it the response to $\epsilon$ is
+infinite and $\eta$ stays finite as $\epsilon\to0$: the solution $\eta\ne0$ of (6.2). It is not reached at any finite
+order.
+
+**The second moment.**
+
+![Ladder diagrams](figures/diagrams_ladder.svg)
+
+The first row is (6.3). The lines are thick: every diagram of the mean is already summed on each
+line. In the weak phase, by Appendix D.1 a rung replaces $\mathcal R(x')$ by $\tfrac D{2N}\,n(x')$ times the identity
+($n=\operatorname{Tr}\mathcal R$; the current $j$ is not generated), and the two lines leaving the rung give
+$\operatorname{Tr}\bar{\mathcal G}(z)\bar{\mathcal G}(z)^\dagger=\sum_ie^{-2\xi_i\lvert z\rvert}$. So with $K(z)=\tfrac D2\cdot\tfrac1N\sum_ie^{-2\xi_i\lvert z\rvert}$ the three terms drawn are
+
+$$n=n_0+K\ast n_0+K\ast K\ast n_0+\cdots,$$
+
+a geometric series in the convolution with $K$. On $e^{-2g\lvert x\rvert}$ the kernel acts as $\hat K(g)=\tfrac D2\int d\nu_+\,\xi/(\xi^2-g^2)$, and
+the series has its pole at $\hat K(g)=1$, which is (5.1). Each rung has one dashed line and one loop,
+so every term is $O(1)$.
+
+Diagram (b) is the simplest crossed one. It needs one line to visit $x'$ before $x''$ and the other
+line the opposite order, which the two-sided propagator allows. It has two dashed lines and no
+index loop: $O(1/N)$ relative to the two-rung ladder.
+
+**What is kept.** All diagrams that can be drawn without crossing dashed lines, with the two
+propagator lines of the second moment drawn as the two sides of a strip. Appendix D.7 gives the
+counting for a general diagram.
